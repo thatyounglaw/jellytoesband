@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mellotron of Lost Voices | Jellytoes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="title-content">
+                <h1 class="game-title">The Mellotron<br><span class="subtitle">of Lost Voices</span></h1>
+                <p class="tagline">An inheritance of ideas awaits...</p>
+                <button id="start-button" class="vintage-button">Begin Your Inheritance</button>
+                <p class="credits-hint">A Jellytoes Production</p>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Background Layer -->
+            <div id="attic-background"></div>
+
+            <!-- Atmospheric Effects -->
+            <div id="dust-particles"></div>
+            <div id="window-light"></div>
+
+            <!-- Philosopher Codex Button -->
+            <div id="codex-layer">
+                <button id="codex-button" class="vintage-button">
+                    <span class="codex-icon">📜</span>
+                    <span class="codex-text">Codex</span>
+                </button>
+            </div>
+
+            <!-- Philosopher Codex Modal -->
+            <div id="codex-modal" class="hidden">
+                <div id="codex-content">
+                    <div id="codex-header">
+                        <h2>The Philosopher's Codex</h2>
+                        <button id="codex-close" class="vintage-button small">Close</button>
+                    </div>
+                    <div id="codex-grid">
+                        <!-- Philosopher cards will be populated here -->
+                    </div>
+                    <div id="codex-detail" class="hidden">
+                        <button id="codex-back" class="vintage-button small">← Back</button>
+                        <div id="codex-detail-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mellotron Canvas -->
+            <div id="mellotron-container">
+                <canvas id="mellotron-canvas"></canvas>
+                <div id="mellotron-glow"></div>
+            </div>
+
+            <!-- Chord Display (shows current notes, chord name, and philosophers) -->
+            <div id="chord-display">
+                <div class="chord-notes"></div>
+                <div class="chord-name"></div>
+                <div class="chord-philosophers"></div>
+            </div>
+
+            <!-- Philosopher Portraits Layer -->
+            <div id="philosophers-layer">
+                <div class="philosopher-slot" id="philosopher-left"></div>
+                <div class="philosopher-slot" id="philosopher-center"></div>
+                <div class="philosopher-slot" id="philosopher-right"></div>
+            </div>
+
+            <!-- UI Overlay -->
+            <div id="ui-overlay">
+                <!-- Philosopher Resonance Display -->
+                <div id="resonance-panel">
+                    <div class="resonance-label">Resonating Voices</div>
+                    <div id="resonance-bars">
+                        <!-- Dynamically populated with philosopher bars -->
+                    </div>
+                    <div class="resonance-hint">Play to deepen your connection...</div>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div id="philosophers-unlocked">
+                    <span class="unlocked-label">Voices Found:</span>
+                    <span id="unlocked-count">0</span> / 8
+                </div>
+            </div>
+
+            <!-- Dialogue Box -->
+            <div id="dialogue-container" class="hidden">
+                <div id="dialogue-box">
+                    <div id="speaker-name"></div>
+                    <div id="dialogue-text"></div>
+                    <div id="dialogue-choices" class="hidden">
+                        <!-- Choices will be inserted here -->
+                    </div>
+                    <button id="dialogue-continue" class="vintage-button small">Continue</button>
+                </div>
+            </div>
+
+
+            <!-- Instructions Hint -->
+            <div id="instructions-hint">
+                <p>Click the keys to commune with the philosophers...</p>
+                <p class="hint-small">Try clicking multiple keys to build chords for deeper dialogues</p>
+                <p class="hint-keyboard">Keyboard: Z X C V B N M (lower) • Q W E R T Y U I (upper)</p>
+            </div>
+        </div>
+
+        <!-- Ending Screen -->
+        <div id="ending-screen" class="screen">
+            <div class="ending-content">
+                <h2 id="ending-title"></h2>
+                <div id="ending-text"></div>
+                <div id="ending-philosophy"></div>
+                <button id="play-again" class="vintage-button">Play Again</button>
+                <a href="https://jellytoesband.com" class="band-link">Visit Jellytoes</a>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p>Rewinding the tapes...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Context Unlock Button (for browsers that require user interaction) -->
+    <div id="audio-unlock" class="hidden">
+        <button id="unlock-audio" class="vintage-button">Click to Enable Sound</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/chordDetection.js"></script>
+    <script src="js/syntheses.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/mellotron.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

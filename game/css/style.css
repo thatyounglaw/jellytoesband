@@ -1,0 +1,1193 @@
+/* ========================================
+   THE MELLOTRON OF LOST VOICES
+   Warm Vintage Aesthetic Stylesheet
+   ======================================== */
+
+:root {
+    /* Primary Palette - Warm Vintage */
+    --amber: #D4A574;
+    --amber-light: #E8C9A0;
+    --amber-dark: #B8864A;
+    --sepia: #8B7355;
+    --sepia-dark: #5C4A38;
+    --burgundy: #722F37;
+    --burgundy-dark: #4A1F24;
+    --forest: #2D4A3E;
+    --cream: #F5F0E1;
+    --parchment: #E8DCC8;
+
+    /* Ethereal/Ghost Colors */
+    --ghost-blue: #A8C5D9;
+    --ghost-gold: #D4A574;
+    --ghost-green: #7BA387;
+    --ghost-yellow: #D4C574;
+    --ghost-orange: #D49A74;
+    --ghost-red: #C47474;
+    --ghost-purple: #9A74B8;
+    --ghost-white: #E8E8F0;
+
+    /* Dark Tones */
+    --shadow: #3D2914;
+    --charcoal: #2C2C2C;
+    --dark-wood: #4A3728;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-typewriter: 'Special Elite', 'Courier New', monospace;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 4rem;
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-display);
+    background: var(--charcoal);
+    color: var(--cream);
+    line-height: 1.6;
+}
+
+/* ========================================
+   GAME CONTAINER
+   ======================================== */
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--shadow) 0%, var(--charcoal) 100%);
+}
+
+/* ========================================
+   SCREENS
+   ======================================== */
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* ========================================
+   TITLE SCREEN
+   ======================================== */
+
+#title-screen {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at center, rgba(212, 165, 116, 0.1) 0%, transparent 70%),
+        linear-gradient(180deg, var(--shadow) 0%, var(--charcoal) 100%);
+}
+
+.title-content {
+    text-align: center;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.game-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 400;
+    color: var(--amber);
+    text-shadow:
+        0 0 20px rgba(212, 165, 116, 0.5),
+        0 4px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.05em;
+}
+
+.game-title .subtitle {
+    display: block;
+    font-size: 0.6em;
+    font-style: italic;
+    color: var(--amber-light);
+    margin-top: var(--spacing-sm);
+}
+
+.tagline {
+    font-family: var(--font-typewriter);
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: var(--sepia);
+    margin-bottom: var(--spacing-xl);
+    letter-spacing: 0.1em;
+}
+
+.credits-hint {
+    font-family: var(--font-typewriter);
+    font-size: 0.8rem;
+    color: var(--sepia-dark);
+    margin-top: var(--spacing-lg);
+    opacity: 0.7;
+}
+
+/* ========================================
+   VINTAGE BUTTONS
+   ======================================== */
+
+.vintage-button {
+    font-family: var(--font-typewriter);
+    font-size: 1.1rem;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: linear-gradient(180deg, var(--amber) 0%, var(--amber-dark) 100%);
+    border: 2px solid var(--amber-dark);
+    border-radius: 4px;
+    color: var(--shadow);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+}
+
+.vintage-button:hover {
+    background: linear-gradient(180deg, var(--amber-light) 0%, var(--amber) 100%);
+    transform: translateY(-2px);
+    box-shadow:
+        0 6px 12px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.vintage-button:active {
+    transform: translateY(0);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.vintage-button.small {
+    font-size: 0.9rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* ========================================
+   GAME SCREEN
+   ======================================== */
+
+#game-screen {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: var(--spacing-lg);
+}
+
+/* Attic Background */
+#attic-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(ellipse at 70% 20%, rgba(212, 165, 116, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, var(--shadow) 0%, var(--dark-wood) 50%, var(--charcoal) 100%);
+    z-index: 0;
+}
+
+/* Window Light Effect */
+#window-light {
+    position: absolute;
+    top: 0;
+    right: 10%;
+    width: 30%;
+    height: 60%;
+    background:
+        linear-gradient(180deg,
+            rgba(212, 165, 116, 0.1) 0%,
+            rgba(212, 165, 116, 0.05) 50%,
+            transparent 100%);
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Dust Particles */
+#dust-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.dust-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(212, 165, 116, 0.4);
+    border-radius: 50%;
+    animation: floatDust 15s infinite linear;
+}
+
+@keyframes floatDust {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-20px) translateX(50px);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   MELLOTRON
+   ======================================== */
+
+#mellotron-container {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 100px;
+}
+
+#mellotron-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+#mellotron-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(ellipse at center, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#mellotron-container.active #mellotron-glow {
+    opacity: 1;
+}
+
+/* ========================================
+   CHORD DISPLAY (secondary info, right side)
+   ======================================== */
+
+#chord-display {
+    position: absolute;
+    right: 20px;
+    bottom: 200px;
+    left: auto;
+    transform: none;
+    background: rgba(74, 55, 40, 0.85);
+    border: 1px solid var(--amber-dark);
+    border-radius: 6px;
+    padding: 8px 14px;
+    text-align: left;
+    z-index: 15;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    min-width: 100px;
+    max-width: 160px;
+}
+
+#chord-display.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#chord-display .chord-notes {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--amber-light);
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+}
+
+#chord-display .chord-name {
+    font-family: var(--font-typewriter);
+    font-size: 0.8rem;
+    color: var(--ghost-yellow);
+    margin-bottom: 4px;
+}
+
+#chord-display .chord-philosophers {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    color: var(--cream);
+    opacity: 0.85;
+    font-style: italic;
+}
+
+/* ========================================
+   INTERACTIVE ITEMS
+   ======================================== */
+
+#items-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.clickable-item {
+    position: absolute;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.2s ease;
+}
+
+.clickable-item:hover {
+    transform: scale(1.05);
+}
+
+.clickable-item:hover .item-glow {
+    opacity: 1;
+}
+
+.item-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(ellipse at center, rgba(212, 165, 116, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+#professors-notes {
+    top: 15%;
+    left: 10%;
+    width: 80px;
+    height: 100px;
+    background: var(--parchment);
+    border-radius: 2px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    transform: rotate(-5deg);
+}
+
+#old-books {
+    top: 20%;
+    right: 12%;
+    width: 100px;
+    height: 80px;
+    background: linear-gradient(90deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+    border-radius: 2px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+#tape-player {
+    top: 35%;
+    left: 5%;
+    width: 120px;
+    height: 80px;
+    background: var(--sepia-dark);
+    border-radius: 4px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   PHILOSOPHERS
+   ======================================== */
+
+#philosophers-layer {
+    position: absolute;
+    top: 10%;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.philosopher-slot {
+    width: 200px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.philosopher-slot.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.philosopher-portrait {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 0 20px var(--ghost-glow, var(--ghost-blue)));
+    animation: ghostFloat 4s ease-in-out infinite;
+}
+
+@keyframes ghostFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Philosopher-specific glow colors */
+.philosopher-portrait.hobbes { --ghost-glow: var(--ghost-blue); }
+.philosopher-portrait.locke { --ghost-glow: var(--ghost-gold); }
+.philosopher-portrait.rousseau { --ghost-glow: var(--ghost-green); }
+.philosopher-portrait.voltaire { --ghost-glow: var(--ghost-yellow); }
+.philosopher-portrait.mill { --ghost-glow: var(--ghost-orange); }
+.philosopher-portrait.marx { --ghost-glow: var(--ghost-red); }
+.philosopher-portrait.nietzsche { --ghost-glow: var(--ghost-purple); }
+.philosopher-portrait.arendt { --ghost-glow: var(--ghost-white); }
+
+/* ========================================
+   UI OVERLAY
+   ======================================== */
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--spacing-md);
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+}
+
+#ui-overlay > * {
+    pointer-events: auto;
+}
+
+/* Resonance Panel */
+#resonance-panel {
+    background: rgba(61, 41, 20, 0.9);
+    border: 2px solid var(--amber-dark);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    min-width: 220px;
+}
+
+.resonance-label {
+    font-family: var(--font-typewriter);
+    font-size: 0.8rem;
+    color: var(--amber-light);
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+#resonance-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resonance-empty {
+    text-align: center;
+    color: var(--sepia);
+    font-style: italic;
+    padding: var(--spacing-sm);
+}
+
+.resonance-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.resonance-bar-label {
+    font-family: var(--font-typewriter);
+    font-size: 0.7rem;
+    color: var(--cream);
+    width: 70px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.resonance-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--charcoal);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--sepia);
+}
+
+.resonance-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 6px currentColor;
+}
+
+.resonance-bar-value {
+    font-family: var(--font-typewriter);
+    font-size: 0.65rem;
+    color: var(--amber-light);
+    width: 25px;
+    text-align: right;
+}
+
+.resonance-hint {
+    font-family: var(--font-typewriter);
+    font-size: 0.65rem;
+    color: var(--sepia);
+    text-align: center;
+    margin-top: var(--spacing-sm);
+    font-style: italic;
+}
+
+/* Philosophers Unlocked */
+#philosophers-unlocked {
+    background: rgba(61, 41, 20, 0.8);
+    border: 2px solid var(--amber-dark);
+    border-radius: 8px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-family: var(--font-typewriter);
+    font-size: 0.9rem;
+    color: var(--amber-light);
+}
+
+.unlocked-label {
+    opacity: 0.8;
+}
+
+#unlocked-count {
+    color: var(--amber);
+    font-weight: bold;
+}
+
+/* ========================================
+   DIALOGUE BOX
+   ======================================== */
+
+#dialogue-container {
+    position: absolute;
+    bottom: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 700px;
+    z-index: 25;
+}
+
+#dialogue-box {
+    background:
+        linear-gradient(135deg, var(--parchment) 0%, var(--cream) 50%, var(--parchment) 100%);
+    border: 3px solid var(--sepia);
+    border-radius: 4px;
+    padding: var(--spacing-lg);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(139, 115, 85, 0.2);
+    position: relative;
+}
+
+#dialogue-box::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px solid var(--sepia);
+    border-radius: 2px;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+#speaker-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+#dialogue-text {
+    font-family: var(--font-typewriter);
+    font-size: 1rem;
+    color: var(--shadow);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+}
+
+#dialogue-choices {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.dialogue-choice {
+    font-family: var(--font-typewriter);
+    font-size: 0.95rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--cream);
+    border: 2px solid var(--sepia);
+    border-radius: 4px;
+    color: var(--shadow);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.dialogue-choice:hover {
+    background: var(--amber-light);
+    border-color: var(--amber-dark);
+    transform: translateX(5px);
+}
+
+#dialogue-continue {
+    display: block;
+    margin: 0 auto;
+}
+
+/* ========================================
+   CODEX
+   ======================================== */
+
+#codex-layer {
+    position: absolute;
+    top: 200px;
+    left: 16px;
+    z-index: 20;
+}
+
+#codex-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+}
+
+.codex-icon {
+    font-size: 1.1rem;
+}
+
+.codex-text {
+    font-size: 0.85rem;
+}
+
+#codex-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 35;
+}
+
+#codex-content {
+    background: linear-gradient(135deg, #2C1810 0%, #3D2914 100%);
+    border: 3px solid var(--amber-dark);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+}
+
+#codex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--amber-dark);
+}
+
+#codex-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--amber);
+    margin: 0;
+}
+
+#codex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.codex-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--sepia);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.codex-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.codex-card.unlocked:hover {
+    border-color: var(--phil-color, var(--amber));
+    box-shadow: 0 0 15px var(--phil-color, var(--amber));
+    transform: translateY(-3px);
+}
+
+.codex-card-portrait {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    border: 2px solid var(--phil-color, var(--sepia));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-sm);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--phil-color, var(--cream));
+}
+
+.codex-card.unlocked .codex-card-portrait {
+    background: linear-gradient(135deg, var(--charcoal), rgba(var(--phil-color), 0.2));
+}
+
+.codex-card-name {
+    font-family: var(--font-typewriter);
+    font-size: 0.85rem;
+    color: var(--cream);
+    margin-bottom: 4px;
+}
+
+.codex-card-resonance {
+    font-family: var(--font-typewriter);
+    font-size: 0.7rem;
+    color: var(--sepia);
+}
+
+/* Codex Detail View */
+#codex-detail {
+    padding: var(--spacing-md);
+}
+
+#codex-back {
+    margin-bottom: var(--spacing-md);
+}
+
+.codex-detail-header {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--sepia);
+}
+
+.codex-detail-portrait {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    border: 3px solid var(--phil-color, var(--amber));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--phil-color, var(--cream));
+    box-shadow: 0 0 20px var(--phil-color, var(--amber));
+}
+
+.codex-detail-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--amber);
+    margin: 0 0 8px 0;
+}
+
+.codex-detail-key,
+.codex-detail-resonance {
+    font-family: var(--font-typewriter);
+    font-size: 0.85rem;
+    color: var(--sepia);
+    margin: 4px 0;
+}
+
+.codex-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.codex-section h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--amber-light);
+    margin: 0 0 8px 0;
+    border-bottom: 1px solid var(--sepia);
+    padding-bottom: 4px;
+}
+
+.codex-section p {
+    font-family: var(--font-typewriter);
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.codex-hint {
+    background: rgba(212, 165, 116, 0.1);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    border-left: 3px solid var(--amber);
+}
+
+.codex-hint p {
+    font-style: italic;
+    color: var(--amber-light);
+}
+
+/* Ending resonance summary */
+.ending-resonance {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--sepia);
+    font-family: var(--font-typewriter);
+    color: var(--sepia);
+}
+
+.ending-resonance p {
+    margin: var(--spacing-xs) 0;
+}
+
+/* ========================================
+   INSTRUCTIONS HINT
+   ======================================== */
+
+#instructions-hint {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 15;
+    opacity: 0.8;
+    transition: opacity 0.5s ease;
+}
+
+#instructions-hint p {
+    font-family: var(--font-typewriter);
+    font-size: 0.9rem;
+    color: var(--amber-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+#instructions-hint .hint-small {
+    font-size: 0.75rem;
+    color: var(--sepia);
+}
+
+#instructions-hint .hint-keyboard {
+    font-size: 0.65rem;
+    color: var(--sepia);
+    opacity: 0.7;
+    margin-top: var(--spacing-xs);
+    letter-spacing: 0.5px;
+}
+
+#instructions-hint.faded {
+    opacity: 0.3;
+}
+
+/* ========================================
+   ENDING SCREEN
+   ======================================== */
+
+#ending-screen {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at center, rgba(212, 165, 116, 0.1) 0%, transparent 70%),
+        linear-gradient(180deg, var(--shadow) 0%, var(--charcoal) 100%);
+    padding: var(--spacing-xl);
+}
+
+.ending-content {
+    text-align: center;
+    max-width: 700px;
+    animation: fadeInUp 1s ease-out;
+}
+
+#ending-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: var(--amber);
+    margin-bottom: var(--spacing-lg);
+    text-shadow: 0 0 20px rgba(212, 165, 116, 0.5);
+}
+
+#ending-text {
+    font-family: var(--font-typewriter);
+    font-size: 1rem;
+    color: var(--cream);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+}
+
+#ending-philosophy {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--amber-light);
+    padding: var(--spacing-md);
+    border-left: 3px solid var(--amber);
+    margin-bottom: var(--spacing-xl);
+    text-align: left;
+}
+
+.band-link {
+    display: block;
+    margin-top: var(--spacing-md);
+    font-family: var(--font-typewriter);
+    font-size: 0.9rem;
+    color: var(--sepia);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.band-link:hover {
+    color: var(--amber);
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+
+#loading-screen {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--charcoal);
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--sepia-dark);
+    border-top-color: var(--amber);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--spacing-lg);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-content p {
+    font-family: var(--font-typewriter);
+    color: var(--sepia);
+    letter-spacing: 0.1em;
+}
+
+/* ========================================
+   AUDIO UNLOCK
+   ======================================== */
+
+#audio-unlock {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    #ui-overlay {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    #resonance-panel {
+        min-width: 150px;
+    }
+
+    #codex-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+
+    .codex-card-portrait {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    #philosophers-layer {
+        height: 30%;
+    }
+
+    .philosopher-slot {
+        width: 120px;
+        height: 150px;
+    }
+
+    #dialogue-box {
+        padding: var(--spacing-md);
+    }
+
+    #dialogue-text {
+        font-size: 0.9rem;
+    }
+
+    #codex-button {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .game-title .subtitle {
+        font-size: 0.5em;
+    }
+
+    #philosophers-layer {
+        flex-wrap: wrap;
+        height: auto;
+        top: 5%;
+    }
+
+    .philosopher-slot {
+        width: 80px;
+        height: 100px;
+    }
+
+    #instructions-hint {
+        display: none;
+    }
+}

@@ -500,6 +500,143 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Interactive Mellotron Card */
+        .gear-card--interactive {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gear-card--interactive::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-radius: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            pointer-events: none;
+        }
+
+        .gear-card--interactive:hover::after {
+            border-color: var(--color-blue);
+            box-shadow: 0 0 25px rgba(83, 144, 217, 0.4);
+        }
+
+        .gear-play-hint {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            font-size: 0.8rem;
+            color: var(--color-blue);
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .gear-card--interactive:hover .gear-play-hint {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .play-icon {
+            font-size: 1rem;
+        }
+
+        /* Game Modal */
+        .game-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .game-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .game-modal__backdrop {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 10, 10, 0.97) 0%,
+                rgba(61, 41, 20, 0.97) 100%
+            );
+        }
+
+        .game-modal__container {
+            position: relative;
+            width: 95vw;
+            max-width: 1200px;
+            height: 90vh;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow:
+                0 0 60px rgba(212, 165, 116, 0.3),
+                0 25px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .game-modal.active .game-modal__container {
+            transform: scale(1);
+        }
+
+        .game-modal__close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+            width: 44px;
+            height: 44px;
+            border: 2px solid #D4A574;
+            border-radius: 50%;
+            background: rgba(61, 41, 20, 0.9);
+            color: #D4A574;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-modal__close:hover {
+            background: #D4A574;
+            color: #3D2914;
+        }
+
+        #mellotron-game-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #2C1810;
+        }
+
+        /* Mobile adjustments for modal */
+        @media (max-width: 768px) {
+            .game-modal__container {
+                width: 100vw;
+                height: 100vh;
+                max-width: none;
+                border-radius: 0;
+            }
+
+            .game-modal__close {
+                top: 10px;
+                right: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -561,9 +698,12 @@
                                 <div class="gear-name">2004 Fender Precision Bass</div>
                                 <div class="gear-desc">Matt's main bass, modified to hold only one flatwound string.</div>
                             </div>
-                            <div class="gear-card">
+                            <div class="gear-card gear-card--interactive" id="mellotron-card">
                                 <div class="gear-name">Mellotron M4000D</div>
                                 <div class="gear-desc">Digital recreation of the classic tape-based keyboard, used to add haunting string and choir textures to Jellytoes' atmospheric sections.</div>
+                                <div class="gear-play-hint">
+                                    <span class="play-icon">&#9835;</span> Click to play
+                                </div>
                             </div>
                             <div class="gear-card">
                                 <div class="gear-name">Ampeg SVT Classic</div>
@@ -633,6 +773,23 @@
         </footer>
     </div>
 
+    <!-- Mellotron Game Modal -->
+    <div id="mellotron-modal" class="game-modal">
+        <div class="game-modal__backdrop"></div>
+        <div class="game-modal__container">
+            <button class="game-modal__close" aria-label="Close game">
+                <span>&times;</span>
+            </button>
+            <iframe
+                id="mellotron-game-frame"
+                src=""
+                data-src="game/index.html"
+                title="The Mellotron of Lost Voices"
+                allow="autoplay"
+            ></iframe>
+        </div>
+    </div>
+
     <script>
         // Intersection Observer for fade-in animations
         document.addEventListener('DOMContentLoaded', function() {
@@ -655,9 +812,44 @@
             
             // Smooth scroll for the scroll indicator
             document.querySelector('.scroll-indicator').addEventListener('click', function() {
-                document.querySelector('.bio-section').scrollIntoView({ 
-                    behavior: 'smooth' 
+                document.querySelector('.bio-section').scrollIntoView({
+                    behavior: 'smooth'
                 });
+            });
+
+            // Mellotron Game Modal
+            const mellotronCard = document.getElementById('mellotron-card');
+            const gameModal = document.getElementById('mellotron-modal');
+            const gameIframe = document.getElementById('mellotron-game-frame');
+            const closeBtn = gameModal.querySelector('.game-modal__close');
+            const backdrop = gameModal.querySelector('.game-modal__backdrop');
+
+            // Open modal and lazy-load game
+            mellotronCard.addEventListener('click', function() {
+                if (!gameIframe.src || gameIframe.src === window.location.href) {
+                    gameIframe.src = gameIframe.dataset.src;
+                }
+                gameModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // Close modal function
+            function closeGameModal() {
+                gameModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // Close button click
+            closeBtn.addEventListener('click', closeGameModal);
+
+            // Backdrop click
+            backdrop.addEventListener('click', closeGameModal);
+
+            // Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && gameModal.classList.contains('active')) {
+                    closeGameModal();
+                }
             });
         });
     </script>
