@@ -17,6 +17,21 @@
         <!-- Optional overlay for better text contrast -->
         <div class="hero-overlay"></div>
 
+        <!-- Ambient life: flickering lamps, glowing back-room screens,
+             and dust drifting through the warm light. The room is never
+             quite still — and it keeps a light on for those who return. -->
+        <div class="ambient-layer" aria-hidden="true">
+            <div class="lamp lamp-1"></div>
+            <div class="lamp lamp-2"></div>
+            <div class="lamp lamp-3"></div>
+            <div class="lamp lamp-4"></div>
+            <div class="lamp lamp-returning"></div>
+            <div class="screen screen-tv"></div>
+            <div class="screen screen-mid"></div>
+            <div class="screen screen-pic"></div>
+            <div class="dust-layer" id="dustLayer"></div>
+        </div>
+
         <!-- Interactive hotspots for band members -->
         <a href="matt.html" class="hotspot hotspot-left" data-member="Matt" data-x="0.39" data-y="0.53">
             <div class="hotspot-content">
@@ -99,10 +114,58 @@
             fanModalOverlay.classList.remove('active');
         });
 
+        // Build drifting dust motes inside the hero painting
+        function generateDust() {
+            const dust = document.getElementById('dustLayer');
+            if (!dust) return;
+            // Honor reduced-motion preferences — leave the air still
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const COUNT = 26;
+            for (let i = 0; i < COUNT; i++) {
+                const mote = document.createElement('span');
+                mote.className = 'mote';
+
+                const size = (Math.random() * 2.5 + 1).toFixed(2);        // 1–3.5px specks
+                const center = 50 + (Math.random() - 0.5) * 70;            // denser toward the warm centre
+                const duration = (Math.random() * 22 + 20).toFixed(1);     // 20–42s slow drift
+                const delay = (-Math.random() * 40).toFixed(1);            // stagger; some begin mid-flight
+                const driftX = (Math.random() * 80 - 30).toFixed(0);       // -30 to +50px sideways sway
+                const rise = (Math.random() * 30 + 60).toFixed(0);         // 60–90vh of lift
+                const opacity = (Math.random() * 0.3 + 0.12).toFixed(2);   // faint
+
+                mote.style.left = center + '%';
+                mote.style.width = size + 'px';
+                mote.style.height = size + 'px';
+                mote.style.setProperty('--mote-x', driftX + 'px');
+                mote.style.setProperty('--mote-rise', '-' + rise + 'vh');
+                mote.style.setProperty('--mote-opacity', opacity);
+                mote.style.animation = `mote-drift ${duration}s linear ${delay}s infinite`;
+
+                dust.appendChild(mote);
+            }
+        }
+
+        // The room remembers: on a return visit, keep a light on for them
+        function rememberVisit() {
+            try {
+                const KEY = 'jellytoes_visited';
+                if (localStorage.getItem(KEY)) {
+                    document.querySelector('.hero-container').classList.add('room-remembers');
+                }
+                localStorage.setItem(KEY, Date.now());
+            } catch (e) {
+                // Private mode or storage disabled — no memory, no harm
+            }
+        }
+
         // Add loading animation
         window.addEventListener('load', () => {
             document.body.classList.add('loaded');
-            
+
+            generateDust();
+            rememberVisit();
+
             // Reset initialization flag on page load
             window.hotspotsInitialized = false;
             
