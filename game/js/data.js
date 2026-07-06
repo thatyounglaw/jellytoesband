@@ -121,7 +121,7 @@ The Mellotron plays one last note, rich with brass, and the spirits disperse int
 
 Perhaps civilization requires more structure than we admit. Perhaps order is not the opposite of liberty, but its prerequisite.
 
-The Professor's work is complete.`,
+The tapes spin down. For the first time in fifty years, the machine is quiet.`,
             philosophyQuote: '"The condition of man is a condition of war of everyone against everyone." - Thomas Hobbes'
         },
         freedom: {
@@ -135,7 +135,7 @@ The Mellotron plays one last note, warm strings echoing, and the spirits dispers
 
 Perhaps liberty is not chaos, but the foundation upon which all else is built. Perhaps individuals can be trusted after all.
 
-The Professor's work is complete.`,
+The reels come to rest. The machine remembers everything, and demands nothing.`,
             philosophyQuote: '"Where there is no law, there is no freedom." - John Locke'
         },
         balance: {
@@ -151,7 +151,7 @@ The Mellotron plays one last chord - all instruments in harmony - and the spirit
 
 Perhaps the synthesis is not an answer, but a question that must be asked again and again.
 
-The Professor's work is complete - and continues.`,
+The tapes spin down - but the argument, like any good song, keeps playing long after the record ends.`,
             philosophyQuote: '"The public thing is to be treated as a public thing, discussed and deliberated upon by all." - Hannah Arendt'
         },
         witness: {
@@ -173,7 +173,7 @@ The Mellotron plays a final, haunting note.
 
 She fades - but you sense she's not gone. Just waiting. Watching.
 
-The Professor's work is complete - and its witness remains.`,
+The reels rest. The witness remains.`,
             philosophyQuote: '"The sad truth is that most evil is done by people who never make up their minds to be good or evil." - Hannah Arendt'
         }
     },

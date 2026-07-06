@@ -29,6 +29,9 @@ const Game = {
         endingAvailable: false,
         hasStarted: false,
         codexOpen: false,
+        onboardingStage: 0,      // 0 press-a-key, 1 try-a-chord, 2 go-deeper, 3 done
+        combosSinceArendt: 0,    // trio/quartet plays without the eighth voice
+        hintFadeTimer: null,
 
         // Beat-driven dialogue
         isDialogueActive: false,
@@ -93,6 +96,9 @@ const Game = {
             resonanceBars: document.getElementById('resonance-bars'),
             unlockedCount: document.getElementById('unlocked-count'),
             instructionsHint: document.getElementById('instructions-hint'),
+            hintLine: document.getElementById('hint-line'),
+            helpButton: document.getElementById('help-button'),
+            helpPopover: document.getElementById('help-popover'),
 
             // Philosopher slots
             philosopherLeft: document.getElementById('philosopher-left'),
@@ -142,9 +148,16 @@ const Game = {
         });
         this.elements.dialogueBox?.addEventListener('click', () => this.advanceDialogue());
 
+        // Help popover
+        this.elements.helpButton?.addEventListener('click', () => {
+            this.elements.helpPopover?.classList.toggle('hidden');
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (this.state.codexOpen) {
+                if (!this.elements.helpPopover?.classList.contains('hidden')) {
+                    this.elements.helpPopover.classList.add('hidden');
+                } else if (this.state.codexOpen) {
                     this.closeCodex();
                 } else if (Mellotron.pressedKeys?.size > 0) {
                     Mellotron.releaseAll();
@@ -223,10 +236,46 @@ const Game = {
             this.elements.finalChord?.classList.remove('hidden');
         }
 
-        // Fade the standing instructions after a while
-        setTimeout(() => {
-            this.elements.instructionsHint?.classList.add('faded');
-        }, 10000);
+        this.refreshHint();
+    },
+
+    /**
+     * Staged coach marks: the hint line advances as the player discovers
+     * singles, then duos, then deeper chords.
+     */
+    hintLines: [
+        'Press a key to commune with a philosopher...',
+        'Now hold a second key - two voices make a debate.',
+        'Keys stay held. Three and four voices go deeper... and the machine keeps a secret.',
+        null,
+    ],
+
+    setOnboardingStage(stage) {
+        if (stage <= this.state.onboardingStage) return;
+        this.state.onboardingStage = stage;
+        this.saveState();
+        this.refreshHint();
+    },
+
+    refreshHint() {
+        const hint = this.elements.instructionsHint;
+        const line = this.hintLines[Math.min(this.state.onboardingStage, this.hintLines.length - 1)];
+        if (!hint) return;
+
+        if (line === null || line === undefined) {
+            hint.classList.add('faded');
+            return;
+        }
+
+        if (this.elements.hintLine) {
+            this.elements.hintLine.textContent = line;
+        }
+        hint.classList.remove('faded');
+
+        if (this.state.hintFadeTimer) clearTimeout(this.state.hintFadeTimer);
+        this.state.hintFadeTimer = setTimeout(() => {
+            hint.classList.add('faded');
+        }, 12000);
     },
 
     /**
@@ -237,6 +286,8 @@ const Game = {
         Object.keys(this.state.resonance).forEach(id => { this.state.resonance[id] = 0; });
         this.state.combinationsPlayed = new Set();
         this.state.endingAvailable = false;
+        this.state.onboardingStage = 0;
+        this.state.combosSinceArendt = 0;
         Object.values(GameData.philosophers).forEach(p => { p.unlocked = false; });
 
         this.clearState();
@@ -265,8 +316,6 @@ const Game = {
         this.state.keyPressTimeout = setTimeout(() => {
             this.processKeyChord();
         }, this.config.chordDetectionTime);
-
-        this.elements.instructionsHint?.classList.add('faded');
     },
 
     /**
@@ -399,6 +448,7 @@ const Game = {
         this.unlockPhilosopher(philosopherId);
         this.addResonance(philosopherId, 3);
         this.state.combinationsPlayed.add(noteLetter);
+        this.setOnboardingStage(1);
 
         this.showPhilosopher(philosopherId, 'center');
         this.startBeats([{ kind: 'line', speaker: philosopherId, text: quote }]);
@@ -427,6 +477,7 @@ const Game = {
         this.addResonance(phil1Id, 5);
         this.addResonance(phil2Id, 5);
         this.state.combinationsPlayed.add(dialogueKey);
+        this.setOnboardingStage(2);
 
         this.showPhilosopher(phil1Id, 'left');
         this.showPhilosopher(phil2Id, 'right');
@@ -464,6 +515,8 @@ const Game = {
             this.addResonance('arendt', 15);
         }
         this.state.combinationsPlayed.add(synthesisKey);
+        this.setOnboardingStage(3);
+        this.trackArendt(arendtAppears);
 
         const slots = ['left', 'center', 'right'];
         philosophers.forEach((id, i) => this.showPhilosopher(id, slots[i]));
@@ -473,7 +526,7 @@ const Game = {
             return;
         }
 
-        this.startBeats(this.buildBeats('trio', entry, sortedNotes));
+        this.startBeats(this.withArendtNudge(this.buildBeats('trio', entry, sortedNotes), arendtAppears));
     },
 
     /**
@@ -501,6 +554,8 @@ const Game = {
             this.addResonance('arendt', 15);
         }
         this.state.combinationsPlayed.add(synthesisKey);
+        this.setOnboardingStage(3);
+        this.trackArendt(arendtAppears);
 
         // Only 3 slots; the fourth voice speaks from the dark
         const slots = ['left', 'center', 'right'];
@@ -511,7 +566,36 @@ const Game = {
             return;
         }
 
-        this.startBeats(this.buildBeats('quartet', entry, sortedNotes));
+        this.startBeats(this.withArendtNudge(this.buildBeats('quartet', entry, sortedNotes), arendtAppears));
+    },
+
+    /**
+     * Track deep chords played without finding the eighth voice
+     */
+    trackArendt(arendtAppears) {
+        if (arendtAppears) {
+            this.state.combosSinceArendt = 0;
+        } else if (!this.state.philosophersUnlocked.has('arendt')) {
+            this.state.combosSinceArendt += 1;
+        }
+    },
+
+    /**
+     * Every fifth deep chord without her, the machine hints at the
+     * eighth reel — inserted as a stage beat just before the concord.
+     */
+    withArendtNudge(beats, arendtAppears) {
+        if (arendtAppears) return beats;
+        if (this.state.philosophersUnlocked.has('arendt')) return beats;
+        if (this.state.combosSinceArendt === 0 || this.state.combosSinceArendt % 5 !== 0) return beats;
+
+        const nudge = {
+            kind: 'stage',
+            arendt: true,
+            text: 'Somewhere in the machine, an eighth reel stirs... it listens for the chords where power talks too loudly among itself.',
+        };
+        beats.splice(beats.length - 1, 0, nudge);
+        return beats;
     },
 
     /**
@@ -1073,7 +1157,13 @@ const Game = {
 
             const portrait = (isUnlocked && typeof Portraits !== 'undefined' && Portraits.render)
                 ? Portraits.render(id)
-                : (isUnlocked ? philosopher.name.charAt(0) : '?');
+                : (isUnlocked ? philosopher.name.charAt(0) : (id === 'arendt' ? '♮' : '?'));
+
+            // The locked eighth card is a riddle, not a blank
+            const lockedName = id === 'arendt' ? 'The Eighth Reel' : 'Unknown';
+            const lockedHint = id === 'arendt'
+                ? 'She listens when power talks too loudly among itself.'
+                : 'Play to discover';
 
             html += `
                 <div class="codex-card ${isUnlocked ? 'unlocked' : 'locked'}"
@@ -1081,10 +1171,10 @@ const Game = {
                      style="--phil-color: ${color}">
                     <div class="codex-card-portrait">${portrait}</div>
                     <div class="codex-card-name">
-                        ${isUnlocked ? philosopher.name : 'Unknown'}
+                        ${isUnlocked ? philosopher.name : lockedName}
                     </div>
                     <div class="codex-card-resonance">
-                        ${isUnlocked ? `Resonance: ${Math.round(resonance)}` : 'Play to discover'}
+                        ${isUnlocked ? `Resonance: ${Math.round(resonance)}` : lockedHint}
                     </div>
                 </div>
             `;
@@ -1181,6 +1271,8 @@ const Game = {
             resonance: this.state.resonance,
             combinationsPlayed: Array.from(this.state.combinationsPlayed),
             endingAvailable: this.state.endingAvailable,
+            onboardingStage: this.state.onboardingStage,
+            combosSinceArendt: this.state.combosSinceArendt,
         };
         try {
             localStorage.setItem('mellotronSave', JSON.stringify(saveData));
@@ -1197,6 +1289,8 @@ const Game = {
                 this.state.resonance = Object.assign(this.state.resonance, saveData.resonance || {});
                 this.state.combinationsPlayed = new Set(saveData.combinationsPlayed || []);
                 this.state.endingAvailable = !!saveData.endingAvailable;
+                this.state.onboardingStage = saveData.onboardingStage || 0;
+                this.state.combosSinceArendt = saveData.combosSinceArendt || 0;
 
                 this.state.philosophersUnlocked.forEach(id => {
                     if (GameData.philosophers[id]) {

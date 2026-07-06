@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Mellotron of Lost Voices | Jellytoes</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='72' font-size='68' text-anchor='middle' fill='%23D4A574'%3E%E2%99%AE%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,11 +108,24 @@
             <button id="final-chord" class="hidden">♮ The Final Chord awaits</button>
 
 
-            <!-- Instructions Hint -->
+            <!-- Instructions Hint (staged coach marks) -->
             <div id="instructions-hint">
-                <p>Press a key to commune with a philosopher...</p>
-                <p class="hint-small">Keys stay held — click one again to lift it. Hold two, three, or four for debates.</p>
+                <p id="hint-line">Press a key to commune with a philosopher...</p>
                 <p class="hint-keyboard">Keyboard: Z X C V B N M (lower) • Q W E R T Y U I (upper) • Esc lifts all</p>
+            </div>
+
+            <!-- Help -->
+            <button id="help-button" aria-label="How to play">?</button>
+            <div id="help-popover" class="hidden">
+                <h3>How the machine works</h3>
+                <ul>
+                    <li><strong>One key</strong> summons a philosopher. Low keys brood, high keys blaze.</li>
+                    <li><strong>Two, three, or four keys</strong> summon a debate — every combination is different.</li>
+                    <li>Keys <strong>stay held</strong> until you click them again. <em>Lift all keys</em> or press <kbd>Esc</kbd> to silence the machine.</li>
+                    <li>Click the script (or press <kbd>Space</kbd>) to continue a debate. Every debate ends in a <strong>concord</strong> — let it ring.</li>
+                    <li>Seven voices live on the keys. <strong>An eighth is hidden.</strong></li>
+                </ul>
+                <p class="help-keys">Keyboard: <kbd>Z</kbd>–<kbd>M</kbd> lower octave · <kbd>Q</kbd>–<kbd>I</kbd> upper</p>
             </div>
         </div>
 
