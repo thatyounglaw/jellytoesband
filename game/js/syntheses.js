@@ -1832,100 +1832,145 @@ const Syntheses = {
             philosophers: ["nietzsche", "locke", "voltaire", "mill"],
             title: "The Liberal Tradition and Its Critic",
             arendtAppears: false,
-            preamble: "Three architects of liberalism meet their great antagonist.",
+            preamble: "Three architects of liberalism, one demolition consultant - and a chord that cannot stay where it is.",
             movements: [
                 {
-                    theme: "Is Liberalism Enough?",
+                    theme: "The Tradition States Its Case",
                     exchanges: [
-                        { speaker: "locke", text: "Natural rights, limited government, consent - the foundation of free society." },
-                        { speaker: "voltaire", text: "Free thought, tolerance, critique of authority - the engine of progress." },
-                        { speaker: "mill", text: "Individual liberty, the harm principle, experiments in living - human flourishing." },
-                        { speaker: "nietzsche", text: "Your liberalism produces the last man - comfortable, mediocre, incapable of greatness!" }
+                        { speaker: "locke", text: "The foundation, gentlemen, since I poured it: government by consent, toleration by right, property by labor. Modest materials - but observe what stands on them: every parliament that outlived its king." },
+                        { speaker: "voltaire", text: "And I supplied the ventilation, John - without free air the finest foundation grows mold. Écrasez l'infâme was pest control, nothing loftier. A liberal order is one where the fool who calls me a fool tonight prints it tomorrow, and we dine on Thursday." },
+                        { speaker: "mill", text: "And I, arriving late, wrote the maintenance manual. Consent decays into custom, toleration into indifference - liberty must be EXERCISED, gentlemen, like a limb. Hence my whole doctrine in one line: the worth of a state, in the long run, is the worth of the individuals composing it." },
+                        { speaker: "nietzsche", text: "*a single organ note, held* How sturdy. How ventilated. How maintained. And WHOM does it produce, this machinery running at last as designed? I have seen him - the last man, who blinks. 'We have invented happiness,' he says, and blinks. Your cathedral of rights, and inside it, a man with no chaos left in him, no star to give birth to. Your tradition does not fail, gentlemen. It SUCCEEDS. That is my entire indictment." }
+                    ]
+                },
+                {
+                    theme: "The Chord Demands",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Then improve our tenant, Friedrich, but touch the house and I recall the Bastille's interior décor. Your higher man has historically arrived on horseback, requisitioning." },
+                        { speaker: "locke", text: "Yet mark, Monsieur - we cannot simply dismiss him. My consent presumes men worth consulting; a consenting herd is Friedrich's point wearing my vocabulary. The critic has found a room I left unbuilt: what the free man is FOR." },
+                        { speaker: "mill", text: "That room was my nightmare before it was your indictment, Friedrich - I wrote it as the despotism of custom, mankind ceasing to be progressive from sheer comfort. So build it WITH us: liberty as the greenhouse of exactly the excellence you demand. Genius needs an atmosphere of freedom - your Overman suffocates in your own barracks." },
+                        { speaker: "nietzsche", text: "And there, John Stuart, you almost seduce me - the one Englishman I would spare! Keep your greenhouse, then. But know what you have conceded: liberalism cannot rest in itself; it is a BRIDGE or it is a barn. Your tradition survives only leaning toward what exceeds it. Lean, gentlemen. The chord is already leaning." }
                     ]
                 }
             ],
-            finale: "Liberalism defended on three fronts, attacked on one - but perhaps strengthened by the challenge.",
-            resolution: "Perhaps liberalism needs its critics to avoid the comfortable mediocrity Nietzsche fears."
+            finale: "The dominant seventh hangs, aching for a tonic no one in the room can supply alone - and everyone hears where it must go.",
+            resolution: "A dominant seventh: the chord that cannot stay, only lead. Liberalism resolved and satisfied is the last man's lullaby; kept leaning toward an excellence it cannot decree, it remains music. The ache is load-bearing."
         },
 
         'quartet_B_E_F_G': {
             philosophers: ["nietzsche", "rousseau", "voltaire", "mill"],
             title: "Culture and Critique",
             arendtAppears: false,
-            preamble: "Four cultural critics - each dissatisfied with their world in different ways.",
+            preamble: "Four men bite the hand that taught them to write - and take careful notes on each other's teeth.",
             movements: [
                 {
-                    theme: "What's Wrong With Us?",
+                    theme: "The Reports",
                     exchanges: [
-                        { speaker: "voltaire", text: "Superstition and intolerance! We cling to absurd beliefs and persecute those who question." },
-                        { speaker: "rousseau", text: "Inauthenticity and inequality! We perform for each other instead of living truly." },
-                        { speaker: "mill", text: "Conformity and tyranny of majority! We crush eccentricity and punish difference." },
-                        { speaker: "nietzsche", text: "Weakness and ressentiment! We call our failures virtues and drag down the exceptional." }
+                        { speaker: "voltaire", text: "My report is brief, gentlemen, and profitable: our culture believes absurdities, and therefore commits atrocities - I have traced the supply chain personally. Superstition upstream, Saint Bartholomew downstream. The correction is also brief: laughter, applied at the source, daily." },
+                        { speaker: "rousseau", text: "Mine runs longer, Monsieur, because the disease does. I arrived in Paris and watched a civilization perform itself: wit without warmth, friendship by subscription, men so polished no one could find them. Your laughter is not upstream of that - it IS that. The atrocity begins where sincerity dies." },
+                        { speaker: "mill", text: "My district reports a quieter malady: nothing so vivid as massacre or masquerade - merely conformity, settling like coal dust. Opinions worn like hats, lives lived as apologies. Where Monsieur finds cruelty and Jean-Jacques performance, I find something worse, because voluntary: persons shrinking into 'one does' and 'one does not.'" },
+                        { speaker: "nietzsche", text: "And my report subsumes all three, with citations. Cruelty, masquerade, coal dust - symptoms, gentlemen, of one condition: ressentiment. A culture that could not have what is noble redefined nobility as a disease, then prescribed itself as the cure. You are describing the sickroom's furniture. I have identified the patient - and I am ALSO the fever chart." }
+                    ]
+                },
+                {
+                    theme: "The Critics Examined",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then let us examine the examiners, since Friedrich volunteers. Every line I wrote against society was written FOR its applause - I denounced letters in a prize essay and wept over my own reviews. The critic of performance, performing. I say it before Voltaire can." },
+                        { speaker: "voltaire", text: "Too late, Jean-Jacques - I have said it for twenty years, and charged less. But turnabout: I mocked fanaticism from a château staffed by its beneficiaries; I ridiculed power and banked its pensions. Culture pays its critics in the very coin they audit. There is my report's missing appendix." },
+                        { speaker: "mill", text: "Mine as well, gentlemen: I indicted conformity in prose so scrupulously balanced that Parliament mistook it for agreement. The critic of custom, punctual to a fault. And yet - here is the strange comfort - our compromised reports were READ. The culture keeps its accusers on salary. Why?" },
+                        { speaker: "nietzsche", text: "Because, John Stuart, a culture is precisely the animal that needs its own bite! A people that cannot digest its critics into nourishment is already a corpse in ceremonial dress. We four are not the culture's enemies; we are its metabolism. It made us sharp, we keep it living - and neither party will ever admit the arrangement aloud. Except, apparently, tonight." }
                     ]
                 }
             ],
-            finale: "Superstitious, inauthentic, conformist, resentful - four diagnoses of cultural disease.",
-            resolution: "Perhaps all four diseases are symptoms of the same underlying condition."
+            finale: "Four reports filed against the culture - which binds them in leather, shelves them with honors, and grows.",
+            resolution: "E minor, the critics' key: wistful, filial, unresolved into blame. They flayed the culture that fed them, and the flaying fed it. Critique is how a civilization loves itself with a straight face."
         },
 
         'quartet_C_D_E_G': {
             philosophers: ["hobbes", "locke", "rousseau", "mill"],
             title: "The Social Contract Evolved",
             arendtAppears: false,
-            preamble: "The social contract tradition from its origins through its refinement.",
+            preamble: "Why do we stay together? Fear, trust, regret, and hope compare leases on the same crowded house.",
             movements: [
                 {
-                    theme: "Why Do We Live Together?",
+                    theme: "Why We Stay",
                     exchanges: [
-                        { speaker: "hobbes", text: "Fear drives us together. Without the sovereign, life is war." },
-                        { speaker: "locke", text: "Reason brings us together. We recognize mutual advantage in cooperation." },
-                        { speaker: "rousseau", text: "Corruption brought us together - and chains us still." },
-                        { speaker: "mill", text: "We live together to flourish - society enables what isolation prevents." }
+                        { speaker: "hobbes", text: "The original lease, gentlemen, in my hand: we stay because outside is worse. Fear is an honest landlord - collects on time, never flatters. Every clause since has been renovation; mine is the roof." },
+                        { speaker: "locke", text: "A roof, Thomas - but men do not live in roofs. My clause added the reason anyone signs willingly: the house protects what each brought to it - his labor, his conscience, his say in the household rules. Fear herds men into caves. Trust builds streets." },
+                        { speaker: "rousseau", text: "And my clause is the one nobody wanted notarized: we stay because we are RUINED for solitude - softened, entangled, grown into one another like roots under a shared wall. I signed under protest and weep at renewals. But I signed. The heart is a co-signatory." },
+                        { speaker: "mill", text: "Then permit the late amendment, drafted after your centuries of tenancy: we stay for what only the crowded house makes possible - the collision of minds, the division of labors and of sympathies, the fact that no one discovers who he is in an empty room. We stay, in short, because leaving would be smaller." }
+                    ]
+                },
+                {
+                    theme: "The Renewal",
+                    exchanges: [
+                        { speaker: "locke", text: "Then observe what we hold, Thomas: four different signatures, one standing house. And the miracle you never priced - the lease has been AMENDED for three centuries without burning the building. That was my wager against you, and I believe I have won it slowly." },
+                        { speaker: "hobbes", text: "Won it under a roof that never once blew off - grant the roof its dull victory. But I concede this much; enter it in the minutes: I built for tenants who would merely refrain from murder. They have instead put up bookshelves. The house exceeded its architect. Buildings do." },
+                        { speaker: "rousseau", text: "Then let an old tenant say it plainly, since the roof and the fences have made their peace: what began as shelter has become - I use the word carefully, gentlemen - a HOME. Not Eden; the garden is lost, and I have stopped digging for the gate. But company in exile, honestly kept, is no small clause." },
+                        { speaker: "mill", text: "Then let the amendment stand as our accord: the contract is not a document but a practice - renewed each time a tenant is heard, revised each time one dissents, and roomier, we may hope, with every generation of signatures. I move we adopt it. Seeing four hands, gentlemen - carried." }
                     ]
                 }
             ],
-            finale: "Fear, reason, corruption, flourishing - four stories about the same arrangement.",
-            resolution: "Perhaps society is all of these - our protection, our opportunity, our prison, and our garden."
+            finale: "Four signatures on one renewing lease - fear's roof, trust's walls, the heart's hearth, and a door that opens outward.",
+            resolution: "C major with an added ninth: genuine accord, plus one bright tone of the not-yet. They stay - fear, trust, love, and hope co-signing - and the added note is next year's tenant, already expected."
         },
 
         'quartet_C_D_F_G': {
             philosophers: ["hobbes", "locke", "voltaire", "mill"],
             title: "The Making of the Modern State",
             arendtAppears: false,
-            preamble: "Four thinkers who shaped how we think about government.",
+            preamble: "Order, rights, light, and restraint: the modern state promises all four. Its draftsmen check the arithmetic.",
             movements: [
                 {
-                    theme: "What Should Government Do?",
+                    theme: "The Promises",
                     exchanges: [
-                        { speaker: "hobbes", text: "Maintain order! Everything else depends on security from violence." },
-                        { speaker: "locke", text: "Protect rights! Life, liberty, property - nothing more, nothing less." },
-                        { speaker: "voltaire", text: "Enable progress! Support reason, crush superstition, tolerate difference." },
-                        { speaker: "mill", text: "Maximize liberty! Prevent harm, then leave individuals alone to flourish." }
+                        { speaker: "hobbes", text: "The first promise is mine and remains the mortgage on all others: protection. A state that cannot keep its subjects alive keeps no other appointments. Everything on your agendas, gentlemen, is scheduled inside my peace." },
+                        { speaker: "locke", text: "The second promise limits the first, Thomas, or the first devours the calendar: protection OF something - life, liberty, estate - and by consent. A state that guards its subjects as a farmer guards cattle has kept your promise and broken mine." },
+                        { speaker: "voltaire", text: "The third promise is candor, gentlemen - mine by adverse possession, no minister having claimed it. The modern state operates in daylight or it operates a dungeon with stationery. Publish the budgets, the trials, the salaries; a government embarrassed by arithmetic is confessing." },
+                        { speaker: "mill", text: "And the fourth promise is restraint - the strangest of the four, being a promise NOT to act. Past the prevention of harm, the state's help is a trespass with good references. I ask of every bureau what I ask of every benefactor: did anyone ring for you?" }
+                    ]
+                },
+                {
+                    theme: "The Arithmetic",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Now audit the interactions, for the promises dine at each other's expense. Thomas's protection, fully funded, buys my daylight a curfew. Every clerk of order I have met considers candor a security risk - usually his own." },
+                        { speaker: "locke", text: "And restraint against protection, Monsieur - the oldest crossfire. Emergencies enlarge the first promise and suspend the other three; I have watched trustees discover the house is easiest to guard with the household confined to it. Hence my remedy of last resort, which Thomas will now denounce." },
+                        { speaker: "hobbes", text: "I will, and briefly: your remedy dissolves the government whenever the governed feel dissolved. But I have my own entry for the audit, priced honestly - a protection never questioned becomes a protection racket. The sword, unwatched, invoices whom it pleases. I said men need a common power. I never said the power needed no arithmetic." },
+                        { speaker: "mill", text: "Then the sum, gentlemen, and it will not total: four promises, each true, each unlimited only at the others' expense. The modern state is not a solved equation but a standing negotiation - order against right, light against secrecy, help against trespass - and its citizens are the arithmetic, done daily or done wrong." }
                     ]
                 }
             ],
-            finale: "Order, rights, progress, liberty - the modern state promises all four.",
-            resolution: "The question is whether any state can deliver all four - and what happens when they conflict."
+            finale: "Four promises pinned to one charter, pulling four directions - the document holds precisely because the tension does.",
+            resolution: "Suspended - the chord of pending business. The modern state is never finished being founded: its four promises balance only in motion, and they stay honest exactly as long as the audit stays open."
         },
 
         'quartet_C_E_F_G': {
             philosophers: ["hobbes", "rousseau", "voltaire", "mill"],
             title: "Security, Nature, Reason, Freedom",
             arendtAppears: false,
-            preamble: "Four fundamental values - each defended as primary, each challenged by the others.",
+            preamble: "Four first principles, each claiming the downbeat. The measure begins anyway.",
             movements: [
                 {
-                    theme: "What Comes First?",
+                    theme: "The Claims of Priority",
                     exchanges: [
-                        { speaker: "hobbes", text: "Security first! Without it, no nature, reason, or freedom survives." },
-                        { speaker: "rousseau", text: "Nature first! Your 'security' is a cage; reason and freedom corrupt us." },
-                        { speaker: "voltaire", text: "Reason first! It demolishes superstition and shows the way to all else." },
-                        { speaker: "mill", text: "Freedom first! Security, nature, and reason serve human flourishing, not vice versa." }
+                        { speaker: "hobbes", text: "Security first, gentlemen, by the logic of prerequisites: the dead hold no principles. Before your nature walks, your reason publishes, or your freedom experiments, someone must guarantee the walker, the press, and the laboratory a tomorrow. I am not first by merit. I am first by clock." },
+                        { speaker: "rousseau", text: "The clock lies, Thomas - nature was first by BIRTH. Before your gates and guarantees there was the body that needed neither: sound, self-sufficient, pitying. Security of what, if the thing secured is already deformed? You bolt the door of a house whose tenant died in the fitting rooms." },
+                        { speaker: "voltaire", text: "Chronology twice over, gentlemen, and both irrelevant - the question is not what came first but what CORRECTS the others. That is reason, and I demonstrate: Thomas, your security, unexamined, garrisons itself; Jean-Jacques, your nature, unexamined, is a memoir. Reason is the one principle at this table that can audit the table." },
+                        { speaker: "mill", text: "And yet, Monsieur, an audit needs a client. Security for whom, nature toward what, reason in whose service? Freedom is my candidate - not as eldest but as PURPOSE. The others are scaffolding, and scaffolding that outlives its building is called a cage. I am content to be last, gentlemen. Ends usually are." }
+                    ]
+                },
+                {
+                    theme: "The Downbeat That Never Comes",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then hear what your orderings do to each other in practice. John Stuart, I have seen your 'purpose' from below: freedom crowning a man too hungry to use it is a paper hat. Until the body and the heart are restored, your end arrives at an empty address." },
+                        { speaker: "voltaire", text: "And I have seen YOUR restoration prescribed, Jean-Jacques - by men who decided what nature intended and enforced the intention. Every principle at this table, granted the downbeat, conducts the rest at gunpoint. Yes, even mine. Reason unchecked becomes a tribunal. I have watched it powder its wig." },
+                        { speaker: "hobbes", text: "Then note the curiosity, gentlemen: each principle is poison as sovereign and medicine as minister. My security serves; enthroned, it embalms. The truth is disagreeable to all four of us equally - the cabinet governs, and the crown stays empty." },
+                        { speaker: "mill", text: "An empty crown, Thomas - you of all men proposing it! Then let the measure begin without a downbeat: security keeping watch, nature keeping conscience, reason keeping accounts, freedom keeping the destination - and each keeping, above all, the others off the throne. It is not harmony, gentlemen. It may be government." }
                     ]
                 }
             ],
-            finale: "Security, nature, reason, freedom - each claims priority, each depends on the others.",
-            resolution: "Perhaps the question is not 'which first?' but 'how together?'"
+            finale: "Four principles circle an empty throne, each guarding it - from the other three, and from itself.",
+            resolution: "Suspended: no principle takes the downbeat, and the music runs on the waiting. First things refuse to come first - a polity is four claims held in mid-air, and the holding, sustained, is the state."
         }
     }
 };
