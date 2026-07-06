@@ -207,33 +207,39 @@ const Syntheses = {
             philosophers: ["nietzsche", "hobbes"],
             title: "Leviathan and Overman",
             exchanges: [
-                { speaker: "hobbes", text: "Your Overman, Friedrich - would he not destroy the very order that allows civilization to exist?" },
-                { speaker: "nietzsche", text: "Your civilization, Thomas, is a cage for the spirit! The Overman does not destroy order - he creates new values beyond your petty securities." }
+                { speaker: "hobbes", text: "Your Overman, Friedrich - what is he but my state of nature issued a library card? Remove the common power, and men like him do not create values. They create widows." },
+                { speaker: "nietzsche", text: "And your Leviathan is fear cast in bronze, Thomas! You met the abyss and built a bureaucracy on top of it. I met the same abyss - and learned to dance at the edge." },
+                { speaker: "hobbes", text: "Dancing at the abyss is fine sport for one professor with a pension. I legislate for the millions beneath him, who fall in." },
+                { speaker: "nietzsche", text: "No - you legislate for their fear, and notarize the cage as a covenant! Listen to how close our notes are, Thomas: a half-step. You looked into man and flinched. I looked and laughed. That semitone is the whole of philosophy." }
             ],
-            tension: "Security against greatness. The herd protected versus the individual unleashed.",
-            resolution: "Perhaps both see humanity clearly - one its weakness, the other its potential."
+            tension: "The two notes closest together and hardest to sound at once: terror managed, terror transfigured.",
+            resolution: "A minor second - dissonance itself. Both begin from the same dreadful glimpse of man uncaged; they grind because neither will look away first. The friction is the music."
         },
 
         'duo_B_D': {
             philosophers: ["nietzsche", "locke"],
             title: "Natural Rights vs. Created Values",
             exchanges: [
-                { speaker: "locke", text: "Natural rights exist independent of human will, Friedrich. They are discovered, not created." },
-                { speaker: "nietzsche", text: "There is nothing 'natural' about your rights, John! They are Christian morality in secular dress. All values are created - the question is by whom." }
+                { speaker: "locke", text: "Natural rights exist independent of human will, Friedrich. They are discovered, not created - as one discovers a law of motion, not by preferring it." },
+                { speaker: "nietzsche", text: "There is nothing 'natural' about your rights, John! They are Christian morality in a powdered wig - the slave revolt in ethics, notarized. All values are created. The only honest question is: by whom, and for whose benefit?" },
+                { speaker: "locke", text: "By reason, which is neither mine nor yours but common to everyone who consults it. Call that Christian if you like - the arithmetic works in any church, or in none." },
+                { speaker: "nietzsche", text: "You dress your preferences in geometry and call the tailoring 'nature.' Have the courage of your own creation, John! You MADE those rights. They are magnificent - as inventions." }
             ],
-            tension: "Rights as eternal truths versus rights as noble lies.",
-            resolution: "Perhaps the question is not whether rights are 'natural' but whether believing so makes us better."
+            tension: "Rights as eternal truths versus rights as noble lies - and both men need them believed.",
+            resolution: "The chord lands minor, and even Nietzsche softens: if rights are inventions, says the silence between them, then inventing them was the most sacred thing men ever did."
         },
 
         'duo_B_E': {
             philosophers: ["nietzsche", "rousseau"],
             title: "Authenticity Wars",
             exchanges: [
-                { speaker: "rousseau", text: "Friedrich, we both despise the masks society forces us to wear. But you would become something new - I seek what we already were." },
-                { speaker: "nietzsche", text: "Your 'authentic self' is the greatest mask of all, Jean-Jacques! There is no self to find - only one to create! Your nostalgia is weakness dressed as virtue." }
+                { speaker: "rousseau", text: "Friedrich, we both despise the masks society forces on us. But you would become something new - I seek what we already were, before the fitting rooms of civilization." },
+                { speaker: "nietzsche", text: "Your 'authentic self' is the greatest mask of all, Jean-Jacques! There is no self to find - only one to create. Your nostalgia is weakness wearing virtue's costume." },
+                { speaker: "rousseau", text: "*hand to his chest* You wound me with my own longing. But answer this, creator: from what quarry will your invented self be cut, if not from the nature you deny exists?" },
+                { speaker: "nietzsche", text: "From everything I have suffered and overcome - including you! You are half my ancestry and all of my warning, Jean-Jacques: the first modern man to mistake his wounds for wings." }
             ],
             tension: "The authentic self: discovered in nature's mirror, or forged in will's furnace?",
-            resolution: "Both agree: society corrupts. They walk opposite directions from civilization's grave."
+            resolution: "A perfect fourth - plainsong, austere and open. Both flee the same masked city by opposite gates; at this distance, in the dark, their footsteps keep time."
         },
 
         'duo_B_F': {
@@ -253,11 +259,13 @@ const Syntheses = {
             philosophers: ["nietzsche", "mill"],
             title: "Utility vs. Greatness",
             exchanges: [
-                { speaker: "mill", text: "Friedrich, surely you must see that human happiness is the only rational foundation for ethics!" },
-                { speaker: "nietzsche", text: "Happiness! The goal of English shopkeepers! What of greatness, John? What of tragedy that ennobles? Your utility creates only comfortable last men." }
+                { speaker: "mill", text: "Friedrich, surely you must see that human happiness is the only rational foundation for ethics. What else could goodness even mean?" },
+                { speaker: "nietzsche", text: "Happiness! The daydream of English shopkeepers! What of greatness, John? What of the tragedy that ennobles? Your utility breeds only comfortable last men, blinking at the sun." },
+                { speaker: "mill", text: "Comfortable! Friedrich, I was raised as a calculating machine and it nearly killed me - poetry saved my life, not arithmetic. It is better to be Socrates dissatisfied than a fool satisfied. I built that room into my doctrine myself." },
+                { speaker: "nietzsche", text: "Then you are better than your doctrine - the kindest thing I shall say all evening. But a philosophy is judged by its average tenants, not its architect, John. And yours rents so very comfortably to mediocrity." }
             ],
-            tension: "The greatest happiness for the greatest number versus the highest achievement of the exceptional few.",
-            resolution: "Mill calculates contentment. Nietzsche demands magnificence. Neither asks if both are possible."
+            tension: "The greatest happiness against the highest man - courtesy against lightning.",
+            resolution: "A minor sixth - the poets' interval, sweet with an ache in it. Mill concedes that greatness matters; Nietzsche concedes Mill is no last man. Socrates dissatisfied signs both ledgers."
         },
 
         'duo_C_D': {
@@ -265,109 +273,129 @@ const Syntheses = {
             title: "The Social Contract Debate",
             exchanges: [
                 { speaker: "hobbes", text: "Ah, John! Still peddling your fantasy of reasonable men in nature? Without fear, without the sword - what stops them from tearing each other apart?" },
-                { speaker: "locke", text: "Thomas, your pessimism blinds you. Reason is not a thin veneer over brutishness - it is our essence. Men can covenant without a Leviathan breathing down their necks." }
+                { speaker: "locke", text: "Thomas, your pessimism blinds you. Reason is not a thin veneer over brutishness - it is our essence. Men can covenant without a Leviathan breathing down their necks." },
+                { speaker: "hobbes", text: "Essence! I wrote my book during a war fought entirely by men of essence, John - every one of them certain that reason rode on his side. Your reasonable men agree splendidly, right up until the harvest fails." },
+                { speaker: "locke", text: "And your frightened men obey splendidly, right up until the sovereign fails - and then what? You can offer only a new terror. My contract survives its magistrates, Thomas. Yours dies with its master." }
             ],
-            tension: "Two visions of the social contract: born from fear, or born from reason.",
-            resolution: "Yet both agree: some covenant is necessary. The question is its terms."
+            tension: "Two contracts one step apart: one signed in fear, one signed in trust.",
+            resolution: "A major second - a single step, and what a step: from 'men must be governed' to 'men may govern themselves.' Every constitution since is tuned somewhere between these two notes."
         },
 
         'duo_C_E': {
             philosophers: ["hobbes", "rousseau"],
             title: "The State of Nature",
             exchanges: [
-                { speaker: "rousseau", text: "Thomas, you paint natural man as a wolf! But it was YOUR precious civilization that taught him to be one." },
-                { speaker: "hobbes", text: "Romantic fool! Your 'noble savage' is a fever dream. Remove society's constraints and watch your gentle lambs become wolves." }
+                { speaker: "rousseau", text: "Thomas, you paint natural man as a wolf! But it was YOUR precious civilization that taught him to bite. You did the sitting for your own portrait." },
+                { speaker: "hobbes", text: "Romantic fool! Your noble savage is a fever dream in Alpine scenery. Remove society's constraints for one hungry winter and watch your gentle lambs learn the old arithmetic." },
+                { speaker: "rousseau", text: "I do not ask you to believe in lambs - only to check the date on your evidence. You met man AFTER the markets and muskets had finished with him, and mistook the patient's fever for his face." },
+                { speaker: "hobbes", text: "And you met him nowhere at all! But grant your fable, Jean-Jacques: if society made the wolf, then society is made of wolves now - and my sovereign remains exactly as necessary as before. Your Eden changes nothing but the epitaph." }
             ],
-            tension: "Two visions of our origins: war of all against all, or innocent solitude corrupted.",
-            resolution: "Perhaps neither remembered - they only imagined."
+            tension: "Two portraits of our first face, painted from memory by men who never saw it.",
+            resolution: "A major third, bright and unearned - like every story about origins. Neither remembered; both imagined; and each imagined precisely the first man his politics required."
         },
 
         'duo_C_F': {
             philosophers: ["hobbes", "voltaire"],
             title: "Fear vs. Wit",
             exchanges: [
-                { speaker: "voltaire", text: "Thomas, you would govern by fear. I prefer to govern by ridicule. Which is more effective?" },
-                { speaker: "hobbes", text: "Ridicule only works when people are safe enough to laugh! Without the sovereign's fear, your witty salon becomes a battlefield." }
+                { speaker: "voltaire", text: "Thomas, you would govern men by fear. I prefer ridicule - it is cheaper, funnier, and leaves no orphans. Which of us is the greater realist?" },
+                { speaker: "hobbes", text: "Ridicule works only where men are safe enough to laugh! Without the sovereign's peace, Monsieur, your glittering salon is a battlefield with better upholstery." },
+                { speaker: "voltaire", text: "Safe! I was thrashed by a nobleman's lackeys and then jailed for the impertinence of having been thrashed. Your sovereign held the cudgel's coat, Thomas. Forgive me if I keep my wit as a second sword." },
+                { speaker: "hobbes", text: "Keep it - and observe that you carried it to England to draw it freely, under a crown strong enough to ignore you. The joke requires a stage, Monsieur. The stage requires a guard." }
             ],
-            tension: "The pen or the sword? Perhaps the pen requires the sword's protection.",
-            resolution: "Voltaire laughs at tyrants. Hobbes asks who protects him while he laughs."
+            tension: "The pen or the sword - and the awkward fact that the pen writes best inside the sword's peace.",
+            resolution: "A perfect fourth, the herald's interval. The laugh needs the guard; the guard, unmocked, becomes the menace. Wit and sword circle one another - in tune, and never quite in trust."
         },
 
         'duo_C_G': {
             philosophers: ["hobbes", "mill"],
             title: "Security vs. Liberty",
             exchanges: [
-                { speaker: "hobbes", text: "Your liberty, John Stuart, is a luxury that only sovereign power makes possible. Without security, there is no freedom to enjoy." },
-                { speaker: "mill", text: "And yet your sovereign becomes the very threat we need protection from! Security purchased with liberty is no security at all." }
+                { speaker: "hobbes", text: "Your liberty, John Stuart, is a luxury purchased by sovereign power. There is no freedom of speech in the state of nature - only last words." },
+                { speaker: "mill", text: "And your sovereign becomes the very menace he was hired against, Thomas! Security purchased with liberty is a ransom, not a price - and the kidnapper never runs short of emergencies." },
+                { speaker: "hobbes", text: "Name me the year your liberties were worth more than your walls. There is no harm principle in a city under siege, John - there is bread, and the man who holds the gate." },
+                { speaker: "mill", text: "And when the siege lifts? The gatekeeper never resigns. Every emergency leaves the hinge of liberty a little stiffer - someone must remain free to ask whether the enemy is still out there at all." }
             ],
-            tension: "The eternal balance: how much freedom for how much safety?",
-            resolution: "Perhaps neither is absolute. Perhaps both must be negotiated, generation by generation."
+            tension: "The oldest ledger in politics: how much freedom for how much safety, and who audits the exchange?",
+            resolution: "A perfect fifth - the strongest consonance there is, and hollow without a third. Security and liberty sound mighty together; the chord's true character waits on what you place between them."
         },
 
         'duo_D_E': {
             philosophers: ["locke", "rousseau"],
             title: "Two Liberties",
             exchanges: [
-                { speaker: "locke", text: "Jean-Jacques, we both champion liberty, yet mean such different things by it!" },
-                { speaker: "rousseau", text: "Your liberty is the freedom to own, John. Mine is the freedom from ownership - from the very comparisons property forces upon us." }
+                { speaker: "locke", text: "Jean-Jacques, we both champion liberty, yet mean such different things by it that we might as well be playing different instruments." },
+                { speaker: "rousseau", text: "Yours is the liberty to own, John. Mine is liberty from ownership - from the endless comparing that property breeds in us. You freed the purse and called it the man." },
+                { speaker: "locke", text: "From ownership! The shirt on your back and the pen in your hand became property the instant your labor touched them. Without 'mine,' the word 'yours' has no meaning - and without either, no theft can even be named." },
+                { speaker: "rousseau", text: "The first fence was made of words, John! Before 'mine' there was enough. After it came envy, then law to guard the envy, then philosophy to flatter the law. You, my dear friend, are the third fence." }
             ],
-            tension: "Liberty to possess versus liberty from possession. Property as freedom's condition or its enemy.",
-            resolution: "Perhaps there are liberties in tension - and choosing is the burden of politics."
+            tension: "Liberty to possess against liberty from possession - property as freedom's foundation, or its first cage.",
+            resolution: "A major second - two liberties one step apart, each calling the other captivity. Politics is the art of walking that step every day without falling."
         },
 
         'duo_D_F': {
             philosophers: ["locke", "voltaire"],
             title: "Rights and Ridicule",
             exchanges: [
-                { speaker: "locke", text: "You mock the powerful with such skill, Voltaire. But mockery alone cannot establish rights." },
-                { speaker: "voltaire", text: "And your careful treatises gather dust while my pamphlets topple bishops! Sometimes laughter accomplishes what logic cannot." }
+                { speaker: "locke", text: "You mock the powerful with surpassing skill, Voltaire. But mockery cannot establish a single right. When the laughter dies down, what stands?" },
+                { speaker: "voltaire", text: "And your careful treatises gather dust on the shelves of the men they indict! My pamphlets have toppled bishops before breakfast, John. Laughter travels where logic must show papers at the border." },
+                { speaker: "locke", text: "Toppled bishops leave room for new bishops. Unless something is built where they stood - consent, law, right - your wit merely rotates the tyrants." },
+                { speaker: "voltaire", text: "Whereas unbuilt cathedrals fall on no one. Very well: you draft the constitution, and I shall keep the crowd awake for the reading. Neither of us alone is sufficient, John. Together we are very nearly a revolution." }
             ],
-            tension: "The philosopher's careful argument versus the satirist's devastating wit.",
-            resolution: "Perhaps revolution needs both - the idea and the ridicule that makes it acceptable."
+            tension: "The treatise no one reads against the joke no one forgets.",
+            resolution: "A minor third, warm in its melancholy: the idea gives the laughter something to defend, and the laughter gives the idea somewhere to live. Each is the other's memory."
         },
 
         'duo_D_G': {
             philosophers: ["locke", "mill"],
             title: "The Liberty Lineage",
             exchanges: [
-                { speaker: "locke", text: "I planted the seed, John Stuart. Natural liberty, limited government, consent of the governed." },
-                { speaker: "mill", text: "And I pruned the overgrowth. Your natural rights needed the harm principle - a clear line against both tyranny and chaos." }
+                { speaker: "locke", text: "I planted the seed, John Stuart: natural liberty, limited government, consent of the governed. Be careful what you prune in the name of tidiness." },
+                { speaker: "mill", text: "The overgrowth wanted pruning, sir. Your natural rights needed a working fence line - the harm principle. One clear rule against tyranny on one side and busybodies on the other." },
+                { speaker: "locke", text: "But mind your foundations. Cut right away from nature and nature's God, and liberty hangs from a single thread - usefulness. Threads snap, John, whenever the arithmetic changes." },
+                { speaker: "mill", text: "The thread has held my weight so far - but I take the warning. Then let us braid: your rights for the foundation, my principle for the fence, and dissent to walk the perimeter. Liberty is not inherited, sir. It is maintained." }
             ],
-            tension: "Two centuries of liberal thought in conversation.",
-            resolution: "The student refines the master. The tradition evolves."
+            tension: "Master and heir survey the estate of liberty: one asks what founds it, the other what fences it.",
+            resolution: "A perfect fourth - plain, load-bearing, cathedral masonry. The lineage holds: rights as the stone, utility as the mortar, and argument as the maintenance schedule."
         },
 
         'duo_E_F': {
             philosophers: ["rousseau", "voltaire"],
             title: "The Civilized Quarrel",
             exchanges: [
-                { speaker: "voltaire", text: "My dear Jean-Jacques, I received your book against the human race. Never has so much wit been used to make us beasts. Reading you makes one want to walk on all fours." },
-                { speaker: "rousseau", text: "*coldly* And yet you, Monsieur, will dine tonight with those who oppress the very people you pretend to champion. My wilderness is more honest than your salon." }
+                { speaker: "voltaire", text: "My dear Jean-Jacques, I received your book against the human race. Never has so much wit been spent making us long to be beasts. Reading you, one is seized by the urge to walk on all fours." },
+                { speaker: "rousseau", text: "*coldly* And yet tonight, Monsieur, you will dine with the very men who grind down the people you claim to champion. My wilderness is more honest than your salon." },
+                { speaker: "voltaire", text: "Honest! Jean-Jacques, no man on earth performs sincerity with greater artistry. I at least admit my theater - and I buy my friends their tickets." },
+                { speaker: "rousseau", text: "Better a performer who weeps real tears than a wit who laughs so he need never feel! You fear me, Voltaire, because I showed Europe the one thing your genius could not counterfeit: a heart." }
             ],
-            tension: "Two giants of the Enlightenment who despised each other - and perhaps themselves.",
-            resolution: "Progress through reason or return to nature? The debate outlived them both."
+            tension: "Two Enlightenment giants a half-step apart - close enough to share a century, far too close to share a room.",
+            resolution: "A minor second, the interval that beats and stings. They died five weeks apart and lie across the aisle from each other in the Panthéon - still, faintly, arguing. Some dissonances are how history keeps time."
         },
 
         'duo_E_G': {
             philosophers: ["rousseau", "mill"],
             title: "General Will vs. Individual",
             exchanges: [
-                { speaker: "rousseau", text: "John Stuart, your individual liberty is selfishness made respectable. The general will transcends such petty concerns!" },
-                { speaker: "mill", text: "And who determines this 'general will,' Jean-Jacques? The moment you force someone to be free, you have become the tyrant." }
+                { speaker: "rousseau", text: "John Stuart, your individual liberty is selfishness in respectable dress. The general will asks a higher question than 'what do I want?' - it asks what WE require!" },
+                { speaker: "mill", text: "And who pronounces this 'we,' Jean-Jacques? The moment you force a man to be free, you have invented the most dangerous tyrant of all - the one with a clean conscience." },
+                { speaker: "rousseau", text: "The general will is not the majority counting heads, John - it is each citizen asking 'what is best for us' instead of 'what is best for me.' The tyrant is precisely the man who cannot stop saying 'me.'" },
+                { speaker: "mill", text: "A beautiful question - and someone must still tally the answers. I have heard 'us' pronounced by remarkably few mouths, Jean-Jacques. Guard the dissenter first: he is how 'us' finds out it was wrong." }
             ],
-            tension: "The collective good versus individual sovereignty. Democracy's deepest dilemma.",
-            resolution: "Perhaps the general will must somehow include the dissenter - or it becomes mere majority tyranny."
+            tension: "The collective good against individual sovereignty - democracy interrogating its own pronoun.",
+            resolution: "A minor third, earnest and shadowed. The general will without dissent is tyranny; dissent without an 'us' is noise. Each keeps the other honest - which may be the general will after all."
         },
 
         'duo_F_G': {
             philosophers: ["voltaire", "mill"],
             title: "Expression's Champions",
             exchanges: [
-                { speaker: "voltaire", text: "You systematized what I merely practiced, John Stuart. Free speech not as privilege but as principle." },
-                { speaker: "mill", text: "And yet principle needs practice. Your pamphlets showed that ideas must sometimes be smuggled past the censor in jest." }
+                { speaker: "voltaire", text: "You systematized what I merely practiced, John Stuart - free speech as principle rather than privilege. I confess your version is more durable. Mine was more fun." },
+                { speaker: "mill", text: "Yours was also necessary, sir. My principle would never have survived a censor; your jokes walked straight past them wearing the censor's own hat. Theory owes a great debt to smuggling." },
+                { speaker: "voltaire", text: "Then we agree - alarming. Let me test the merchandise: must I defend the speech of the men who had me beaten? The fanatics, the fools, the critics of my plays?" },
+                { speaker: "mill", text: "Especially theirs. If all mankind minus one were of one opinion, silencing that one would be no more just than his silencing all mankind. Even the fool may be holding truth's other half - even, Voltaire, your critics." }
             ],
-            tension: "Theory and practice of free expression across two centuries.",
-            resolution: "Both knew: the truth requires no protection from challenge - only from silence."
+            tension: "The smuggler and the legislator of free expression, comparing methods across a century.",
+            resolution: "A major second - two workmen a step apart on the same scaffold. Truth needs no protection from challenge, only from silence; one man built that into law, the other into laughter."
         }
     },
 
