@@ -1600,80 +1600,116 @@ const Syntheses = {
             philosophers: ["nietzsche", "hobbes", "locke", "rousseau"],
             title: "Human Nature: Four Portraits",
             arendtAppears: false,
-            preamble: "What are human beings really like? Four radically different answers.",
+            preamble: "Four portraits of man hang in one gallery: predator, pupil, exile, sketch. The sitter, as usual, failed to appear.",
             movements: [
                 {
-                    theme: "The Human Condition",
+                    theme: "The Gallery",
                     exchanges: [
-                        { speaker: "hobbes", text: "Competitive, fearful, glory-seeking. Without restraint, we destroy each other." },
-                        { speaker: "locke", text: "Rational, capable of recognizing natural law. We can live in peace through reason." },
-                        { speaker: "rousseau", text: "Naturally good, corrupted by society. The savage was content; we are miserable." },
-                        { speaker: "nietzsche", text: "You all describe the herd! Some humans can overcome - can create new values." }
+                        { speaker: "hobbes", text: "Mine is painted from life, gentlemen - 1642 to 1651, England sitting for it daily. Subject: a creature of appetite and fear, dangerous chiefly when hopeful. I flatter no one. Flattery is how the sitting turned to shooting." },
+                        { speaker: "locke", text: "Grim work, Thomas, and the varnish is fear itself. Mine shows the same creature younger: a white paper, waiting. Paint him fearful and he learns fear; reason with him and he reasons. Your portrait is an accusation. Mine is a curriculum." },
+                        { speaker: "rousseau", text: "And both were painted indoors! Mine I sketched from the window - the subject before the academies got him: solitary, whole, pitying whatever suffers, comparing himself to no one. Every wrinkle you two recorded, civilization put there. You painted the frame and called it the face." },
+                        { speaker: "nietzsche", text: "Three finished portraits - how proud you are of the varnish! Mine I leave deliberately incomplete: man is the as-yet-undetermined animal, a sketch revising itself while you grind your pigments. Hang your certainties, gentlemen. Mine at least admits it is still wet." }
+                    ]
+                },
+                {
+                    theme: "The Sitter Speaks",
+                    exchanges: [
+                        { speaker: "locke", text: "Yet note what our disagreement proves. Four educated eyes, one species, no consensus - the sitter is either very various or very shy. My canvas at least explains the variety: different hands wrote on us." },
+                        { speaker: "hobbes", text: "Or the variety is costume, John, and the fear beneath is uniform. Strip any of your subjects - pupil, innocent, sketch - and maroon him one hungry winter, and my portrait walks in wearing his face. I have seen it happen to bishops." },
+                        { speaker: "rousseau", text: "What you saw, Thomas, was your patron's world confirming its own paint! Man shown wolves learns wolfing - your portrait TEACHES its subject; that is its horror. Hang mine in the schoolroom instead, and see what walks in twenty years hence." },
+                        { speaker: "nietzsche", text: "And there, Jean-Jacques, you betray the secret of all four easels: each of us paints the man his philosophy requires. The fear needs the wolf, the curriculum needs the paper, the indictment needs the exile - and I, yes, need the sketch. The portraits are self-portraits. They always were." }
                     ]
                 }
             ],
-            finale: "Fearful beasts, rational agents, corrupted innocents, potential Overmen - perhaps all at once.",
-            resolution: "Human nature may be precisely its openness - we become what we believe ourselves to be."
+            finale: "Four canvases turned to face the room - and in each frame, unmistakably, the painter.",
+            resolution: "No chord: the notes will not agree on a root, and the portraits will not agree on a face. The gallery's verdict - every theory of human nature is a confession. The species keeps its likeness unpainted."
         },
 
         'quartet_B_C_D_F': {
             philosophers: ["nietzsche", "hobbes", "locke", "voltaire"],
             title: "Reason on Trial",
             arendtAppears: false,
-            preamble: "Three defenders of reason meet their greatest critic.",
+            preamble: "Reason stands accused in a courtroom it designed, before judges it trained. The defense keeps citing the prosecution.",
             movements: [
                 {
-                    theme: "Can Reason Guide Us?",
+                    theme: "The Case for the Defense",
                     exchanges: [
-                        { speaker: "locke", text: "Reason reveals natural law. It is the candle God set up in us." },
-                        { speaker: "voltaire", text: "Reason demolishes superstition! It is our greatest weapon." },
-                        { speaker: "hobbes", text: "Reason requires enforcement. Without power, it's mere wind." },
-                        { speaker: "nietzsche", text: "Your Reason is another idol! I philosophize with a hammer - and your temples crumble." }
+                        { speaker: "locke", text: "I appear for the defendant. Reason is the candle the Lord set up in us - dim, I grant, but sufficient for our concerns: it found the laws of nature, the limits of kings, the grounds of toleration. Dim light, honestly used, beats brilliant darkness." },
+                        { speaker: "voltaire", text: "Co-counsel, entering exhibits: inoculation, Newton, the acquittal of Jean Calas - posthumous, gentlemen, but reason won him the verdict the Church denied him with a grave. My client's record is the only one in Europe improving by the decade." },
+                        { speaker: "hobbes", text: "The court should hear what the defendant does for a living. Reason is reckoning - a clerk, hired by the passions and paid by the appetite. A superb clerk! But in the war I watched him keep books for both armies with equal diligence. Character witness, gentlemen. Not judge." },
+                        { speaker: "nietzsche", text: "And I appear for the prosecution - reluctantly, the prosecution being also my client's invention. Whence this famous faith in reason, gentlemen? A moral demand: truth at any price. How very Christian, that pricing! Your candle, John, is a votive. I ask the court to note who lit it." }
+                    ]
+                },
+                {
+                    theme: "The Verdict Problem",
+                    exchanges: [
+                        { speaker: "voltaire", text: "The prosecution will now propose an alternative illumination. We are waiting, Friedrich. Instinct? Blood? The stomach? I have seen those courts in session - they meet at night, in mobs, and their verdicts wear pitch and feathers." },
+                        { speaker: "locke", text: "And note, Friedrich, that your indictment travels by syllogism - premise, evidence, conclusion, neatly filed. You reason splendidly against reason. The defendant thanks you for the retainer." },
+                        { speaker: "nietzsche", text: "Of course I use the clerk, John - he is the best clerk we have! I dispute his PROMOTION. Reason as servant of life: magnificent. Reason as owner - measuring, filing, embalming until nothing dances - that is the fraud on trial. Even my hammer, gentlemen, keeps excellent time." },
+                        { speaker: "hobbes", text: "Then the court has its finding: the defendant is guilty of impersonating a sovereign and indispensable as a minister. No one leaves the room, since the room is his. Sentence: supervised employment, in perpetuity. All parties to supply the supervision - and God help the parties." }
                     ]
                 }
             ],
-            finale: "Reason divine, reason militant, reason requiring force, reason demolished.",
-            resolution: "Perhaps reason is a tool, not a master - useful but not ultimate."
+            finale: "Court adjourns on unstable ground: the bench, the dock, and the gavel are all the defendant's handiwork.",
+            resolution: "B diminished - a chord with no floor, stacked entirely on itself. Reason judging reason finds no ground outside its own courtroom; it stands, if it stands, on use, not proof. Mind the step."
         },
 
         'quartet_B_C_D_G': {
             philosophers: ["nietzsche", "hobbes", "locke", "mill"],
             title: "The Individual and Power",
             arendtAppears: false,
-            preamble: "How should power and individuals relate? Four very different answers.",
+            preamble: "One person, and the power that surrounds him: sold, loaned, fenced, or seized? Four contracts on the table.",
             movements: [
                 {
-                    theme: "Individual vs. Power",
+                    theme: "The Terms on Offer",
                     exchanges: [
-                        { speaker: "hobbes", text: "Individuals surrender power to the sovereign for protection. That is the deal." },
-                        { speaker: "locke", text: "Individuals retain natural rights. Power exists only to protect them." },
-                        { speaker: "mill", text: "Power must leave individuals free to live as they choose, harming none." },
-                        { speaker: "nietzsche", text: "Power is for those strong enough to seize it! Rights are consolation prizes for the weak." }
+                        { speaker: "hobbes", text: "The commonwealth's offer, priced to survive scrutiny: the subject surrenders judgment on public things; the sovereign delivers a life not ended by neighbors. All liberties dangle from that clause. The small print is a casualty list." },
+                        { speaker: "locke", text: "Read the deed more carefully, Thomas: some articles were never ours to sell. Life, liberty, and estate travel with the person - power may be lent for their protection and recalled for their abuse. The subject is not a purchase. He is the landlord." },
+                        { speaker: "mill", text: "And may I extend the survey inward? The deed must also bind the neighbors, John - the majority, custom, the moral police of the parlor. Over himself, over his own body and mind, the individual is sovereign. That sentence has no exceptions clause, and I have spent a career declining to add one." },
+                        { speaker: "nietzsche", text: "Contracts, deeds, clauses - a NOTARY'S metaphysics! Gentlemen, power is not paperwork; it is appetite, gradient, ascent. Your individual is not power's counterparty - he is its instrument or its artist. The herd files claims. The strong file nothing." }
+                    ]
+                },
+                {
+                    theme: "The Enforcement Question",
+                    exchanges: [
+                        { speaker: "locke", text: "Then, Friedrich, a plain question from a plain notary: when your artist of power wants my orchard, what stands between us? Name it - or concede that your aristocracy of appetite is Thomas's state of nature with better prose." },
+                        { speaker: "nietzsche", text: "*delighted* Better prose is not nothing, John! But I concede more than you expect: the sovereign individual - the one entitled to make promises - is bred by long ages of exactly your dreary law. The cage came first; the bird is its escape. I honor the cage. From outside." },
+                        { speaker: "hobbes", text: "The bird will forgive me for noting where escaped birds winter. But mark what the German admits, gentlemen: even his free spirit is the sword's grandson. Every liberty in this room was minted in my treasury." },
+                        { speaker: "mill", text: "Minted, Thomas, yes - and a mint is not an owner. My accounting: power made the individual possible; the individual is now the only audit power receives. Neither may retire. 'Who yields?' stays open - kept open on purpose, I have come to believe, and we are the keeping." }
                     ]
                 }
             ],
-            finale: "Surrendered, retained, protected, seized - four relationships between individual and power.",
-            resolution: "Perhaps the question is not whether to limit power, but for whom and how."
+            finale: "Sword, deed, fence, and flight arranged around one small figure - who, inconveniently for all four theories, keeps moving.",
+            resolution: "Suspended: the fourth leans on the third and neither falls. Power makes persons possible; persons make power answerable - a settlement forever pending, renewed at each asking. The asking is the liberty."
         },
 
         'quartet_B_C_E_F': {
             philosophers: ["nietzsche", "hobbes", "rousseau", "voltaire"],
             title: "Civilization: Pro and Con",
             arendtAppears: false,
-            preamble: "Four judgments on civilization - none entirely favorable.",
+            preamble: "Motion before the house: that civilization has been worth the receipts. One vote for, two against, one loud abstention.",
             movements: [
                 {
-                    theme: "Is Civilization Worth It?",
+                    theme: "The Division",
                     exchanges: [
-                        { speaker: "hobbes", text: "Civilization saves us from chaos! Without it, life is nasty, brutish, short." },
-                        { speaker: "voltaire", text: "Civilization has promise, marred by superstition. Purify it with reason!" },
-                        { speaker: "rousseau", text: "Civilization corrupts! We traded natural freedom for gilded chains." },
-                        { speaker: "nietzsche", text: "Civilization domesticates! It breeds tame animals where there should be wild creators." }
+                        { speaker: "hobbes", text: "I move the motion, and briskly: without civilization - the sword, the covenant, the common power - your lives are solitary, poor, nasty, brutish, and short. Gentlemen, three of you are only alive to vote against it because it passed. Carried, I should think." },
+                        { speaker: "rousseau", text: "Against, with every fiber! Your motion counts what civilization saved and hides what it spent: pity, wholeness, the sweet equality of men who need nothing from each other. You did not rescue natural man, Thomas - you invented a drowning so you could invoice the plank." },
+                        { speaker: "voltaire", text: "For - conditionally, as I pay all my bills. Civilization gave us surgery without sermons, and Lisbon rebuilt while the priests were still explaining the earthquake. Its crimes are on file with me personally, gentlemen. I merely note the filing cabinet is ALSO civilization." },
+                        { speaker: "nietzsche", text: "I abstain - loudly. You are voting on a breeding program: civilization is the taming of the human animal, and taming CUTS. It carved conscience into us with red-hot instruments; I neither forgive that nor vote to undo it - the wound is where the music enters. Count me as the sound of the question itself." }
+                    ]
+                },
+                {
+                    theme: "The Recount",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Before the tally, a practical amendment: more of the complaint against civilization is printed on its own presses than anywhere else on earth. I move we keep the machine and change the operators. Quarterly." },
+                        { speaker: "rousseau", text: "And I move what none of you dares second: keep the machine, but let it remember the meadow it is built on! Teach the child before the citizen, the heart before the ledger - or your presses, Monsieur, will print nothing but better-argued chains." },
+                        { speaker: "hobbes", text: "The chair notes that both amendments presuppose the peace the motion provides, and rules - with the tedium of a man never refuted, merely resented - that the house may abuse civilization all it likes, PROVIDED the house stands. Order is the floor of this assembly, not one of its options." },
+                        { speaker: "nietzsche", text: "Then the abstention's final commentary: a civilization that can hold this session - that pays its own prosecutors, prints its own indictments, and breeds men who bite the hand that tamed them - is not to be voted up or down. It is to be OVERCOME, gratefully. The house is a chrysalis. Preserving it is not the same as staying inside." }
                     ]
                 }
             ],
-            finale: "Civilization: necessity, project, corruption, or cage? Perhaps all at once.",
-            resolution: "We cannot go back to nature - but we need not accept civilization as it is."
+            finale: "The motion carries, fails, and dissolves, depending on the teller - and the house votes to remain in session indefinitely.",
+            resolution: "No chord - ayes, noes, and an abstention that outsings both. Civilization's true constitution: an assembly that survives by keeping its own worth an open question. The session is the yes."
         },
 
         'quartet_B_C_E_G': {
