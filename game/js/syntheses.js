@@ -826,72 +826,77 @@ const Syntheses = {
 
         'trio_B_D_F': {
             philosophers: ["nietzsche", "locke", "voltaire"],
-            title: "Reason and Its Limits",
+            title: "The Candle and Its Flame",
             arendtAppears: false,
-            preamble: "Two champions of reason meet their great critic.",
+            preamble: "Two servants of reason meet the man who checked its references - on ground that will not stop moving.",
             exchanges: [
-                { speaker: "locke", text: "Reason is the candle God set up in us. It reveals natural law and guides moral life." },
-                { speaker: "voltaire", text: "Reason demolishes superstition! It is humanity's greatest weapon against tyranny and ignorance." },
-                { speaker: "nietzsche", text: "Your Reason is a new idol, a new god! You've killed the old gods only to worship logic. I philosophize with a hammer!" }
+                { speaker: "locke", text: "Reason, gentlemen, is the candle of the Lord set up in us - dim, I grant, yet sufficient for our purposes. It cannot survey the whole ocean; it can sound the depths we actually sail. Modest instrument, honest returns." },
+                { speaker: "voltaire", text: "Modest! John, your candle burned down the Inquisition's paperwork - allow it some pride. I carried it into every tribunal in Europe: superstition shrieked, fanaticism hissed, and both, you will notice, fear the light. That is testimony enough to what the light is worth." },
+                { speaker: "nietzsche", text: "And who lit it? *leaning in* Neither of you asks. I asked what in us wills the truth - and the answer was not reasonable at all. Your logic rides on instinct like a clerk on a tiger, gentlemen. Reason cannot ground itself; the candle cannot examine its own flame. You stand on an assumption and call the wobble bedrock." },
+                { speaker: "voltaire", text: "*steadying his glass* Then we wobble, monsieur. But observe: the tiger you diagnose carried John to toleration and me through eighty years of tyrants - while your instinct-riders, I predict, will carry men somewhere considerably darker. A wobbling candle still beats confident midnight." }
             ],
-            climax: "Divine gift, liberating weapon, or another prison?",
-            resolution: "Perhaps reason is a tool - and every tool can become a cage if we forget we're holding it."
+            climax: "The candle examines its own flame and finds no proof, only heat - and the floor of the argument tilts underfoot.",
+            resolution: "A diminished chord - every interval equal, no note the root, nothing to stand on. Reason cannot prove reason; the ground was always unstable. They keep the candle lit anyway. That, not certainty, is the enlightenment."
         },
 
         'trio_B_D_G': {
             philosophers: ["nietzsche", "locke", "mill"],
-            title: "Individual and Society",
+            title: "Counsel for the Individual",
             arendtAppears: false,
-            preamble: "Three defenders of the individual - with very different defenses.",
+            preamble: "Three advocates, one client: the single human being, versus all collectives whatsoever.",
             exchanges: [
-                { speaker: "locke", text: "Individuals have natural rights that society exists to protect. Government requires consent." },
-                { speaker: "mill", text: "Individual liberty is the engine of progress. Diverse experiments in living benefit everyone." },
-                { speaker: "nietzsche", text: "You both want to protect the individual FROM society. I want individuals who TRANSCEND it - who create new values!" }
+                { speaker: "locke", text: "I shall state the brief, gentlemen. My client enters the world owning himself - his person, his labor, his conscience. Kings, churches, and majorities are latecomers to the property. I ask only that the court read the deed." },
+                { speaker: "mill", text: "And I extend the brief past the courtroom, sir, into the parlor. The majority needs no statute to crush a man; a raised eyebrow, repeated ten thousand times, will serve. My client claims his eccentricity, his experiments, his right to be a fool on his own account. Genius is that right, exercised." },
+                { speaker: "nietzsche", text: "*astonished, almost wounded* I came to demolish you both - and you have left me nothing to strike! Very well, I raise the claim: my client must not merely OWN himself or EXPRESS himself. He must surpass himself - become who he is! Your deeds and parlors are the nursery, gentlemen. I appear for the adult." },
+                { speaker: "mill", text: "Then we differ, Friedrich, remarkably, only in altitude. I defend the ground floor precisely so that someone may build your tower on it." }
             ],
-            climax: "Protected, enabled, or liberated from society entirely?",
-            resolution: "Perhaps the individual needs all three: protection, space to experiment, and the courage to create."
+            climax: "Deed, eyebrow, tower - three defenses stack instead of colliding, and the advocates eye one another with deep suspicion.",
+            resolution: "G major - genuine accord, to everyone's visible discomfort. The self must be owned, then freed, then surpassed: three storeys of one house. History keeps condemning the building; the firm remains on retainer."
         },
 
         'trio_B_E_F': {
             philosophers: ["nietzsche", "rousseau", "voltaire"],
             title: "Against Civilization",
             arendtAppears: false,
-            preamble: "Three critics of their own culture - attacking from opposite directions.",
+            preamble: "The wit, the wound, and the hammer take turns denouncing civilization - the only club that would admit all three.",
             exchanges: [
-                { speaker: "voltaire", text: "Civilization needs reform, not rejection! Crush superstition but keep progress." },
-                { speaker: "rousseau", text: "Reform is not enough! Civilization itself corrupts. We must recover natural virtue." },
-                { speaker: "nietzsche", text: "You both cling to 'virtue'! I say: beyond good and evil. Create new values, don't recover old ones." }
+                { speaker: "voltaire", text: "Civilization, gentlemen, is a garden with appalling gardeners. I propose weeding: out with the fanatics, the torturers, the theologians - and let the rest bloom. Jean-Jacques, naturally, proposes burning the garden and issuing everyone a memoir." },
+                { speaker: "rousseau", text: "Mock on, Voltaire, watering the flowerbeds of Ferney with your tenants' sweat! The evil is not the gardeners; it is the enclosure. The moment men began living in each other's eyes, they ceased living at all. I never asked to burn the garden. I asked whether anyone remembers planting it." },
+                { speaker: "nietzsche", text: "*striding between them* And I bring the soil report! You are both right - hence the hatred. Yes, Voltaire, the garden beats the swamp. Yes, Jean-Jacques, the garden is a cage of glances. Now the third thing: man NEEDS the cage, to have something worth breaking. Civilization is not our home or our fall - it is our chrysalis. The disgrace is only in staying." },
+                { speaker: "voltaire", text: "A chrysalis. *sips* I have been called worse, by better. But note who keeps the butterflies in specimen drawers, Friedrich. It is never the caterpillars." }
             ],
-            climax: "Reform, return, or radical creation?",
-            resolution: "Perhaps civilization is like a fire - useful, dangerous, and impossible to simply extinguish."
+            climax: "Weed it, mourn it, molt from it: civilization stands accused by its three most civilized products - and the tritone bares its teeth.",
+            resolution: "No chord - a snarl of half-steps with the devil's interval inside. Civilization's harshest critics are its evidence: only a very elaborate cage teaches this much singing about cages."
         },
 
         'trio_B_E_G': {
             philosophers: ["nietzsche", "rousseau", "mill"],
-            title: "Happiness and Greatness",
+            title: "The Happiness Experts",
             arendtAppears: false,
-            preamble: "Is the goal of life happiness or something more demanding?",
+            preamble: "Three theories of the good life, proposed by three men the good life declined to visit.",
             exchanges: [
-                { speaker: "mill", text: "The greatest happiness for the greatest number - this is the foundation of ethics." },
-                { speaker: "rousseau", text: "Natural man was happy in his simplicity. Your complex calculations miss the point." },
-                { speaker: "nietzsche", text: "Happiness! The goal of English shopkeepers! What of greatness, tragedy, the heights and depths of existence?" }
+                { speaker: "mill", text: "I must open with a confession, gentlemen. At twenty I asked myself: if all your reforms were achieved this instant, would you be happy? Something in me answered no - and the scaffolding of my life came down. Poetry rebuilt it. So when I say happiness is the end, I mean nothing a calculator ever held." },
+                { speaker: "rousseau", text: "Then you glimpsed it, John Stuart - what I knew on the island of Saint-Pierre, drifting in a rowboat: no project, no audience, the water lapping. Happiness is not cultivated - that is your English error. It is what remains when comparing ceases. I held it for six weeks. Then Europe found my address." },
+                { speaker: "nietzsche", text: "*softly, for once* Six weeks. I had Sils Maria - certain afternoons, walking, when the pain paused and every thought arrived dancing. I despise only the pursued happiness, the shopkeeper's pension. What visits on the heights is amor fati - loving what is, teeth and all. I sign no peace treaties with existence. But I know the afternoons you mean." },
+                { speaker: "mill", text: "Then for once we have argued past each other agreeably. Ask yourself whether you are happy, and you cease to be so - I wrote that. It appears all three of us learned it the same way: by asking." }
             ],
-            climax: "Calculated happiness, natural contentment, or sublime achievement?",
-            resolution: "Perhaps different souls need different aims - and forcing one path on all is the real tyranny."
+            climax: "Three doctrines of the good life lower their voices - and compare, instead, the rare afternoons each was actually given.",
+            resolution: "E minor - the wistful key, and the honest one. Happiness fled all three: the pursuer, the exile, the invalid. What remained was work, afternoons, and the strange sweetness of having asked too much."
         },
 
         'trio_B_F_G': {
             philosophers: ["nietzsche", "voltaire", "mill"],
             title: "Free Spirits",
             arendtAppears: false,
-            preamble: "Three advocates of intellectual freedom - with conflicting visions of what freedom means.",
+            preamble: "Nietzsche once dedicated a book to Voltaire. Tonight the estate meets to discuss royalties - with Mill auditing.",
             exchanges: [
-                { speaker: "voltaire", text: "Freedom to think and speak! Crush superstition with wit and let reason reign." },
-                { speaker: "mill", text: "Freedom to think, speak, AND live differently. No harm to others - otherwise, full liberty." },
-                { speaker: "nietzsche", text: "Freedom FROM your 'reason' and 'harm principle'! The free spirit creates values, not follows rules." }
+                { speaker: "nietzsche", text: "I confess it publicly, gentlemen: I dedicated Human, All Too Human to Voltaire - 'one of the greatest liberators of the spirit.' The one ancestor I ever acknowledged in print. *bowing slightly* Naturally I have regretted it ever since. Liberators become landlords." },
+                { speaker: "voltaire", text: "A dedication! And I scarcely dead a century before it arrived - the German post is remarkable. I accept, Friedrich, with one correction: I liberated the spirit FOR something. For tolerance, for Calas, for the man on the wheel. You liberate the spirit the way one opens a birdcage over the open sea." },
+                { speaker: "mill", text: "If I may referee two men who would each despise the office - the free spirit needs Voltaire's cause and Friedrich's cliff, but it lives on something homelier: opposition. He who knows only his own side of the case knows little of that. Free spirits are not born of liberation, gentlemen. They are born of worthy enemies." },
+                { speaker: "nietzsche", text: "*laughing fully* And there is the Englishman's genius - he has just declared our feud a public utility! Done, John: I keep Voltaire as my enemy-ancestor, you keep me as your favorite alarm. Freedom as a quarrel that never files for divorce." }
             ],
-            climax: "Freedom of thought, freedom of action, freedom to create?",
-            resolution: "Perhaps these are stages: first freedom from superstition, then from interference, finally from all external standards."
+            climax: "The dedication is contested and the estate divided: freedom FOR, freedom FROM, and freedom AGAINST split the inheritance three ways.",
+            resolution: "No chord - a tritone hides in this trio like a dare. The free spirit has no home key: it is a lineage of magnificent quarrels, each generation liberated by the one it argues with."
         },
 
         'trio_C_D_G': {
