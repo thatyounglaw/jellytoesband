@@ -1248,80 +1248,116 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "locke", "voltaire"],
             title: "Against the Old Order",
             arendtAppears: false,
-            preamble: "Four revolutionaries of thought - who would rebuild the world on different foundations.",
+            preamble: "Four arsonists of the old world share a single match - and eye each other's kindling.",
             movements: [
                 {
-                    theme: "What Must Be Destroyed?",
+                    theme: "What Must Burn",
                     exchanges: [
-                        { speaker: "voltaire", text: "Superstition and religious tyranny! Ecrasez l'infame!" },
-                        { speaker: "locke", text: "Arbitrary power and divine right! Government requires consent." },
-                        { speaker: "marx", text: "The entire economic system! Capital exploits labor." },
-                        { speaker: "nietzsche", text: "All slave morality! Including your 'reason' and 'rights' and 'equality'!" }
+                        { speaker: "voltaire", text: "Gentlemen, to business: écrasez l'infâme. The stake, the rack, the miracle-mongers who bless both - superstition armed is the oldest tyranny, and ridicule the cheapest torch. I hold receipts from three kingdoms." },
+                        { speaker: "locke", text: "I would burn less and evict more, Monsieur. Divine right is the tenant to remove: no king holds title from heaven, only from consent. Serve the notice lawfully - my countrymen tried the alternative, and the fire spread to the deeds." },
+                        { speaker: "marx", text: "Notices! Torches! You are both redecorating. Priest and king are clerks of an older firm - property in its present form. Burn the church, evict the crown, and capital will hire new chaplains by Michaelmas. The base, gentlemen. Burn the base." },
+                        { speaker: "nietzsche", text: "And who audits YOUR fire, Karl? I smell incense in it - the last shall be first, judgment day with committees. You would burn the church and keep its morality: the true infamy! My hammer goes deeper - good and evil themselves. Sound them. Hollow, both." }
+                    ]
+                },
+                {
+                    theme: "What Must Be Spared",
+                    exchanges: [
+                        { speaker: "locke", text: "Then let each man name what the others may not touch. I claim the law - not its wigs, its habit of binding the strong. Burn that, and every fire afterward burns unsupervised." },
+                        { speaker: "voltaire", text: "I claim tolerance - the one flower that grew in all this ash. Friedrich, your hammer makes no exceptions, and men without exceptions frighten me more than bishops do." },
+                        { speaker: "marx", text: "Keep your law and your tolerance - I claim the fruits. The machines, the science, the abundance capital built despite itself: the estate is not to be burned, gentlemen, but inherited. By everyone." },
+                        { speaker: "nietzsche", text: "How prudent the arsonists become at midnight! Very well: I claim the flame itself - the right to question even your law, your tolerance, your inheritance. Guard your relics. But the man who tells me 'this far and no further' has founded the next church." }
                     ]
                 }
             ],
-            finale: "Each saw different chains. Perhaps they were all right - and all incomplete.",
-            resolution: "Revolution succeeds when it destroys what was rotten. It fails when it destroys what was sound."
+            finale: "Four fires banked for the night, four sentries who do not sleep - each watching the others' matches.",
+            resolution: "A half-diminished chord: truce, with the ground still smoking. They agree the old order earned its fire - and each keeps a bucket of water ready, labeled with the other three names."
         },
 
         'quartet_A_B_D_G': {
             philosophers: ["marx", "nietzsche", "locke", "mill"],
             title: "The Individual Question",
             arendtAppears: false,
-            preamble: "Four visions of the individual - protected, transcended, or dissolved in collective.",
+            preamble: "Is the individual a right, an experiment, a summit, or a fiction? Four answers - and an unexpected handshake.",
             movements: [
                 {
                     theme: "What Is the Individual?",
                     exchanges: [
-                        { speaker: "locke", text: "A bearer of natural rights that no power may justly violate." },
-                        { speaker: "mill", text: "An experiment in living whose liberty benefits all humanity." },
-                        { speaker: "nietzsche", text: "A potential for greatness - or a member of the herd, depending on will." },
-                        { speaker: "marx", text: "A fiction of bourgeois ideology! We are fundamentally social beings." }
+                        { speaker: "locke", text: "A person, gentlemen, is a forensic term - a continuity of consciousness that owns its acts, therefore its labor, therefore rights no assembly issued and none may repeal. The individual is where the law runs out of jurisdiction." },
+                        { speaker: "mill", text: "And where the future comes from, if I may build on that. Every custom your law protects began as one person's eccentricity, probably ridiculed. Genius breathes only in an atmosphere of freedom - the individual is not merely to be spared, John. He is to be cultivated." },
+                        { speaker: "nietzsche", text: "Cultivated - like asparagus! You both defend the individual as a UNIT: one each, rights included, kindly do not fold. I speak of the individual as an achievement - the man who becomes what he is. Most of what walks about calling itself 'I,' gentlemen, is an echo with a hat." },
+                        { speaker: "marx", text: "An echo with a wage, Friedrich. Your sovereign self, John, your eccentric, your Overman - show me one who eats without a thousand hands he never sees. 'The individual' was invented rather recently, by men with property to explain. I have read the invoice." }
+                    ]
+                },
+                {
+                    theme: "The Concession Ledger",
+                    exchanges: [
+                        { speaker: "mill", text: "Then let me attempt honest bookkeeping. Karl is right that my free man arrives pre-assembled by society - I have written myself that character is formed by circumstances. But formed is not finished. The formed man turns and re-forms the former. That turning is the individual, and it is real." },
+                        { speaker: "nietzsche", text: "*grudging, amused* And I will enter this: the self-creator does not create from nothing - he is his ancestors, his diet, his century, in revolt against themselves. Even my Overman needs a herd to overcome. Preferably nearby, and audible." },
+                        { speaker: "marx", text: "Then take my entry, and mark the date: men make their own history - I wrote it - not under conditions of their choosing, but they MAKE it. The relations are the stage. I never said the play performs itself." },
+                        { speaker: "locke", text: "Why, gentlemen - audited from four directions, the account balances. Society all the way down, and yet somewhere in it, something that says no and means it. Whatever that is: my law protects it, John Stuart schools it, Friedrich sharpens it, and Karl - Karl feeds it." }
                     ]
                 }
             ],
-            finale: "Protected, celebrated, challenged, or denied - the individual remains the great question of modern thought.",
-            resolution: "Perhaps the individual is real but not fundamental - a creation of society that can reshape society in turn."
+            finale: "Four skeptics discover they have been guarding the same small flame from four different winds.",
+            resolution: "G major with an added ninth - accord, plus one bright unexpected tone. The individual is real: socially made, legally shielded, and still capable of surprise. The added note is the surprise."
         },
 
         'quartet_A_B_E_F': {
             philosophers: ["marx", "nietzsche", "rousseau", "voltaire"],
             title: "Civilization on Trial",
             arendtAppears: false,
-            preamble: "Four critics of civilization - with incompatible verdicts.",
+            preamble: "The defendant: civilization. The prosecution: everyone. Counsel for the defense has not appeared.",
             movements: [
                 {
-                    theme: "The Case Against",
+                    theme: "The Charges",
                     exchanges: [
-                        { speaker: "voltaire", text: "Civilization is progress marred by superstition. Purify it with reason!" },
-                        { speaker: "rousseau", text: "Civilization is corruption wearing a pretty mask. Return to nature!" },
-                        { speaker: "marx", text: "Civilization is class oppression justified by ideology. Transform its base!" },
-                        { speaker: "nietzsche", text: "Civilization is the revenge of the weak against the strong. Transcend it!" }
+                        { speaker: "rousseau", text: "I read the indictment, having filed it first. Civilization is charged with the theft of a species from itself: it took pity and returned etiquette, took enough and returned more, took man and returned the opinion of man. The first fence is Exhibit A." },
+                        { speaker: "voltaire", text: "*rising, courtly* My learned colleague forgets he mailed me that indictment, and that I replied one longs, reading him, to walk on all fours. I prosecute narrower counts - the rack, the pyre, Jean Calas broken on the wheel. Civilization's crime is not existing. It is malpractice." },
+                        { speaker: "marx", text: "Malpractice implies a physician. I charge the institution itself: every civilization so far has been a machine for moving surplus upward - pyramids, cathedrals, factories, the same invoice in three hands. The defendant's character witnesses are its beneficiaries. Note it." },
+                        { speaker: "nietzsche", text: "And I appear as prosecutor AND grateful client. Civilization tamed the beast into something interesting; its cruelty carved memory into the animal; without the discipline I indict, none of us could spell 'indictment.' My charge is what it breeds NOW: the tame, the last, the blinking." }
+                    ]
+                },
+                {
+                    theme: "The Sentencing Problem",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Now, sentencing - and here the comedy begins. Abolition? Gentlemen, every remedy on our table is the defendant's product: courts, printing, the leisure to deplore. We are asked to hang the ladder we stand on." },
+                        { speaker: "rousseau", text: "I never proposed hanging it - only remembering, at every rung, that it is a ladder and not the sky! Sentence civilization to honesty about its cost. Perpetual honesty. No parole." },
+                        { speaker: "marx", text: "Sentence it to labor, rather - its own. Civilization has built the means of its correction: abundance without masters. The defendant is not to be destroyed but expropriated. History is already drafting the order." },
+                        { speaker: "nietzsche", text: "History drafts nothing, Karl; men do, when they are strong enough to sign. I sentence the defendant to remain on trial - forever, before judges who love it too much to acquit. A civilization certain of its innocence is the only kind that hangs." }
                     ]
                 }
             ],
-            finale: "Four diagnoses, four prescriptions - purify, return, transform, transcend.",
-            resolution: "Perhaps civilization contains all these diseases - and all their cures as well."
+            finale: "The court adjourns without a verdict. The defendant, as usual, pays for the courtroom.",
+            resolution: "Sentence suspended - deliberately. A civilization is acquitted only by its corpses' silence; kept on trial, it may yet improve. The suspension is the mercy, and the leash."
         },
 
         'quartet_A_B_E_G': {
             philosophers: ["marx", "nietzsche", "rousseau", "mill"],
             title: "Happiness and History",
             arendtAppears: false,
-            preamble: "Is history progress toward happiness, or something else entirely?",
+            preamble: "Does history go anywhere - and would we be happier when it arrived? Four timetables, no shared station.",
             movements: [
                 {
-                    theme: "What Is Progress?",
+                    theme: "The Direction of the March",
                     exchanges: [
-                        { speaker: "mill", text: "Progress is increasing happiness for increasing numbers. Utility is the measure." },
-                        { speaker: "rousseau", text: "Your 'progress' is regress! Natural man was happier than any philosophe." },
-                        { speaker: "marx", text: "History progresses through class struggle toward communist society - then true happiness." },
-                        { speaker: "nietzsche", text: "Happiness is the goal of the last man! History should produce greatness, not comfort." }
+                        { speaker: "mill", text: "I hold, cautiously, that the ledger improves: fewer burned, fewer enslaved, more literate, more consulted. Progress is real, gentlemen - unheroic, clerical, and real. My grandfather could be flogged into the navy. I may merely be shouted at in Parliament." },
+                        { speaker: "rousseau", text: "Your ledger counts what your century values, John Stuart - that is its cunning. Add the columns it omits: men who cannot sit alone in a room, wants invented faster than they can be fed, the poor now poor IN FRONT of shop windows. The savage lacked everything and missed nothing." },
+                        { speaker: "marx", text: "You are both right, which is dialectics. Yes, Jean-Jacques: torn from the land, herded into mills, robbed even of their misery's old dignity. And yes, John: the same mills forge the class that ends the robbery. History advances by its bad side. The timetable is grief, and it is going somewhere." },
+                        { speaker: "nietzsche", text: "GOING somewhere! There is the shared superstition - Karl's paradise ahead, John's incremental heaven, Jean-Jacques' Eden filed behind instead. History is not a train, gentlemen; it is weather. The only question is what grows in it. Mostly turnips. Occasionally Goethe." }
+                    ]
+                },
+                {
+                    theme: "The Passenger's Complaint",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then let the turnip speak! While you three timetable the species, actual men are homesick in their own houses. I put one question to history's conductors: happiness for those aboard NOW - or always for a station they will die before reaching?" },
+                        { speaker: "marx", text: "Now is a station too, Jean-Jacques, and I did not lay the track. The present generation is not sacrificed BY my theory; it is being sacrificed anyway, hourly, at wages. I merely propose the sacrifice acquire a destination." },
+                        { speaker: "nietzsche", text: "And I refuse the whole religion of destinations. Suppose this life, exactly as it is, returned to you eternally - every mill shift, every toothache, every committee. Could you say YES to that? There is my test. It requires no future. It requires spine." },
+                        { speaker: "mill", text: "Friedrich, I failed your test at twenty, and it nearly killed me - the machine said yes, the man said no, and poetry had to arbitrate. So I distrust all grand timetables, including my own. Happiness comes sideways, while one attends to something else. Perhaps history does too." }
                     ]
                 }
             ],
-            finale: "Happiness measured, happiness lost, happiness promised, happiness scorned.",
-            resolution: "Perhaps different souls need different destinations - and forcing one path is the real tragedy."
+            finale: "The timetable dissolves; the passengers remain, mid-journey, disputing whether the train exists.",
+            resolution: "Suspended: history will not resolve on schedule, and happiness, watched, evaporates. Both arrive sideways, while the argument holds our attention. Perhaps that is what the argument is for."
         },
 
         'quartet_A_B_F_G': {
