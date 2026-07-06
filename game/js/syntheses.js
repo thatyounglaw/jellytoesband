@@ -1000,101 +1000,128 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "hobbes", "rousseau"],
             title: "The Radical Quartet",
             arendtAppears: true,
-            preamble: "Four voices that shattered comfortable assumptions about human nature and society.",
+            preamble: "Four demolition men of comfortable opinion convene to decide what a human being is. The specimen declines to hold still.",
             movements: [
                 {
                     theme: "What Are We?",
                     exchanges: [
-                        { speaker: "hobbes", text: "We are wolves in sheep's clothing - civilization merely muzzles us." },
-                        { speaker: "rousseau", text: "We were lambs corrupted into wolves! The beast within is civilization's creation." },
-                        { speaker: "marx", text: "We are what production makes us! Neither wolves nor lambs but workers alienated from our nature." },
-                        { speaker: "nietzsche", text: "We are bridges, not destinations! The beast and the angel - both to be overcome!" }
+                        { speaker: "hobbes", text: "Wolves, gentlemen - wolves in bought clothing. I watched the tailoring come off in 1642. Man is an appetite with a horizon, and civilization is the muzzle he rents by the year." },
+                        { speaker: "rousseau", text: "You met the wolf and never asked who bred him, Thomas! Natural man wanted a meal, a nap, and a little pity for his neighbor. It took markets, muskets, and men like you to teach him arithmetic with teeth." },
+                        { speaker: "marx", text: "Wolves, lambs - a barnyard, when the question is a workshop! Man is what his labor makes him, gentlemen. Show me the tools of an epoch and I will draw you its soul. Jean-Jacques, yours was drawn by a fence post." },
+                        { speaker: "nietzsche", text: "*softly, delighted* And mine by a hammer. You are all correct - that is the tragedy. Beast, innocent, worker: inventories of what man has been. He is a bridge, gentlemen, not an exhibit. The interesting question is what crosses." }
+                    ]
+                },
+                {
+                    theme: "Then What Must Be Done?",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Undo it, then! Not backward - I never preached the woods, whatever Voltaire tells his dinner parties - but forward, to a compact where no man wears another. I want every link of the chain examined in daylight." },
+                        { speaker: "hobbes", text: "Examined by whom, Jean-Jacques? Loosen the links and you will not meet natural pity - you will meet the year I fled to Paris. Keep the muzzle. Polish it, if sentiment requires." },
+                        { speaker: "marx", text: "The muzzle is not the problem, Thomas - the kennel's owner is. Change who owns the yard and your wolf question dissolves: men were never wolves, only starved into the impression of them." },
+                        { speaker: "nietzsche", text: "And fed into the impression of sheep! Karl, your paradise smells of the same stable. I ask for the one creature none of your systems can budget: a man neither kept nor keeper. Let him occur - THEN we shall learn what we are." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has seen humanity at its worst and best speaks.",
-                line: "You ask what we ARE - but humans are not things with fixed natures. We are beings who act, who begin, who can always start something new. That capacity for beginning - for natality - is what totalitarianism tried to destroy, and what politics must protect."
+                intro: "The tape hiss thins to a silence with the texture of a roll call. A woman who saw the human question answered by force is standing among them.",
+                line: "You ask what man is. I studied a regime that believed it knew, and set about finishing him - human nature as raw material, the camps as the workshop. It proved only this: everything can be taken from a person except the fact of having been born a beginning. You are not finished, gentlemen. No one is entitled to finish you."
             },
-            finale: "Wolves, lambs, workers, bridges - or something that can always become otherwise?",
-            resolution: "Human nature may be precisely this: the creature that cannot stop asking what it is - and can always answer differently."
+            finale: "Four definitions set down their tools. In the quiet, the question stands up - unfinished, and breathing.",
+            resolution: "No triad forms; the notes agree only to keep arguing in tune. Fitting: a creature that could be settled by definition would not keep producing definers. The open question is the species' signature."
         },
 
         'quartet_C_D_E_F': {
             philosophers: ["hobbes", "locke", "rousseau", "voltaire"],
             title: "The Enlightenment Quartet",
             arendtAppears: false,
-            preamble: "Four voices of modernity's birth - who agreed on almost nothing except that the old world was dying.",
+            preamble: "Four midwives at modernity's birth, disagreeing about the child, the mother, and whether to congratulate anyone.",
             movements: [
                 {
                     theme: "On Reason",
                     exchanges: [
-                        { speaker: "voltaire", text: "Reason! The light that dispels superstition! Trust it utterly, gentlemen!" },
-                        { speaker: "rousseau", text: "Trust reason? Reason built the Bastille. Reason is a tool - it serves whatever master holds it." },
-                        { speaker: "hobbes", text: "Reason without enforcement is mere wind. Men can reason their way to any conclusion that serves their appetite." },
-                        { speaker: "locke", text: "Then you do not trust reason at all, Thomas - only fear. But I say: reason well-exercised leads to natural law." }
+                        { speaker: "voltaire", text: "*raising his glass to the light* Reason, gentlemen - the one candle that never lit a pyre. I carried it into every cathedral in Europe and watched the bats evacuate. Trust it." },
+                        { speaker: "rousseau", text: "Trust it! Reason drafted the lettres de cachet, Monsieur - your own arrest warrants were beautifully argued. It is a lamp, and it will light whatever cellar its owner prefers. The heart must hold it, or the jailer will." },
+                        { speaker: "hobbes", text: "The heart! Reason is reckoning - addition and subtraction of consequences, nothing loftier. In the war I watched both armies reckon impeccably. What was wanting was not logic but a sovereign to make one sum final." },
+                        { speaker: "locke", text: "And yet here we stand, Thomas, four men correcting each other without a sword on the table. Reason well consulted is exactly this - slow, public, revisable. I grant the candle flickers. I have never once seen the sword read." }
                     ]
                 },
                 {
                     theme: "On Progress",
                     exchanges: [
-                        { speaker: "voltaire", text: "We progress! Each generation knows more, suffers less!" },
-                        { speaker: "rousseau", text: "We REGRESS! Each generation knows more ways to be miserable!" },
-                        { speaker: "hobbes", text: "Progress, regress - words for the same motion. Human nature does not change." },
-                        { speaker: "locke", text: "Then why do you write, Thomas? Even you believe in some kind of improvement." }
+                        { speaker: "voltaire", text: "Progress, then. We inoculate against smallpox; we no longer burn widows' cats, or, with some exceptions, their owners. Each generation laughs at more of its grandfathers' terrors. I call that a direction." },
+                        { speaker: "rousseau", text: "Each generation also invents refinements of misery its grandfathers could not have afforded! You count the terrors retired, Monsieur, never the appetites hired. Your polished age is a debtor's ball - dancing, and owned." },
+                        { speaker: "hobbes", text: "You are both measuring the wallpaper. The house is unchanged: fear, appetite, and the sword that holds them in ranks. Improve the furnishings all you like - the tenant does not change." },
+                        { speaker: "locke", text: "Then why publish, Thomas? A man who thought readers unimprovable would spare himself the printing costs. Every book on this shelf is a wager that the tenant learns - and gentlemen, all four of us are in print." }
                     ]
                 }
             ],
-            finale: "Four notes, four visions, one impossible chord. The Enlightenment argued with itself, and from that argument modernity was born.",
-            resolution: "What unites them is not agreement but ambition: the belief that human beings could, through thought, remake their world."
+            finale: "Four quills poised over one blank continent called the future - each certain the others are writing it wrong.",
+            resolution: "No common key - the Enlightenment never had one. It was not a doctrine but a quarrel conducted in daylight, and its heirs inherit the daylight, not the conclusions."
         },
 
         'quartet_D_E_F_G': {
             philosophers: ["locke", "rousseau", "voltaire", "mill"],
             title: "Democratic Foundations",
             arendtAppears: true,
-            preamble: "Four architects of democratic thought - whose blueprints often contradicted.",
+            preamble: "Consent, will, wit, and dissent: four load-bearing walls for a house nobody has finished building.",
             movements: [
                 {
                     theme: "What Makes Democracy?",
                     exchanges: [
-                        { speaker: "locke", text: "Consent! Government derives just powers from the consent of the governed." },
-                        { speaker: "rousseau", text: "Not mere consent - the general will! True democracy is not counting heads but finding the common good." },
-                        { speaker: "voltaire", text: "Neither! Democracy requires enlightened citizens who can judge - and mock - their rulers." },
-                        { speaker: "mill", text: "All this, plus protection for the dissenter. Democracy without minority rights is tyranny by majority." }
+                        { speaker: "locke", text: "Consent, gentlemen - it is not mysterious. Power is a loan from the governed: recorded, conditional, and recallable. Democracy is simply the bookkeeping done honestly." },
+                        { speaker: "rousseau", text: "Bookkeeping! John, a ledger of private wants is exactly what democracy must overcome. The general will is not the sum of appetites polled - it is the people asking one question: what is best for US? Count souls, not signatures." },
+                        { speaker: "voltaire", text: "And who counts, Jean-Jacques? I have seen 'the voice of the people' hired by breakfast and unanimous by noon. Democracy requires citizens who can read, doubt, and laugh at the winning side - preferably in that order." },
+                        { speaker: "mill", text: "You are all describing the majority, forgive me, and democracy's character is decided elsewhere - at the edge. Any government can gratify fifty-one percent. The democratic question is what happens, that evening, to the man it outvoted." }
+                    ]
+                },
+                {
+                    theme: "How It Dies",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Now, practically: how is the house lost? In my experience, to boredom. The citizens tire of judging and subcontract it - first to priests, then to ministers, at last to whichever voice is loudest at dinner." },
+                        { speaker: "locke", text: "Or it is lost lawfully, Monsieur - the cruelest route. Every clause observed, every election held, while the trust is quietly rewritten by its trustee. Dissolution can arrive with all the seals intact." },
+                        { speaker: "rousseau", text: "It dies earlier than that, gentlemen - the day citizens say 'the state's affairs' instead of 'our affairs.' Once men would rather pay a representative than attend, the general will is already a widow." },
+                        { speaker: "mill", text: "And sometimes, I am sorry to report, it dies of contentment. A people can vote itself a comfortable silence - no censor required. When no one dissents, democracy has not been completed. It has been concluded." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has seen democracy succeed and fail adds depth.",
-                line: "You speak of consent, will, enlightenment, protection - but democracy lives in action, not structures. It is the capacity to found something new together, to make promises and keep them, to appear before each other as equals who differ."
+                intro: "The stage light dims to the gray of newsreel. A woman who watched republics die with their constitutions in force takes the empty chair.",
+                line: "I can add a fact, gentlemen. The regimes that ended democracy in my century did not begin by closing parliaments. They began by making action feel useless - by turning citizens into spectators of their own affairs. Democracy is not an arrangement of institutions. It is the experience of acting together, and it exists only while that experience is renewed."
             },
-            finale: "Consent, general will, enlightened judgment, minority protection, political action - democracy requires all of these, in tension.",
-            resolution: "Democracy is not a destination but a practice - something done, not merely had."
+            finale: "Four foundations, and a warning laid across them like a level: the people's house stands only while the people are in it.",
+            resolution: "No chord underwrites it - democracy has no tonic, only voices staying in tune by listening. It is not a possession but a practice, relearned every generation or lost by heart."
         },
 
         'quartet_A_D_F_G': {
             philosophers: ["marx", "locke", "voltaire", "mill"],
             title: "Liberty vs. Equality",
             arendtAppears: true,
-            preamble: "The great tension of modern politics: can we have both freedom and equality?",
+            preamble: "The two promises every revolution makes and no republic has kept in full. Four men divide the estate.",
             movements: [
                 {
-                    theme: "The Tension",
+                    theme: "The Ancient Quarrel",
                     exchanges: [
-                        { speaker: "locke", text: "Liberty must come first! Equal in rights, not outcomes. Any attempt to equalize outcomes requires tyranny." },
-                        { speaker: "marx", text: "Your 'equal rights' protect unequal power! True equality: from each according to ability, to each according to need." },
-                        { speaker: "voltaire", text: "I care nothing for equality of condition - only equality before wit! Let the clever rise, let the fool be mocked." },
-                        { speaker: "mill", text: "Must we choose? Progressive taxation, universal education - liberty and equality can grow together." }
+                        { speaker: "locke", text: "Let us define before we duel. Men are equal in right - none born saddled, none born spurred. From that, liberty follows: each disposes of his own labor and its fruits. Equalize the fruits by force and you have unsaddled no one. You have changed riders." },
+                        { speaker: "marx", text: "How generous, John - equal rights for the man who owns the field and the man who owns his hunger! Your equality ends at the property line, which is to say, where it might cost something. Between equal rights, force decides. I wrote that. Your century underlined it." },
+                        { speaker: "voltaire", text: "Equality of condition, Karl? I have dined with peasants and with kings, and the conversation was unequal in both directions. Make men equal before the law and before the critic - after that, let them climb, fall, and amuse." },
+                        { speaker: "mill", text: "And yet, Monsieur, a boy who enters the mill at six is not free to climb, however equal your statutes. I say this reluctantly, loving liberty above all things: freedom without the means of exercise is a title without an estate." }
+                    ]
+                },
+                {
+                    theme: "The Price of Each",
+                    exchanges: [
+                        { speaker: "marx", text: "Then price it honestly, John Stuart. Liberal liberty was purchased in installments - enclosure, colony, the twelve-hour shift. I do not oppose freedom. I oppose the bill being sent, forever, to the same address." },
+                        { speaker: "locke", text: "And your remedy, Karl, appoints a magistrate over every barn and bushel. To distribute all things, the state must first hold all things - and I know of no trustee in the historical record improved by holding everything." },
+                        { speaker: "voltaire", text: "There is the trap, gentlemen: to free men, level; to level, empower; and power, once fed, dines regularly. I would laugh, but the joke has a garrison." },
+                        { speaker: "mill", text: "Then we hold the question open on purpose - a little leveling, watched closely; a liberty, audited for who can actually use it. It is not a triumph, I grant. But between the field and the barracks, an honest ledger may be the only free ground." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has thought deeply about political foundations speaks.",
-                line: "You pose a false choice. Equality is not sameness - it is the recognition that we are all capable of speech and action in the public realm. Liberty is not isolation - it is the freedom to appear before others as who we are. Both require, and enable, each other."
+                intro: "A chill of archives enters the room. A woman who watched liberty and equality set against each other, to the ruin of both, takes off her gloves.",
+                line: "You treat them as rivals for one throne. I saw what follows when either wins outright: liberty without equality became a market with exits for the few; equality without liberty, a barracks with rations for all. They are not competing answers. They are the two conditions of politics - equals, in freedom, acting together - and neither survives the other's funeral."
             },
-            finale: "Perhaps liberty and equality are not opposites but twins - each incomplete without the other.",
-            resolution: "The question is not liberty OR equality, but what kind of liberty and equality make each other possible."
+            finale: "The scale trembles between two weights and will not settle - and no one in the room dares press it.",
+            resolution: "A suspended chord: neither note yields, and the ear learns to love the tension. Liberty and equality are not to be reconciled but held - and the holding is called a republic."
         },
 
         'quartet_A_B_C_G': {
