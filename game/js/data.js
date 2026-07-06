@@ -18,7 +18,6 @@ const GameData = {
             unlocked: false,
             position: 'order', // Leans toward order/security
             themes: ['security', 'fear', 'state', 'power', 'force'],
-            portrait: 'assets/images/philosophers/hobbes.png',
             bio: 'English philosopher who believed humans need a strong sovereign to prevent the "war of all against all." Author of Leviathan.',
         },
         locke: {
@@ -31,7 +30,6 @@ const GameData = {
             unlocked: false,
             position: 'freedom', // Leans toward liberty
             themes: ['liberty', 'property', 'consent', 'reason', 'individual'],
-            portrait: 'assets/images/philosophers/locke.png',
             bio: 'Father of liberalism who argued for natural rights to life, liberty, and property. Influenced the American Revolution.',
         },
         rousseau: {
@@ -44,7 +42,6 @@ const GameData = {
             unlocked: false,
             position: 'freedom', // Complex - values both equality and general will
             themes: ['nature', 'equality', 'society', 'freedom', 'virtue'],
-            portrait: 'assets/images/philosophers/rousseau.png',
             bio: 'Genevan philosopher who believed civilization corrupts our natural goodness. Wrote The Social Contract.',
         },
         voltaire: {
@@ -57,7 +54,6 @@ const GameData = {
             unlocked: false,
             position: 'freedom',
             themes: ['reason', 'expression', 'liberty', 'justice'],
-            portrait: 'assets/images/philosophers/voltaire.png',
             bio: 'French Enlightenment writer who championed freedom of speech and separation of church and state.',
         },
         mill: {
@@ -70,7 +66,6 @@ const GameData = {
             unlocked: false,
             position: 'freedom',
             themes: ['liberty', 'individual', 'democracy', 'expression'],
-            portrait: 'assets/images/philosophers/mill.png',
             bio: 'British philosopher who developed utilitarianism and wrote On Liberty, defending individual freedom.',
         },
         marx: {
@@ -83,7 +78,6 @@ const GameData = {
             unlocked: false,
             position: 'order', // Collective over individual
             themes: ['equality', 'property', 'power', 'society', 'force'],
-            portrait: 'assets/images/philosophers/marx.png',
             bio: 'German philosopher who analyzed capitalism and class struggle. Co-authored The Communist Manifesto.',
         },
         nietzsche: {
@@ -96,7 +90,6 @@ const GameData = {
             unlocked: false,
             position: 'freedom', // Individual will over collective
             themes: ['power', 'individual', 'virtue', 'freedom'],
-            portrait: 'assets/images/philosophers/nietzsche.png',
             bio: 'German philosopher who proclaimed "God is dead" and explored the will to power and self-overcoming.',
         },
         arendt: {
@@ -109,7 +102,6 @@ const GameData = {
             unlocked: false,
             position: 'freedom',
             themes: ['democracy', 'freedom', 'power', 'society', 'justice'],
-            portrait: 'assets/images/philosophers/arendt.png',
             bio: 'German-American philosopher who analyzed totalitarianism and the nature of political action.',
         }
     },
