@@ -749,72 +749,79 @@ const Syntheses = {
 
         'trio_A_F_G': {
             philosophers: ["marx", "voltaire", "mill"],
-            title: "Freedom of Thought and Action",
+            title: "Who Sets the Type",
             arendtAppears: false,
-            preamble: "Three champions of freedom debate what freedom truly requires.",
+            preamble: "Free thought, free action, free lunch: three liberties inspect one another's price tags.",
             exchanges: [
-                { speaker: "voltaire", text: "Freedom of thought is everything! Let ideas compete in the marketplace of reason." },
-                { speaker: "mill", text: "Freedom to think AND to live as one chooses - the harm principle is the only limit." },
-                { speaker: "marx", text: "Freedom to think while starving is no freedom! Material conditions must change for thought to be truly free." }
+                { speaker: "voltaire", text: "Begin with the tongue, gentlemen - free it and the rest follows. I ran a one-man free press against a continent of censors and finished ahead. Thought is the only contraband no customs officer has ever successfully searched." },
+                { speaker: "mill", text: "Ahead, sir, and in exile twice - the ledger matters. I tried to build what your daring improvised: a principle. Thought absolutely free; action free to the boundary of harm. Without the second liberty, the first turns ornamental - a nation of bold thinkers, punctually at their desks." },
+                { speaker: "marx", text: "Ornamental is generous, John. Your marketplace of ideas rents its stalls! The ruling ideas of every age have been the ideas of its ruling class - the men who own the presses own the opinions. Free thought? First tell me who sets the type." },
+                { speaker: "voltaire", text: "*delighted* He is describing my business model. I owned the press, Karl - bought with theater shares and some frankly heroic speculation, I confess it freely. Which proves your point and mine at a stroke: ideas need capital, and capital, heaven help it, needs ideas." }
             ],
-            climax: "Freedom of mind, freedom of action, freedom from want.",
-            resolution: "Perhaps genuine freedom requires all three - and they support each other."
+            climax: "Tongue, boundary, typesetter - each freedom turns out to be leased from the next, and the rent is past due.",
+            resolution: "No chord, three steps ascending - thought, act, means - and each stair rests on the one below. Call no mind free until it can speak, act, and eat in the same week."
         },
 
         'trio_B_C_D': {
             philosophers: ["nietzsche", "hobbes", "locke"],
-            title: "Human Nature Unveiled",
+            title: "Three Portraits of Man",
             arendtAppears: false,
-            preamble: "Three very different views of what humans fundamentally are.",
+            preamble: "Man sits for three portraits: a wolf in a truce, a white page awaiting ink, a rope over an abyss.",
             exchanges: [
-                { speaker: "hobbes", text: "Humans are driven by fear and self-interest. Without restraint, life is war." },
-                { speaker: "locke", text: "Humans are rational beings capable of recognizing natural law. We can live in peace." },
-                { speaker: "nietzsche", text: "You both describe the herd! Some humans are capable of greatness - of overcoming these petty drives entirely." }
+                { speaker: "hobbes", text: "I measured the sitter, gentlemen: appetite in motion, fear in reserve. Read him generously and you will be robbed; read him as I do and you may, with luck, die indoors. That is the entire service philosophy renders." },
+                { speaker: "locke", text: "You sketched him mid-war, Thomas, and sold it as anatomy. My sitter arrives a white paper - no innate wolf, no innate clerk. Furnish his understanding well and he reasons; furnish it with terrors and he becomes your portrait. The likeness proves the painter, not the man." },
+                { speaker: "nietzsche", text: "Two frames, one taxidermy! You debate what man IS - the single question that flatters him unforgivably. Man is no portrait, gentlemen; he is a rope, stretched between beast and Overman, over an abyss. Thomas paints the knot behind us. John paints the fraying. Nobody paints the crossing!" },
+                { speaker: "hobbes", text: "Ropes, in my experience of English politics, serve chiefly for hanging. Specify your knots with care, Friedrich." }
             ],
-            climax: "Fearful beast, rational agent, or potential Overman?",
-            resolution: "Perhaps we are all three - and which emerges depends on circumstances."
+            climax: "Beast, blank page, bridge: three likenesses on three easels - and the model has quietly left the room.",
+            resolution: "No chord - a semitone grinds inside this trio like doubt inside a definition. Every portrait of human nature is finished from memory, and the sitter is still becoming."
         },
 
         'trio_B_C_E': {
             philosophers: ["nietzsche", "hobbes", "rousseau"],
             title: "Before Civilization",
             arendtAppears: false,
-            preamble: "Three portraits of humanity before society - radically incompatible.",
+            preamble: "Before the first city: a war, says one; a garden, says another; a mirror, says the third - and he is looking at both of them.",
             exchanges: [
-                { speaker: "hobbes", text: "In the state of nature, life was solitary, poor, nasty, brutish, and short!" },
-                { speaker: "rousseau", text: "Nonsense! Natural man was peaceful, solitary, and content. Society corrupted him." },
-                { speaker: "nietzsche", text: "You both romanticize the past - one as hell, one as paradise. The only direction is forward, toward the Overman!" }
+                { speaker: "hobbes", text: "Before civility, gentlemen, the facts are short - like the lives. No arts, no letters, no society; continual fear, and danger of violent death. I did not visit. The reports sufficed." },
+                { speaker: "rousseau", text: "Reports from whom, Thomas - ambassadors? Your savage is a Londoner stripped and shivering: still greedy, still vain, minus only the wig. The true natural man wanted nothing he could not reach and envied no one he could not see. Your war requires an audience. He had none." },
+                { speaker: "nietzsche", text: "*circling, amused* A hell without witnesses, a paradise without exits - both drafted by men with pressing political debts. Your 'state of nature' is not a place, gentlemen; it is a mirror sold as a window. Thomas sees his civil war in it. Jean-Jacques, his childhood. Genealogy, not geography!" },
+                { speaker: "rousseau", text: "And what do YOU see in the glass, Friedrich? Say it. A creature climbing alone, applauded by nobody - your Overman is your loneliness in costume, as surely as my savage is mine." },
+                { speaker: "nietzsche", text: "*a beat - then, delighted* At last, someone plays the instrument back at me! Yes. Every great philosophy is confession; I wrote it and I am not exempt. Welcome to honesty, Jean-Jacques. It is drafty here." }
             ],
-            climax: "Hell, paradise, or irrelevant prehistory?",
-            resolution: "Perhaps the 'state of nature' reveals more about the philosopher than about nature."
+            climax: "The window politely shatters: three origins stand revealed as three autobiographies, each notarized as anthropology.",
+            resolution: "No chord - the past never harmonizes with those who invent it. Every state of nature is a confession with scenery. Read them as confessions, and they finally tell the truth."
         },
 
         'trio_B_C_G': {
             philosophers: ["nietzsche", "hobbes", "mill"],
-            title: "Order and Excellence",
+            title: "The Wall, the Garden, the Cliff",
             arendtAppears: false,
-            preamble: "Security versus greatness versus individual flourishing.",
+            preamble: "Three landscapes for the human animal - each calling the other two uninhabitable.",
             exchanges: [
-                { speaker: "hobbes", text: "Order is the precondition of everything! Without security, no civilization, no excellence." },
-                { speaker: "nietzsche", text: "Your order is a cage for mediocrity! Great individuals must break free of the herd's constraints." },
-                { speaker: "mill", text: "Order that crushes individuality defeats its purpose. We need enough security for individuals to flourish, no more." }
+                { speaker: "hobbes", text: "Order first, gentlemen, and no second item until it is paid for. Behind my wall: arts, letters, commodious building, and philosophers at leisure to despise the wall. Outside it: none of the above, and shortly none of you." },
+                { speaker: "mill", text: "I am grateful for the wall, Thomas - genuinely; forgive what follows. But a wall is judged by what grows inside it. Order that merely warehouses men is siege by other means. Security is the soil, not the crop - the crop is individuality, in all its inconvenient varieties." },
+                { speaker: "nietzsche", text: "Soil! Crops! The agriculture of the last men! Everything worth the name grows where it should not - the vine on the cliff, the pine in the rock. Thomas would fence the cliff; John Stuart would fit railings and an improving plaque. Danger is not the enemy of excellence, gentlemen. It is the tuition." },
+                { speaker: "mill", text: "And those who fall, Friedrich - are they tuition as well? I ask in earnest. Your cliff-school publishes only its survivors." },
+                { speaker: "hobbes", text: "*dryly* He knows, Mill. Read his sums again - the falling is the syllabus." }
             ],
-            climax: "Total security, radical freedom, or the careful balance?",
-            resolution: "Perhaps the question is not how much order, but what kind - order that enables or order that constrains."
+            climax: "Wall, garden, cliff - and the unbudgeted question of who is spent in the building of each.",
+            resolution: "No chord: safety, flourishing, and greatness refuse a common root. Yet each dies alone - the wall with nothing behind it, the garden unwalled, the cliff unclimbed. The argument is the ecosystem."
         },
 
         'trio_B_D_E': {
             philosophers: ["nietzsche", "locke", "rousseau"],
             title: "The Authentic Self",
             arendtAppears: false,
-            preamble: "Three seekers of authenticity who found very different answers.",
+            preamble: "Three men hunt the self: one follows the thread of memory, one digs beneath the masks, one insists the quarry must be built.",
             exchanges: [
-                { speaker: "locke", text: "The self is defined by continuity of consciousness and memory. Reason reveals who we truly are." },
-                { speaker: "rousseau", text: "The true self lies beneath social masks. Strip away civilization and find natural goodness." },
-                { speaker: "nietzsche", text: "There is no 'true self' to find! You must CREATE yourself - become who you are through will!" }
+                { speaker: "locke", text: "The self, gentlemen, is no ghost in the machinery - it is consciousness, stitched through time by memory. You are the man who read my Essay yesterday precisely insofar as you remember reading it. Identity is continuity. I find the solution tidy." },
+                { speaker: "rousseau", text: "Tidy as an inventory, John! I wrote my Confessions to reach what your ledger cannot hold - the felt self, the one that blushes in the dark. Memory is not a thread; it is a wound that keeps its own hours. I am not what I recall. I am what I cannot stop recalling." },
+                { speaker: "nietzsche", text: "*rapping the tape rack* The archivist and the diarist! One files himself; one weeps over the files. There is no self to FIND, gentlemen - the 'doer' is a fiction added to the deed. You are a sentence still being written. So write - and stop ransacking the early drafts for the author!" },
+                { speaker: "locke", text: "A sentence requires a grammar, Friedrich, and grammar is memory. Unremember everything, and your magnificent new self cannot hold a pen two mornings running. Creation borrows its continuity from somewhere. I merely name the lender." }
             ],
-            climax: "Discovered through reason, uncovered beneath society, or created through will?",
-            resolution: "Perhaps the self is all of these - found, revealed, and made simultaneously."
+            climax: "Thread, wound, draft: the self is audited, confessed, and rewritten - and each account needs the other two to balance.",
+            resolution: "No chord underwrites the self - fitting, for a thing part archive, part ache, part authorship. Memory lends, feeling spends, will signs. A person is the account they can never quite settle."
         },
 
         'trio_B_D_F': {
