@@ -903,56 +903,62 @@ const Syntheses = {
             philosophers: ["hobbes", "locke", "mill"],
             title: "The Liberal Tradition",
             arendtAppears: false,
-            preamble: "From absolutism through natural rights to utilitarianism - the evolution of liberalism.",
+            preamble: "Three Englishmen, three centuries, one unfinished sentence beginning 'Government exists to...'",
             exchanges: [
-                { speaker: "hobbes", text: "I taught that authority must be absolute - but I also taught that it exists for the people's benefit." },
-                { speaker: "locke", text: "I took Thomas's insight further: government exists ONLY to protect natural rights. Beyond that, tyranny." },
-                { speaker: "mill", text: "I refined John's vision: the harm principle. Maximum liberty, minimum interference, for the flourishing of all." }
+                { speaker: "hobbes", text: "I shall open the sentence, gentlemen, having paid the research costs: government exists to end the war of every man against every man. Full stop. Everything after my full stop is embroidery, stitched by men who never smelled the battlefield." },
+                { speaker: "locke", text: "Yet you embroidered first, Thomas - the safety of the people is already a purpose, and purposes invite audits. I completed your clause: to preserve life, liberty, and estate, by consent, on trust. Break the trust and the sentence begins again. You built the engine; I installed the brakes." },
+                { speaker: "mill", text: "And I - apologetically, as is my custom - moved the full stop once more: to secure each person the widest liberty compatible with the liberty of all. Thomas got us out of the churchyard, John into the courtroom. Someone had to get us out of one another's parlors." },
+                { speaker: "hobbes", text: "Note the pattern before you preen, Mill: each of you thins the sovereign and banks the peace he purchased. Pray your heirs inherit the peace, and not merely the thinning." }
             ],
-            climax: "A tradition in dialogue with itself across centuries.",
-            resolution: "Perhaps liberalism advances not by rejecting the past but by learning from its excesses."
+            climax: "The sentence gains a clause per century and refuses to end - the full stop migrating like a border after a war.",
+            resolution: "A suspended second - the liberal tradition in one chord: never resolved, forever amended. The sentence stays open on purpose. Tyranny is a full stop, placed early, by someone certain he had finished it."
         },
 
         'trio_C_E_F': {
             philosophers: ["hobbes", "rousseau", "voltaire"],
-            title: "Fear, Nature, and Wit",
+            title: "The Lisbon Question",
             arendtAppears: false,
-            preamble: "Three very different temperaments face the human condition.",
+            preamble: "Lisbon falls, the Armada looms, the fences rise: three men explain what to do about a world that frightens us.",
             exchanges: [
-                { speaker: "hobbes", text: "Fear is the foundation of wisdom. It drove us from chaos into commonwealth." },
-                { speaker: "rousseau", text: "Fear is the fruit of civilization! Natural man knew no such terror - only simple needs and their satisfaction." },
-                { speaker: "voltaire", text: "Fear? I laugh at it! Mock tyrants, ridicule superstition, and fear loses its power." }
+                { speaker: "hobbes", text: "My mother, hearing the Armada was come, gave birth to twins: myself and fear. I never disowned my brother, gentlemen - I employed him. Fear is the one counselor that never flatters. Build on it, and you build once." },
+                { speaker: "voltaire", text: "I met your brother at Lisbon, Thomas - thirty thousand dead between mass and pudding, and the priests explaining the optics of Providence before the dust had settled. I wrote a poem against the explanation. When the universe misbehaves, one may at least decline to call it justice." },
+                { speaker: "rousseau", text: "And I answered your poem, Voltaire, and I stand by the letter: nature did not build seven-story houses in Lisbon - we did. We stacked ourselves like cargo for commerce's sake, then blamed the earth for shrugging. Your quarrel is not with Providence. It is with the city - and you will not say so, because you are its favorite tenant." },
+                { speaker: "voltaire", text: "*quietly, without wit for once* Tell the child under the rubble he was poorly housed, Jean-Jacques. I will wait." },
+                { speaker: "hobbes", text: "*after a silence* And there, gentlemen, is the whole of politics: the earth shrugs, the child is under the rubble, and the living must decide what to build next - counting, this time, the weight of the roof." }
             ],
-            climax: "Accept fear, escape it, or laugh it away?",
-            resolution: "Perhaps each response has its place: fear keeps us prudent, nature reminds us of alternatives, wit keeps us sane."
+            climax: "The earthquake outlasts its explanations: terror employed, terror indicted, terror refused - and the rubble indifferent to all three.",
+            resolution: "No chord - grief never harmonizes with its explanations. The quake needs no meaning to level a city; what men build next is the only sentence they finish. Fear drafts it. Mercy must edit."
         },
 
         'trio_C_E_G': {
             philosophers: ["hobbes", "rousseau", "mill"],
-            title: "Order, Nature, Freedom",
+            title: "The Home Key",
             arendtAppears: false,
-            preamble: "Three fundamental orientations toward political life collide.",
+            preamble: "The frightened man, the homesick man, and the hopeful man strike the instrument's home chord - to nobody's greater surprise than theirs.",
             exchanges: [
-                { speaker: "hobbes", text: "Order is the precondition of everything else. Without the sovereign, no rights, no nature, no freedom." },
-                { speaker: "rousseau", text: "Order bought with chains is slavery! Better the freedom of nature than your comfortable prison." },
-                { speaker: "mill", text: "Both of you go too far. We need order that ENABLES freedom, not order for its own sake nor freedom without stability." }
+                { speaker: "hobbes", text: "State your business briefly, gentlemen; concord makes me suspicious. Mine is peace. Not glory, not virtue - peace. I ranked it above liberty because I had seen the invoice for the alternative, itemized in neighbors." },
+                { speaker: "rousseau", text: "And mine, Thomas - you will laugh - is also peace. But peace WITH ourselves: an order no man bows under, because every man is its co-author. I never asked to break your sword. I asked whose hand it serves, and answered: all of ours, or none." },
+                { speaker: "mill", text: "Then I arrive suspiciously late with the same parcel. Peace, yes; co-authorship, yes - and one amendment in the margin: the order must leave each signatory room to grow strange. A society is judged by the oddity it can afford. Peace that requires sameness is only quiet." },
+                { speaker: "hobbes", text: "*a long pause* Co-authored, with room for oddity - and still one common power holding the page flat. Gentlemen, say your versions loudly enough and you will find you have described a single commonwealth. No one is more astonished than I." }
             ],
-            climax: "Order first, freedom first, or the delicate balance?",
-            resolution: "Mill offers synthesis, but perhaps the tension itself is productive - order and freedom each checking the other."
+            climax: "Order, freedom, and nature stop circling: the tonic sounds, and three centuries of quarrel turn out to be voicings of one chord.",
+            resolution: "C major - the home key, found by its three least likely tenants. Peace, consent, and room to differ were never rivals; they are the root, third, and fifth of any commonwealth worth the name."
         },
 
         'trio_C_F_G': {
             philosophers: ["hobbes", "voltaire", "mill"],
             title: "Power and Progress",
             arendtAppears: false,
-            preamble: "The authoritarian, the satirist, and the reformer debate the path forward.",
+            preamble: "Does mankind improve? The actuary says buy insurance, the satirist says read the fine print, the reformer says amend the policy.",
             exchanges: [
-                { speaker: "hobbes", text: "Progress requires order! Without stable authority, there can be no arts, no sciences, no improvement." },
-                { speaker: "voltaire", text: "Progress requires freedom to criticize! Mock the powerful, question everything, and humanity advances." },
-                { speaker: "mill", text: "Progress requires both: stability enough for long-term thinking, freedom enough for experiments in living." }
+                { speaker: "hobbes", text: "Progress, gentlemen, is a fair-weather word. Arts, sciences, navigation - all of it rides on one dull precondition: that men are not presently killing each other. I supply the precondition. You may keep the applause." },
+                { speaker: "voltaire", text: "And once supplied, Thomas, your precondition takes bows indefinitely! I have watched sovereigns keep the peace the way misers keep wine - never poured. Progress is not order plus patience. It is order plus impertinence: someone must mock the wall so it remembers it is scaffolding." },
+                { speaker: "mill", text: "You have divided my sentence between you. Order without criticism hardens - a civilization can perfect its customs and simply stop; I named names in my day. Criticism without order rearranges rubble. Progress is a gait, gentlemen: one foot planted, one foot swinging, and the whole art in letting neither become permanent." },
+                { speaker: "hobbes", text: "A gait. Then mind that your swinging foot remembers, Mill: the planted one is standing on soldiers." },
+                { speaker: "voltaire", text: "And the planted one, Thomas, might recall that soldiers have historically proven very poor at walking forward." }
             ],
-            climax: "Order enables progress, criticism enables progress, balance enables progress.",
-            resolution: "Perhaps progress is not a straight line but a dialogue between stability and change."
+            climax: "Scaffolding or wall, planted foot or swinging - progress is caught mid-stride and asked to prove it is not falling.",
+            resolution: "A suspended fourth - the walking chord, always leaning, never landed. Progress has no final cadence: it is the suspension itself, sustained, with order and impertinence forever trading the downbeat."
         }
     },
 
