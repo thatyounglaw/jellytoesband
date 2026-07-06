@@ -202,7 +202,7 @@ The reels rest. The witness remains.`,
             'A_C_G',   // Marx + Hobbes + Mill - Totalitarian Temptation
             'A_B_C',   // Marx + Nietzsche + Hobbes - Will to Total Power
             'A_C_E',   // Marx + Hobbes + Rousseau - Origins of Oppression
-            'A_C_D',   // Marx + Hobbes + Locke - The State Debate
+            'A_C_D',   // Marx + Hobbes + Locke - Leviathan, Trustee, Committee
             'D_F_G',   // Locke + Voltaire + Mill - The Public Sphere
             'E_F_G',   // Rousseau + Voltaire + Mill - Democratic Voice
             'B_C_F',   // Nietzsche + Hobbes + Voltaire - Reason and Its Enemies
@@ -256,7 +256,7 @@ The reels rest. The witness remains.`,
             basic: "Karl Marx saw history as the history of class struggle. Under capitalism, workers are alienated from their labor, their products, and each other.",
             insight: "Marx spent decades in poverty in London, supported by Engels while writing Capital. He witnessed both the promise and horror of industrial capitalism.",
             deep: "Marx's prediction: capitalism would inevitably produce its own gravediggers as workers become conscious of their exploitation.",
-            hint: "Marx + Hobbes + Locke creates The State Debate - three theorists confronting the nature and purpose of political power."
+            hint: "Marx + Hobbes + Locke creates Leviathan, Trustee, Committee - three verdicts on what the state is, and a witness on what it must never become."
         },
         nietzsche: {
             basic: "Friedrich Nietzsche declared 'God is dead' - not as celebration but diagnosis. Without divine authority, we must create our own values.",
