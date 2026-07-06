@@ -448,6 +448,7 @@ const Game = {
         this.unlockPhilosopher(philosopherId);
         this.addResonance(philosopherId, 3);
         this.state.combinationsPlayed.add(noteLetter);
+        this.saveState();
         this.setOnboardingStage(1);
 
         this.showPhilosopher(philosopherId, 'center');
@@ -477,6 +478,7 @@ const Game = {
         this.addResonance(phil1Id, 5);
         this.addResonance(phil2Id, 5);
         this.state.combinationsPlayed.add(dialogueKey);
+        this.saveState();
         this.setOnboardingStage(2);
 
         this.showPhilosopher(phil1Id, 'left');
@@ -515,6 +517,7 @@ const Game = {
             this.addResonance('arendt', 15);
         }
         this.state.combinationsPlayed.add(synthesisKey);
+        this.saveState();
         this.setOnboardingStage(3);
         this.trackArendt(arendtAppears);
 
@@ -554,6 +557,7 @@ const Game = {
             this.addResonance('arendt', 15);
         }
         this.state.combinationsPlayed.add(synthesisKey);
+        this.saveState();
         this.setOnboardingStage(3);
         this.trackArendt(arendtAppears);
 
