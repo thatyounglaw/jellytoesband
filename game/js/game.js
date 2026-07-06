@@ -64,7 +64,7 @@ const Game = {
         this.setupEventListeners();
 
         Mellotron.init();
-        Audio.init();
+        AudioEngine.init();
 
         this.createDustParticles();
         this.loadState();
@@ -197,7 +197,7 @@ const Game = {
      * Start the game
      */
     startGame() {
-        Audio.resume();
+        AudioEngine.resume();
         this.showScreen('game');
         this.state.hasStarted = true;
 
@@ -669,10 +669,10 @@ const Game = {
         const held = (typeof Mellotron !== 'undefined' && Mellotron.getPressedKeys)
             ? Mellotron.getPressedKeys().map(k => k.midiNote)
             : [];
-        if (Audio.resolveConcord) {
-            Audio.resolveConcord(held, noteLetters);
+        if (AudioEngine.resolveConcord) {
+            AudioEngine.resolveConcord(held, noteLetters);
         } else {
-            Audio.playSFX('harmony-chime');
+            AudioEngine.playSFX('harmony-chime');
         }
     },
 
@@ -838,7 +838,7 @@ const Game = {
         slot.appendChild(portrait);
         slot.classList.add('visible');
 
-        Audio.playSFX('ghost-appear');
+        AudioEngine.playSFX('ghost-appear');
     },
 
     /**
@@ -992,8 +992,8 @@ const Game = {
         if (typeof Mellotron !== 'undefined' && Mellotron.releaseAll) {
             Mellotron.releaseAll();
         }
-        Audio.stopAll();
-        Audio.playSFX('harmony-chime');
+        AudioEngine.stopAll();
+        AudioEngine.playSFX('harmony-chime');
         this.showScreen('ending');
     },
 
@@ -1002,7 +1002,7 @@ const Game = {
     // ========================================
 
     openCodex() {
-        Audio.playSFX('page-turn');
+        AudioEngine.playSFX('page-turn');
         this.state.codexOpen = true;
         this.renderCodexGrid();
         this.elements.codexModal.classList.remove('hidden');

@@ -132,7 +132,6 @@ const Mellotron = {
                 width: width,
                 height: height,
                 pressed: false,
-                concept: this.getConceptForKey(i),
             });
         }
 
@@ -175,22 +174,15 @@ const Mellotron = {
     },
 
     /**
-     * Get philosophical concept for a key
+     * Which Mellotron voice a key speaks with — each philosopher has
+     * their own instrument; black keys sing as strings.
      */
-    getConceptForKey(index) {
-        // Map keys to philosophical concepts
-        const concepts = [
-            // Lower register - Human Nature (C3-B3)
-            'nature', 'fear', 'reason', 'passion', 'virtue', 'vice',
-            'self', 'other', 'society', 'individual', 'freedom', 'constraint',
-            // Middle register - Government & Society (C4-B4)
-            'state', 'anarchy', 'democracy', 'monarchy', 'republic', 'tyranny',
-            'law', 'justice', 'power', 'authority', 'consent', 'force',
-            // Upper register - Rights & Values (C5-F5)
-            'property', 'liberty', 'equality', 'security', 'expression', 'assembly'
-        ];
-
-        return concepts[index] || 'unknown';
+    getInstrumentForKey(key) {
+        const philosopherId = this.getPhilosopherForKey(key);
+        if (philosopherId && typeof GameData !== 'undefined') {
+            return GameData.philosophers[philosopherId]?.instrument || 'strings';
+        }
+        return 'strings';
     },
 
     /**
@@ -425,8 +417,8 @@ const Mellotron = {
         this.render();
 
         // Trigger audio and game logic
-        if (typeof Audio !== 'undefined' && Audio.playNote) {
-            Audio.playNote(key.midiNote, key.concept);
+        if (typeof AudioEngine !== 'undefined' && AudioEngine.playNote) {
+            AudioEngine.playNote(key.midiNote, this.getInstrumentForKey(key));
         }
 
         if (typeof Game !== 'undefined' && Game.onKeyPress) {
@@ -448,8 +440,8 @@ const Mellotron = {
         this.render();
 
         // Stop audio
-        if (typeof Audio !== 'undefined' && Audio.stopNote) {
-            Audio.stopNote(key.midiNote);
+        if (typeof AudioEngine !== 'undefined' && AudioEngine.stopNote) {
+            AudioEngine.stopNote(key.midiNote);
         }
 
         if (typeof Game !== 'undefined' && Game.onKeyRelease) {
