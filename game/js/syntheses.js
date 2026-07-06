@@ -1128,93 +1128,120 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "hobbes", "mill"],
             title: "Power's Shadows",
             arendtAppears: true,
-            preamble: "When the extreme visions of power gather, their shadows merge into something darker.",
+            preamble: "Three theories of power at full volume, one man asking about the exits - and a witness who has seen the doors welded shut.",
             movements: [
                 {
                     theme: "Power Unbound",
                     exchanges: [
-                        { speaker: "hobbes", text: "Without absolute sovereign power, there is only chaos. Better the Leviathan than the war of all." },
-                        { speaker: "marx", text: "But your Leviathan serves only the ruling class! Replace it with the dictatorship of the proletariat - then power withers." },
-                        { speaker: "nietzsche", text: "Neither your bourgeois state nor your worker's revolution! The will to power transcends your political toys." },
-                        { speaker: "mill", text: "You all terrify me. Absolute power - in any hands - threatens the individual. The only legitimate power is limited power." }
+                        { speaker: "hobbes", text: "Power divided is war on an installment plan, gentlemen. I would sooner arm one Leviathan than referee ten thousand duels. Absolute and undivided - the ledger of the civil war explains my arithmetic." },
+                        { speaker: "marx", text: "Your Leviathan has an employer, Thomas - check whose seal is on its pay. State power is class power in ceremonial dress. Seize it once, openly, for the class that has nothing, and it can at last be retired." },
+                        { speaker: "nietzsche", text: "*from the organ bench* Retired! Karl, power is not a post to be filled or vacated - it is the pulse of life itself. Your dictatorship of the proletariat is will to power in a work shirt, denying its own appetite. At least Thomas admits he is building an idol." },
+                        { speaker: "mill", text: "Gentlemen, forgive me, but you are auctioning a thing none of you should own. Power absolute, power seized, power exalted - I have one dull question for all three: when it errs, who may say so aloud, and what happens to him that evening?" }
+                    ]
+                },
+                {
+                    theme: "The Auditor's Question",
+                    exchanges: [
+                        { speaker: "nietzsche", text: "There speaks the auditor of greatness! John Stuart, your harm principle is a railing bolted around everything interesting. A power that must apologize hourly will never build, never overflow - it will file." },
+                        { speaker: "hobbes", text: "For once the German and I share a pew. Your limited sovereign, Mr. Mill, is a sword sworn to consult its scabbard. The first plague, the first invasion, and your checks become the enemy's calendar." },
+                        { speaker: "marx", text: "And I will say the quiet part: your question protects the questioner's class, John. 'Who may object?' means 'who may own a newspaper.' Liberty of criticism, without bread, audits nothing." },
+                        { speaker: "mill", text: "Then I answer all three. Friedrich: power that cannot hear 'no' builds only monuments to its deafness. Thomas: emergencies end; emergency powers, I observe, do not. Karl: give every man bread AND a printing press - but heaven help us if one office issues both." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A witness to power's worst abuses speaks.",
-                line: "I have seen where unlimited power leads - in the camps, in the purges, in the midnight knock. Power without limit becomes terror. And terror does not rule - it destroys the capacity for rule itself, leaving only violence."
+                intro: "The lamps gutter as if the room had grown suddenly larger, and colder. A woman who has inventoried absolute power steps out of the dark.",
+                line: "I studied the regime your three theories, braided, made possible - sovereignty without limit, history with a license, greatness beyond good and evil. It did not merely abuse power; it abolished the plural world where power lives. Terror is not power's excess, gentlemen. It is power's corpse, still moving."
             },
-            finale: "Four visions of power - three that claimed necessity, one that warned against them all.",
-            resolution: "The shadow of totalitarianism falls across every theory that imagines power can solve all problems."
+            finale: "Three grand theories stand accused by one dull question - and the question is the only thing left standing.",
+            resolution: "No triad, no tonic - four notes refusing a common root, in a debate where a common root is the danger. Power kept plural stays power; perfected, it becomes terror. The dissonance is the safeguard."
         },
 
         'quartet_A_D_E_G': {
             philosophers: ["locke", "rousseau", "mill", "marx"],
             title: "The Equality Dilemma",
             arendtAppears: false,
-            preamble: "Four thinkers who championed equality - and meant radically different things.",
+            preamble: "Four egalitarians open the crate marked EQUALITY and find four different machines inside.",
             movements: [
                 {
                     theme: "Equal in What?",
                     exchanges: [
-                        { speaker: "locke", text: "Equal in natural rights - life, liberty, property. Not equal in outcomes!" },
-                        { speaker: "rousseau", text: "Equal in our original condition - before property introduced inequality!" },
-                        { speaker: "mill", text: "Equal in opportunity, equal before the law, equal in voice." },
-                        { speaker: "marx", text: "None of this is equality! True equality: from each according to ability, to each according to need!" }
+                        { speaker: "locke", text: "Equal in right, gentlemen - that far and no further. No man is born with a saddle on his back, none booted and spurred to ride him. But equal title to run the race is not equal claim to the prize." },
+                        { speaker: "rousseau", text: "How tidy, John - equality declared at the starting line of a course your class surveyed! I measured the distance between 'equal in right' and the beggar at the château gate. Unequal means make a mockery of equal titles, and the law arrives precisely to notarize the mockery." },
+                        { speaker: "mill", text: "I would only add - forgive me, Jean-Jacques, you were mid-thunder - a homelier measure: opportunity. Open the schools, the franchise, the professions - to women too, gentlemen, do not look away - and see what the race reveals once everyone is permitted shoes." },
+                        { speaker: "marx", text: "Shoes! You propose to equalize runners while one man owns the track. Bourgeois equality is exchange between owners - equal as buyer and seller of labor are equal, with hunger holding the seller's coat. From each by ability, to each by need. Everything else is heraldry." }
                     ]
                 },
                 {
-                    theme: "The Price of Equality",
+                    theme: "The Price",
                     exchanges: [
-                        { speaker: "locke", text: "Forced equality of outcomes requires tyranny over the productive." },
-                        { speaker: "marx", text: "Your 'freedom' is the freedom of the strong to exploit the weak!" },
-                        { speaker: "mill", text: "Must we choose? Can't progressive measures preserve liberty while reducing inequality?" },
-                        { speaker: "rousseau", text: "You're all rearranging deck chairs. The ship of civilization was sinking when it launched." }
+                        { speaker: "locke", text: "Then reckon the cost of your 'need,' Karl. Who assesses it? An office. Who staffs the office? Men. And men empowered to assign all bread have never yet, in the record, remained mere clerks of need." },
+                        { speaker: "marx", text: "The record! Your record begins at enclosure and files everything before it under prehistory. Yes, the transition has clerks - your revolution had muskets and a stock exchange. I decline lectures on cost from the ledger's beneficiaries." },
+                        { speaker: "rousseau", text: "You are both haggling over the patient's coffin. No republic survives where one man can buy another - and none where any man must sell himself. Between those two lines, gentlemen, THERE is equality. I ask nothing more and will burn for nothing less." },
+                        { speaker: "mill", text: "Then may I record the agreement we have brushed against? Jean-Jacques has drawn two lines, and each of you patrols one. Perhaps equality is not a condition to be achieved but a corridor to be kept - and the keeping, I suspect, is permanent." }
                     ]
                 }
             ],
-            finale: "The four-note chord refuses resolution. Equality of what? For whom? At what cost?",
-            resolution: "Perhaps equality is not a destination but a direction - a star to navigate by, never reached but always orienting."
+            finale: "Four machines assembled into one engine that runs only while someone is arguing over it.",
+            resolution: "The chord suspends and holds. Equality is not a destination but a bearing: a floor no one sinks beneath, a height no one buys above - and the standing argument that keeps both lines drawn."
         },
 
         'quartet_A_B_C_F': {
             philosophers: ["marx", "nietzsche", "hobbes", "voltaire"],
             title: "Power, Will, and Wit",
             arendtAppears: false,
-            preamble: "The absolutist, the revolutionary, the prophet, and the satirist debate the foundations of authority.",
+            preamble: "Four men who never knelt compare notes on thrones - and stumble, mildly appalled, into harmony.",
             movements: [
                 {
-                    theme: "The Nature of Authority",
+                    theme: "The Costume of Authority",
                     exchanges: [
-                        { speaker: "hobbes", text: "Authority must be absolute and undivided. The sovereign's word is law." },
-                        { speaker: "voltaire", text: "And when the sovereign is a fool? Better to mock authority than to worship it blindly." },
-                        { speaker: "marx", text: "Your sovereign serves capital, Thomas. Your mockery changes nothing, Voltaire." },
-                        { speaker: "nietzsche", text: "You all cling to authority - political, economic, or rational. The Overman creates his own values!" }
+                        { speaker: "hobbes", text: "Let us be candid, as none of us can be hanged twice. Authority is manufactured - I said so plainly. The Leviathan is an artificial man, made by covenant and kept by awe. I merely insist the manufacture is necessary." },
+                        { speaker: "voltaire", text: "Necessary, perhaps - but Thomas, the tailoring! Crowns, croziers, Latin at the correct moments. I spent a lifetime pulling one thread, the divine one, to see how much unraveled. Answer: all of it, given ink and a good printer." },
+                        { speaker: "marx", text: "You pulled the thread and left the loom, Monsieur. Majesty is manufactured, yes - in a real factory, with real owners. The ruling ideas of every age are the ideas of its ruling class; the crown is the ledger wearing velvet." },
+                        { speaker: "nietzsche", text: "How you all delight me tonight! Idols hollow, thrones tailored, ideas invoiced - agreed, agreed, agreed. Now the question you are avoiding: when every costume is confiscated, who still commands? Because SOMETHING will. Reverence abhors a vacuum." }
+                    ]
+                },
+                {
+                    theme: "After the Unmasking",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Something indeed, Friedrich - I nominate laughter. A society that can laugh at its masters at close range has a constitution no lawyer can repeal. My little pamphlets were its case law." },
+                        { speaker: "hobbes", text: "And I nominate fear, honestly worn. Men obeyed before they read, Monsieur. Strip every costume and the sword remains - the one argument that requires no belief, only eyesight." },
+                        { speaker: "marx", text: "Both nominations fail the same audit: laughter and fear each leave the warehouse under the old management. Authority ends when its material base ends - expropriate the expropriators, and the costumes hang in a museum, labeled." },
+                        { speaker: "nietzsche", text: "A museum I would pay to enter! But hear the miracle, gentlemen: four men, no two worshipping the same thing, and not one believer in thrones among us. The unmasking is COMPLETE in this room. What remains is what we make of ourselves - and that, friends, no sovereign ever issued." }
                     ]
                 }
             ],
-            finale: "Authority defended, mocked, unmasked, and transcended - four responses to the same human need.",
-            resolution: "Perhaps authority is inevitable, and the question is only whether we bow, laugh, resist, or rise above."
+            finale: "Four lifelong unbelievers look around the room and find, for one bar, no one to overthrow.",
+            resolution: "F major, of all things - a plain, sunlit chord from the four least reverent men on the tapes. Genuine accord: no throne is owed awe it cannot earn in the open. They will quarrel forever over what earns it."
         },
 
         'quartet_A_B_D_E': {
             philosophers: ["marx", "nietzsche", "locke", "rousseau"],
             title: "Human Nature Disputed",
             arendtAppears: false,
-            preamble: "Four radically different visions of what human beings fundamentally are.",
+            preamble: "Blank page, lost Eden, social product, rough draft: four theories of what a person is made of, none holding still.",
             movements: [
                 {
-                    theme: "What Are We?",
+                    theme: "The Material",
                     exchanges: [
-                        { speaker: "locke", text: "Rational beings capable of discovering natural law. Reason defines us." },
-                        { speaker: "rousseau", text: "Naturally good beings corrupted by society. Innocence defines us - before we lost it." },
-                        { speaker: "marx", text: "Productive beings defined by our labor. Economic relations shape everything." },
-                        { speaker: "nietzsche", text: "Beings capable of self-overcoming! We are bridges to something greater." }
+                        { speaker: "locke", text: "Begin where the evidence begins: the mind arrives a white paper, void of characters. Everything after - vice, virtue, the taste for tyranny - is written by experience. I offer this as hope, gentlemen. What is written can be written better." },
+                        { speaker: "rousseau", text: "Not blank, John - GOOD. The child feels pity before he can spell it; I watched it, I did not deduce it. Your white paper flatters every schoolmaster in Europe: it hands them the pen. Nature wrote first, and everything since is marginalia by fools." },
+                        { speaker: "marx", text: "You are both examining the page and ignoring the paper mill. Man is no abstraction squatting outside the world - he is the ensemble of his social relations. Change what men do together and you change what they are. The pen, Jean-Jacques, is called production." },
+                        { speaker: "nietzsche", text: "Scribes, all of you! Written on by teachers, by Eden, by the economy - always PASSIVE, this creature of yours. I know a hand that writes itself, revises itself, crosses out its own commandments. Rare, I grant. But one specimen ruins all three theories, and mine looks back from the mirror - on his better mornings." }
+                    ]
+                },
+                {
+                    theme: "The Revision",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then revise us, Friedrich - toward what? Every 'improvement' I have witnessed made men cleverer and lonelier in equal measure. Before you hand mankind another pen, ask why he weeps more in cities than he ever did under trees." },
+                        { speaker: "locke", text: "Because under the trees, Jean-Jacques, no one recorded the weeping. But I accept the burden: if experience writes us, the whole quarrel of politics is over who arranges the experiences. Tyranny is a curriculum. So is liberty." },
+                        { speaker: "marx", text: "At last, John - a materialist by accident! Yes: the curriculum has owners. The self you call natural, the goodness Jean-Jacques mourns, the greatness Friedrich breeds for - each is a crop, and the question is always who holds the field." },
+                        { speaker: "nietzsche", text: "And still none of you will say it: there is no final draft. No Eden behind, no communism ahead, no completed gentleman - man is the animal whose nature is to exceed its nature. You all want the manuscript finished. I want margins, forever." }
                     ]
                 }
             ],
-            finale: "Rational, innocent, productive, or transcendent - perhaps we are all of these in different moments.",
-            resolution: "Human nature may be precisely its plasticity - we become what we believe we are."
+            finale: "The manuscript lies open between them, corrections in four hands - and the ink, obligingly, still wet.",
+            resolution: "Suspended, unresolved - correctly. A creature still being written cannot be summarized, and every theory is another hand reaching for the pen. The insight is the unfinished page."
         },
 
         'quartet_A_B_D_F': {
