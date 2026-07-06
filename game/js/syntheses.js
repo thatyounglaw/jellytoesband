@@ -65,15 +65,15 @@ const Syntheses = {
         },
         voltaire: {
             low: {
-                text: "*from the dungeon of the Bastille* Even here I laugh! Superstition breeds in darkness, but wit survives where dogma fears to tread.",
+                text: "*from somewhere beneath the floorboards* The Bastille kept me in the dark twice, you know. Both times, the dark blinked first.",
                 mood: "sardonic"
             },
             mid: {
-                text: "I may disapprove of what you say, but I will defend to the death your right to say it. Now then - what manner of nonsense are we discussing?",
+                text: "I may disapprove of what you say, but I will defend to the death your right to say it - and death, I find, has weakened my position remarkably little.",
                 mood: "witty"
             },
             high: {
-                text: "Ecrasez l'infame! Crush the infamous thing! Reason must ascend to the highest registers and shatter every superstition!",
+                text: "Écrasez l'infâme! Crush the infamous thing! Up here in the bright registers, even laughter is a form of prayer - the only one I ever practiced.",
                 mood: "triumphant"
             }
         },
@@ -229,10 +229,12 @@ const Syntheses = {
             title: "The Satirist and the Prophet",
             exchanges: [
                 { speaker: "voltaire", text: "*adjusting spectacles* So, young Friedrich, you've killed God. Congratulations. I spent my whole life mocking His supposed servants, and here you come with a funeral announcement. Tell me - was it quick?" },
-                { speaker: "nietzsche", text: "*wild-eyed* Quick? QUICK? It took two thousand years of Christianity slowly poisoning itself! And you - you court jester of the Enlightenment - you were the gravedigger who thought he was just gardening!" }
+                { speaker: "nietzsche", text: "*wild-eyed* Quick? QUICK? It took two thousand years of Christianity slowly poisoning itself! And you - you court jester of the Enlightenment - you were the gravedigger who thought he was just gardening!" },
+                { speaker: "voltaire", text: "Gardening is honest work. I pruned superstition so that reason could breathe. You, monsieur, dynamite the whole garden and call the crater a cathedral." },
+                { speaker: "nietzsche", text: "Because your pruned garden grew nothing but shopkeepers! You cleared away God and kept His morality - the furniture of a house you demolished. I ask what you never dared: what deserves to live in the ruins?" }
             ],
-            tension: "Two iconoclasts who destroyed more than they built, arguing about what comes after the demolition.",
-            resolution: "Voltaire laughs. Nietzsche fumes. Somewhere, the ghost of Enlightenment reason coughs politely."
+            tension: "The wit and the hammer strike the same church - and sound the devil's own interval.",
+            resolution: "Neither yields, and the chord refuses to settle. The tritone was banned from churches, after all. Both men find this deeply satisfying."
         },
 
         'duo_B_G': {
@@ -401,18 +403,18 @@ const Syntheses = {
             philosophers: ["marx", "hobbes", "mill"],
             title: "The Totalitarian Temptation",
             arendtAppears: true,
-            preamble: "Where absolute sovereignty meets revolutionary collective and threatened individual...",
+            preamble: "Absolute sovereignty, total revolution, and one man asking where the exit is.",
             exchanges: [
-                { speaker: "hobbes", text: "The Leviathan demands total obedience - but only to prevent total war!" },
-                { speaker: "marx", text: "The dictatorship of the proletariat demands total transformation - but only to end all dictatorship!" },
-                { speaker: "mill", text: "You both frighten me. Total obedience, total transformation - where is the individual in your totalities?" }
+                { speaker: "hobbes", text: "Total obedience, freely covenanted - that is the price of never again watching neighbors burn each other's barns. I saw England devour itself. I will pay it." },
+                { speaker: "marx", text: "Your Leviathan guards the barns, Thomas, and asks no questions about who owns them. My dictatorship of the proletariat is total only as a cure is total: it means to abolish itself." },
+                { speaker: "mill", text: "Forgive me, but I have heard both promises before - the sovereign who serves, the emergency that ends. Where, in either of your totalities, does one person stand up and say no?" }
             ],
             arendtEntry: {
-                intro: "The 20th century enters the room, uninvited but unavoidable.",
-                line: "Gentlemen, I have seen where your totalities lead. Not in theory - in practice. The total state does not prevent chaos - it perfects it. It does not end struggle - it atomizes humanity until struggle becomes impossible."
+                intro: "The lamps dim. The twentieth century enters the room, uninvited but unavoidable.",
+                line: "I have seen where your totalities lead - not in theory, in practice. The total state does not prevent chaos; it perfects it. It does not end struggle; it makes struggle impossible, by making human beings superfluous. And it begins, always, with a philosophy that promised to keep them safe."
             },
-            climax: "Theory meets testimony. Abstractions meet consequences.",
-            resolution: "The totalitarian temptation lies dormant in every philosophy that imagines it can perfect humanity."
+            climax: "Three totalities, one witness. The cluster will not resolve - something in it refuses to be perfected.",
+            resolution: "These notes form no chord, and that refusal is the lesson. Plurality is not harmony's failure; it is freedom's sound. Keep every voice where the others can hear it."
         },
 
         'trio_B_C_F': {
@@ -888,24 +890,33 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "hobbes", "locke"],
             title: "The Faces of Power",
             arendtAppears: true,
-            preamble: "Four philosophers who obsessed over power - and meant entirely different things by it.",
+            preamble: "Four philosophers who obsessed over power - and meant four entirely different things by it.",
             movements: [
                 {
-                    theme: "What is Power?",
+                    theme: "What Is Power?",
                     exchanges: [
-                        { speaker: "hobbes", text: "Power is the present means to obtain some future apparent good - concentrated in the sovereign." },
-                        { speaker: "locke", text: "Power is delegated trust - held conditionally, revocable when abused." },
-                        { speaker: "marx", text: "Power is class domination - the ability to exploit labor, backed by state violence." },
-                        { speaker: "nietzsche", text: "Power is the will to overcome - not over others, but over oneself!" }
+                        { speaker: "hobbes", text: "Power is means. The present means to a future good - and the surest of these is the sword held by one hand, so that no other hand dares move." },
+                        { speaker: "locke", text: "A loan, Thomas, not a possession. Power is held in trust from the governed - and what is lent on conditions can be called back." },
+                        { speaker: "marx", text: "You both describe the ornaments. Power is who owns the mill, the field, the printing press. The sword and the trust alike report to the ledger." },
+                        { speaker: "nietzsche", text: "Swords! Ledgers! You mistake power's furniture for power itself. It is the force in every living thing that would grow. Most of you have simply grown crooked." }
+                    ]
+                },
+                {
+                    theme: "Who May Hold It?",
+                    exchanges: [
+                        { speaker: "locke", text: "Whoever the governed consent to - for exactly as long as they consent." },
+                        { speaker: "hobbes", text: "Consent given once, John, and not retrievable - or it is no covenant at all, merely a mood." },
+                        { speaker: "nietzsche", text: "You both assume power is given. It is taken - by whoever can carry its weight without lying to himself about what he carries." },
+                        { speaker: "marx", text: "It is neither given nor taken by individuals. It is held by a class, until history transfers the deed." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "The cacophony summons a clarifying voice.",
-                line: "You all confuse power with violence! True power is the human ability to act in concert. It springs up when people act together, vanishes when they disperse. Violence is its opposite - what tyrants resort to when power fails."
+                intro: "A fifth voice, quiet and exact, from the century that tested every theory in this room.",
+                line: "You all confuse power with violence. Power exists only when people act together; it vanishes the moment they scatter. Violence is what rulers reach for when power has already abandoned them. By that measure, gentlemen - the sword, the trust, the ledger, the will - you have been discussing weakness all evening."
             },
-            finale: "Arendt's distinction illuminates: Hobbes describes violence. Locke gestures toward power. Marx confuses them. Nietzsche transcends the question.",
-            resolution: "Power is not a thing to be seized but a capacity to be cultivated - through speech, action, and appearing before others as who we are."
+            finale: "Four definitions on the table, and a witness who measured each against a century of rubble.",
+            resolution: "Power is not a thing to be seized but a capacity to be kept alive - it lasts exactly as long as people speak and act together, and not one moment longer."
         },
 
         'quartet_A_C_D_G': {
