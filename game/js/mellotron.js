@@ -10,6 +10,13 @@ const Mellotron = {
     pressedKeys: new Set(),
     hoverKey: null,
 
+    // Animation state (reels spin + tape lamps pulse while keys are held)
+    animating: false,
+    reelAngle: 0,
+    lampPhase: 0,
+    lastFrameTime: 0,
+    reducedMotion: false,
+
     // Mellotron dimensions - sized to fit 30 keys (18 white + 12 black)
     config: {
         width: 600,
@@ -51,12 +58,36 @@ const Mellotron = {
         }
 
         this.ctx = this.canvas.getContext('2d');
+        this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
         this.setupCanvas();
         this.generateKeys();
         this.setupEventListeners();
         this.render();
+    },
 
-        console.log('Mellotron initialized with', this.keys.length, 'keys');
+    /**
+     * Run the reel/lamp animation only while keys are held
+     */
+    startAnimation() {
+        if (this.animating || this.reducedMotion) return;
+        this.animating = true;
+        this.lastFrameTime = 0;
+        requestAnimationFrame(ts => this.animate(ts));
+    },
+
+    stopAnimation() {
+        this.animating = false;
+        this.render();
+    },
+
+    animate(ts) {
+        if (!this.animating) return;
+        const dt = this.lastFrameTime ? Math.min(0.05, (ts - this.lastFrameTime) / 1000) : 0;
+        this.lastFrameTime = ts;
+        this.reelAngle += dt * 1.6;
+        this.lampPhase += dt * 4.5;
+        this.render();
+        requestAnimationFrame(t => this.animate(t));
     },
 
     /**
@@ -425,8 +456,9 @@ const Mellotron = {
             Game.onKeyPress(key);
         }
 
-        // Add glow to container
+        // Add glow to container; wake the reels
         document.getElementById('mellotron-container')?.classList.add('active');
+        this.startAnimation();
     },
 
     /**
@@ -448,9 +480,10 @@ const Mellotron = {
             Game.onKeyRelease(key);
         }
 
-        // Remove glow if no keys pressed
+        // Remove glow if no keys pressed; let the reels rest
         if (this.pressedKeys.size === 0) {
             document.getElementById('mellotron-container')?.classList.remove('active');
+            this.stopAnimation();
         }
     },
 
@@ -648,6 +681,21 @@ const Mellotron = {
             ctx.roundRect(key.x - 2, key.y - 2, key.width + 4, key.height + 4, 4);
             ctx.fill();
             ctx.restore();
+
+            // Tape lamp: a pulsing indicator above the latched key so
+            // "this key is still held" is always visible
+            const lampColor = philosopherColor || this.colors.gold;
+            const pulse = this.reducedMotion ? 0.85 : 0.65 + 0.35 * Math.sin(this.lampPhase + key.index);
+            const lampX = key.x + key.width / 2;
+            const lampY = key.y - 7;
+            ctx.save();
+            ctx.shadowColor = lampColor;
+            ctx.shadowBlur = 10 * pulse;
+            ctx.fillStyle = this.hexToRgba(lampColor, Math.min(1, 0.55 + 0.45 * pulse));
+            ctx.beginPath();
+            ctx.arc(lampX, lampY, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
         }
     },
 
@@ -672,7 +720,7 @@ const Mellotron = {
         const reelY = 70;
         const reelRadius = 25;
 
-        [width * 0.25, width * 0.75].forEach(reelX => {
+        [width * 0.25, width * 0.75].forEach((reelX, r) => {
             // Outer ring
             ctx.beginPath();
             ctx.arc(reelX, reelY, reelRadius, 0, Math.PI * 2);
@@ -688,6 +736,20 @@ const Mellotron = {
             ctx.strokeStyle = this.colors.goldDark;
             ctx.lineWidth = 1;
             ctx.stroke();
+
+            // Spokes — they turn while the tapes play
+            const spin = this.reelAngle * (r === 0 ? 1 : 1.18);
+            ctx.save();
+            ctx.strokeStyle = this.hexToRgba(this.colors.goldDark, 0.85);
+            ctx.lineWidth = 1.5;
+            for (let s = 0; s < 3; s++) {
+                const angle = spin + (s * Math.PI * 2) / 3;
+                ctx.beginPath();
+                ctx.moveTo(reelX + Math.cos(angle) * 4, reelY + Math.sin(angle) * 4);
+                ctx.lineTo(reelX + Math.cos(angle) * (reelRadius - 9), reelY + Math.sin(angle) * (reelRadius - 9));
+                ctx.stroke();
+            }
+            ctx.restore();
 
             // Center hub
             ctx.beginPath();

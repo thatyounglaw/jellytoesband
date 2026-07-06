@@ -1121,6 +1121,62 @@ body {
 }
 
 /* ========================================
+   LATCHED-KEY CHIP STRIP (interim styles)
+   ======================================== */
+
+#chord-display .chord-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.note-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-typewriter);
+    font-size: 0.72rem;
+    color: var(--cream);
+    padding: 3px 8px;
+    border: 1px solid var(--chip-color, var(--amber-dark));
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.note-chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--chip-color, var(--amber));
+    box-shadow: 0 0 6px var(--chip-color, var(--amber));
+}
+
+.note-chip--mute {
+    opacity: 0.6;
+    --chip-color: #888;
+}
+
+#lift-all-keys {
+    font-family: var(--font-typewriter);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    background: transparent;
+    border: 1px solid var(--amber-dark);
+    border-radius: 4px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#lift-all-keys:hover {
+    background: rgba(212, 165, 116, 0.15);
+    color: var(--cream);
+}
+
+/* ========================================
    BEAT DIALOGUE SYSTEM (interim styles)
    ======================================== */
 

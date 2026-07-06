@@ -143,11 +143,29 @@ const Game = {
         this.elements.dialogueBox?.addEventListener('click', () => this.advanceDialogue());
 
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (this.state.codexOpen) {
+                    this.closeCodex();
+                } else if (Mellotron.pressedKeys?.size > 0) {
+                    Mellotron.releaseAll();
+                } else if (this.state.isDialogueActive) {
+                    this.hideDialogue();
+                } else if (window.parent !== window) {
+                    // Nothing open in-game: let the host page close its modal
+                    window.parent.postMessage('mellotron:close', '*');
+                }
+                return;
+            }
             if (!this.state.isDialogueActive || this.state.codexOpen) return;
             if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
                 e.preventDefault();
                 this.advanceDialogue();
             }
+        });
+
+        // Lift-all control in the chord strip
+        document.getElementById('lift-all-keys')?.addEventListener('click', () => {
+            Mellotron.releaseAll();
         });
 
         // Codex
@@ -260,6 +278,8 @@ const Game = {
             this.state.activeKeys.splice(index, 1);
         }
 
+        this.updateChordDisplay();
+
         if (this.state.activeKeys.length === 0 && !this.state.isDialogueActive) {
             setTimeout(() => {
                 if (this.state.activeKeys.length === 0 && !this.state.isDialogueActive) {
@@ -281,7 +301,7 @@ const Game = {
         const noteLetters = [...new Set(whiteKeys.map(k => k.noteLetter))].sort();
         const numNotes = noteLetters.length;
 
-        this.updateChordDisplay(whiteKeys, noteLetters);
+        this.updateChordDisplay();
 
         if (numNotes === 0) {
             return; // black keys alone: sound, no summons
@@ -297,38 +317,54 @@ const Game = {
     },
 
     /**
-     * Update the chord display UI
+     * Update the latched-keys chip strip from what's actually held
      */
-    updateChordDisplay(keys, noteLetters) {
+    updateChordDisplay() {
         const display = document.getElementById('chord-display');
         if (!display) return;
 
-        if (noteLetters.length === 0) {
+        const pressed = (typeof Mellotron !== 'undefined' && Mellotron.getPressedKeys)
+            ? Mellotron.getPressedKeys()
+            : [];
+        const whiteKeys = pressed.filter(k => !k.isBlack && k.noteLetter);
+        const noteLetters = [...new Set(whiteKeys.map(k => k.noteLetter))].sort();
+
+        if (pressed.length === 0) {
             display.classList.remove('visible');
             return;
         }
 
-        const chordInfo = typeof ChordDetection !== 'undefined'
-            ? ChordDetection.getChordDisplay(noteLetters)
-            : { notes: noteLetters.join(' + '), chordName: '', fullChordName: '' };
-
-        const philosophers = noteLetters.map(note => {
-            const philId = GameData.notePhilosophers[note];
-            return philId ? GameData.philosophers[philId].name.split(' ').pop() : note;
-        });
-
-        const notesEl = display.querySelector('.chord-notes');
+        const chipsEl = display.querySelector('.chord-chips');
         const chordNameEl = display.querySelector('.chord-name');
-        const philosophersEl = display.querySelector('.chord-philosophers');
 
-        if (notesEl) notesEl.textContent = '♪ ' + noteLetters.join(' + ');
-        if (chordNameEl && noteLetters.length >= 3) {
-            chordNameEl.textContent = chordInfo.chordName + ' (' + chordInfo.fullChordName + ')';
-            chordNameEl.style.display = 'block';
-        } else if (chordNameEl) {
-            chordNameEl.style.display = 'none';
+        if (chipsEl) {
+            let html = '';
+            noteLetters.forEach(note => {
+                const philId = GameData.notePhilosophers[note];
+                const phil = philId && GameData.philosophers[philId];
+                const name = phil ? phil.name.split(' ').pop() : '';
+                const color = phil ? phil.color : '#D4A574';
+                html += `<span class="note-chip" style="--chip-color: ${color}">` +
+                        `<span class="note-chip-dot"></span>${note}${name ? ' · ' + name : ''}</span>`;
+            });
+            const blackCount = pressed.filter(k => k.isBlack).length;
+            if (blackCount > 0) {
+                html += `<span class="note-chip note-chip--mute"><span class="note-chip-dot"></span>` +
+                        `${blackCount} accidental${blackCount > 1 ? 's' : ''}</span>`;
+            }
+            chipsEl.innerHTML = html;
         }
-        if (philosophersEl) philosophersEl.textContent = philosophers.join(' • ');
+
+        if (chordNameEl) {
+            if (noteLetters.length >= 2 && typeof ChordDetection !== 'undefined') {
+                const chordInfo = ChordDetection.getChordDisplay(noteLetters);
+                chordNameEl.textContent = '♪ ' + chordInfo.chordName +
+                    (chordInfo.fullChordName ? ' — ' + chordInfo.fullChordName : '');
+                chordNameEl.style.display = 'block';
+            } else {
+                chordNameEl.style.display = 'none';
+            }
+        }
 
         display.classList.add('visible');
     },

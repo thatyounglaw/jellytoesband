@@ -61,11 +61,11 @@
                 <div id="mellotron-glow"></div>
             </div>
 
-            <!-- Chord Display (shows current notes, chord name, and philosophers) -->
+            <!-- Chord Display: latched notes, chord name, lift-all control -->
             <div id="chord-display">
-                <div class="chord-notes"></div>
+                <div class="chord-chips"></div>
                 <div class="chord-name"></div>
-                <div class="chord-philosophers"></div>
+                <button id="lift-all-keys" type="button">Lift all keys</button>
             </div>
 
             <!-- Philosopher Portraits Layer -->
@@ -109,9 +109,9 @@
 
             <!-- Instructions Hint -->
             <div id="instructions-hint">
-                <p>Click the keys to commune with the philosophers...</p>
-                <p class="hint-small">Try clicking multiple keys to build chords for deeper dialogues</p>
-                <p class="hint-keyboard">Keyboard: Z X C V B N M (lower) • Q W E R T Y U I (upper)</p>
+                <p>Press a key to commune with a philosopher...</p>
+                <p class="hint-small">Keys stay held — click one again to lift it. Hold two, three, or four for debates.</p>
+                <p class="hint-keyboard">Keyboard: Z X C V B N M (lower) • Q W E R T Y U I (upper) • Esc lifts all</p>
             </div>
         </div>
 
