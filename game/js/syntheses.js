@@ -596,74 +596,79 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "locke"],
             title: "Rights, Power, and Revolution",
             arendtAppears: false,
-            preamble: "Three visions of human potential clash: natural rights, will to power, and collective liberation.",
+            preamble: "A right, a will, a class: three claims on the future present their credentials.",
             exchanges: [
-                { speaker: "locke", text: "Every person is born with natural rights - life, liberty, property. These exist before any state or collective!" },
-                { speaker: "nietzsche", text: "Your 'natural rights' are convenient fictions, John! There is only the will to power - the drive to overcome and create." },
-                { speaker: "marx", text: "You both miss the point! Rights without material equality are empty promises. Power without class consciousness is mere ego." }
+                { speaker: "locke", text: "Let us begin from what no one can sell: every man has a property in his own person. From that follow life, liberty, estate - rights older than any parliament, and sturdier than either of your storms." },
+                { speaker: "nietzsche", text: "Older than parliament! John, your 'nature' is a lawyer's ghost story. Rights are not discovered like comets - they are imposed like taxes, by whoever commands the strength to collect. At least a tax admits what it is." },
+                { speaker: "marx", text: "For once the madman audits correctly! Your natural rights were born stamped 'bourgeois,' Locke - the freedom to buy, the equality of the contract, the sacred fence. But mark this, Friedrich: power is no genius's whim. It is a class's position. Your supermen keep turning out to own factories." },
+                { speaker: "locke", text: "Gentlemen, you have jointly proven that my rights can be stolen by the strong and rented by the rich. I concede the crimes. Now tell me - in which court do you propose to try them, once you have burned the law?" }
             ],
-            climax: "Individual rights, individual will, collective power - three languages for human freedom.",
-            resolution: "Perhaps each captures a dimension the others miss: Locke the legal, Nietzsche the personal, Marx the economic."
+            climax: "Rights unmasked as power, power unmasked as property - and one calm question about what remains to appeal to.",
+            resolution: "No chord underwrites them. A right no power enforces is a prayer; a power no right restrains is a weather. The revolution that forgets either is only the forecast."
         },
 
         'trio_A_B_E': {
             philosophers: ["marx", "nietzsche", "rousseau"],
-            title: "The Corruption Debate",
+            title: "The Sick Animal",
             arendtAppears: false,
-            preamble: "Three thinkers who saw society as corrupting - but disagreed on everything else.",
+            preamble: "Three physicians agree the patient is civilization. The argument is over the disease - and whether to want a cure.",
             exchanges: [
-                { speaker: "rousseau", text: "Civilization corrupts our natural goodness! We were born free but everywhere are in chains." },
-                { speaker: "marx", text: "Not civilization, Jean-Jacques - capitalism! The chains are economic, not metaphysical." },
-                { speaker: "nietzsche", text: "You both want to return to some imagined innocence! I say: embrace the corruption, overcome it, become something greater!" }
+                { speaker: "rousseau", text: "Examine him, gentlemen - man, born free, arriving everywhere in chains. I traced the infection to its source: the first fence, the first 'mine,' the first neighbor's applause. We were well, and we made ourselves sick." },
+                { speaker: "marx", text: "Half a diagnosis, Jean-Jacques - the better half, I grant. But the sickness is not 'society.' It is this society. Property is not a fall from Eden; it is a stage of production. One does not weep at a stage. One exits it." },
+                { speaker: "nietzsche", text: "Physicians! You are two patients holding stethoscopes. Of course man is sick - he is the sick animal, and that is his promise! From exactly this pus grew everything interesting about us. I would not cure mankind, gentlemen. I would see whether it can convalesce upward." },
+                { speaker: "rousseau", text: "*gathering his coat to leave* Convalesce on what, Friedrich? A creature that has forgotten health cannot even name his fever. *pausing at the door* And yet you both keep talking to me. Sick men seeking company. Perhaps that is the last trace of what we were." }
             ],
-            climax: "Three diagnoses of the human condition, three incompatible cures.",
-            resolution: "They agree we are sick. The treatment plans could not be more different."
+            climax: "Diagnosis complete, prescriptions incompatible - and the patient, as ever, is left waiting in the next room.",
+            resolution: "A suspended second - the chord that declines to fall ill or get well. The cure is postponed, and the postponement is honest: whatever health would be, no one in this room has ever seen it."
         },
 
         'trio_A_B_F': {
             philosophers: ["marx", "nietzsche", "voltaire"],
-            title: "Critics of the Old Order",
+            title: "Three Hammers",
             arendtAppears: false,
-            preamble: "Three demolition experts of traditional authority meet in the rubble.",
+            preamble: "Three demolition men meet in the rubble of throne and altar, each certain the others stopped swinging too soon.",
             exchanges: [
-                { speaker: "voltaire", text: "I demolished superstition with wit! Ecrasez l'infame - crush the infamous thing!" },
-                { speaker: "nietzsche", text: "You demolished the church but kept its morality, Voltaire. God is dead, but his shadow lingers in your 'reason.'" },
-                { speaker: "marx", text: "You both attack symptoms! Religion, morality - these are superstructure. Change the economic base and they crumble on their own." }
+                { speaker: "voltaire", text: "Admire the site, gentlemen. Europe, when I found it, was a cathedral with a dungeon attached; I mocked until the mortar loosened. Écrasez l'infâme - and observe that I crushed it with a quill. Elegance in demolition is knowing what to leave standing." },
+                { speaker: "nietzsche", text: "And there is your confession, Voltaire - what you left standing! You razed God's house and kept His housekeeping: pity, equality, the little virtues still on the shelf. You killed Him and never buried Him. His shadow runs your republic of letters." },
+                { speaker: "marx", text: "Shadows, houses - you quarrel over wallpaper! Religion is the sigh of the oppressed creature, the opium of the people; the criticism of heaven ends so the criticism of earth can begin. Take your hammers off the steeple, gentlemen, and swing at the counting-house beneath it." },
+                { speaker: "voltaire", text: "*examining his quill* Curious instrument, Karl - it has toppled more bishops than your hammer has bankers. But by all means, strike your counting-house. I shall bring the wit, Friedrich the thunder, and we may finally learn which wall was load-bearing." }
             ],
-            climax: "Three hammers, three targets: superstition, morality, capitalism.",
-            resolution: "Perhaps the old order had more load-bearing walls than any of them realized."
+            climax: "Steeple, shadow, counting-house: three targets, one building - and nobody has read the architect's plans.",
+            resolution: "No chord - wreckers keep no common key. Yet the old order fell to all three blows in sequence: laughed at, unmasked, priced. Whatever rises next inherits the question none of them answered: what was holding it up?"
         },
 
         'trio_A_C_D': {
             philosophers: ["marx", "hobbes", "locke"],
-            title: "The State Debate",
+            title: "Leviathan, Trustee, Committee",
             arendtAppears: true,
-            preamble: "Three theorists of the state confront each other across the centuries.",
+            preamble: "Savior, servant, or syndicate? Three men size up the state - and someone who watched one become total takes notes.",
             exchanges: [
-                { speaker: "hobbes", text: "The state is our salvation from the war of all against all! Without the Leviathan, chaos!" },
-                { speaker: "locke", text: "The state exists only to protect natural rights, Thomas. When it exceeds that mandate, we may resist." },
-                { speaker: "marx", text: "You both mystify the state! It is simply the executive committee of the ruling class - nothing more." }
+                { speaker: "hobbes", text: "Definitions first, gentlemen. The state is an artificial man, built because the natural ones kept killing each other. Call it what you please - salvation is merely the invoice marked paid." },
+                { speaker: "locke", text: "A trustee, Thomas, not a savior - the distinction matters to those of us who read before signing. Government holds power on trust, for the preservation of life, liberty, and estate. Turn predator, and the trust dissolves - the people may appeal to heaven." },
+                { speaker: "marx", text: "Trustee! Thomas at least drew his monster with the teeth showing. Your neutral magistrate, John, is the executive committee for managing the affairs of the whole bourgeoisie - I published the minutes. The state does not referee the fight over property. It is the prize." },
+                { speaker: "hobbes", text: "And when your class dissolves it, Karl - who collects the taxes in paradise? I ask as an actuary. The office of sovereign has never once stood vacant. Only contested." }
             ],
             arendtEntry: {
-                intro: "A voice that has seen states become monstrous speaks.",
-                line: "The state can protect or devour. What matters is the space it leaves for political action - for citizens to appear to each other as equals."
+                intro: "Filing cabinets - that is what the silence suddenly sounds like. Rows of them. A woman who spent years reading what states file about people steps into the light.",
+                line: "You dispute what the state is for, gentlemen. I watched one settle the question by becoming everything. It did not protect, or serve, or manage - it moved, perpetually, and every citizen became a file. Judge a state by one measure: whether two people can still meet in it, unwatched, and begin something."
             },
-            climax: "Salvation, servant, or instrument of oppression?",
-            resolution: "The state is all of these - the question is which face it shows to whom."
+            climax: "Leviathan, trustee, committee - three theories of the state meet the state that had no theory, only motion.",
+            resolution: "No chord - the state never harmonizes; it is only tuned: by fear, by trust, by ownership. And every tuning is tested the same way - by the space it leaves between two citizens with an idea."
         },
 
         'trio_A_C_F': {
             philosophers: ["marx", "hobbes", "voltaire"],
-            title: "Power and Its Critics",
+            title: "The Anatomy of Power",
             arendtAppears: false,
-            preamble: "The absolutist, the revolutionary, and the satirist debate the nature of power.",
+            preamble: "The sword, the purse, and the punchline: three unsentimental men compare notes on what power really is.",
             exchanges: [
-                { speaker: "hobbes", text: "Power must be absolute and indivisible! Divided sovereignty is no sovereignty at all." },
-                { speaker: "voltaire", text: "Absolute power corrupts absolutely, Thomas. Better to mock tyrants than to justify them." },
-                { speaker: "marx", text: "You both miss the real power - economic power! Political tyranny is merely its servant." }
+                { speaker: "hobbes", text: "Power, gentlemen, is present means to obtain future apparent good - I defined it without blushing, which is more than most philosophers manage. Men pursue it perpetually, ceasing only in death. Deny this and you have already lost the negotiation." },
+                { speaker: "voltaire", text: "Oh, I never deny it, Thomas - I dine with it. Field research your Leviathan lacked. Power is vain, and vanity has one fatal allergy: laughter. I have watched a well-placed couplet do what your covenants could not - make a king check whether his crown was on straight." },
+                { speaker: "marx", text: "You describe the crown and miss the mint! Power is not appetite, Thomas, nor vanity, Voltaire - it is position. Who owns the field owns the harvest; who owns the harvest owns the parliament, the pulpit, and the theater. Your king was always somebody's tenant." },
+                { speaker: "hobbes", text: "A tenant with an army. And yet - *a pause, quite out of character* - I concede that the ledger and the jest both move men who never saw a sword. Power is more plural than my geometry allowed. There. England may mark the date." }
             ],
-            climax: "Absolute sovereignty, enlightened criticism, economic revolution.",
-            resolution: "Each sees a different face of power - and fears a different abuse."
+            climax: "Sword, purse, and punchline discover, to their mutual alarm, that they are describing one anatomy from three sides.",
+            resolution: "F major - and none of them saw the accord coming. Power is appetite, position, and performance at once; the tyrant needs all three, which is why all three of these men frightened tyrants."
         },
 
         'trio_A_D_E': {
