@@ -1484,80 +1484,116 @@ const Syntheses = {
             philosophers: ["marx", "hobbes", "rousseau", "mill"],
             title: "Society and the Individual",
             arendtAppears: false,
-            preamble: "What is the relationship between the individual and the collective?",
+            preamble: "Does society make us, serve us, corrupt us, or simply outnumber us? Four men take the question personally.",
             movements: [
                 {
-                    theme: "Individual or Society First?",
+                    theme: "Which Made Which?",
                     exchanges: [
-                        { speaker: "hobbes", text: "Society creates individuals! Outside the commonwealth, we are merely beasts." },
-                        { speaker: "rousseau", text: "Individuals create society - and are corrupted by their creation." },
-                        { speaker: "mill", text: "Society serves individuals. Its purpose is human flourishing." },
-                        { speaker: "marx", text: "Individuals are social beings. There is no 'individual' outside social relations." }
+                        { speaker: "hobbes", text: "Outside the commonwealth, gentlemen, there are no persons - only bodies in motion with opinions. Contract first; then trade, letters, clocks, philosophy. The individual you all cherish is the state's most expensive manufacture." },
+                        { speaker: "rousseau", text: "Manufactured - yes, that is precisely the indictment, Thomas! Natural man was whole and solitary; social man exists only in the eyes of others, a house built entirely of windows. Society did not make the individual. It made the PERFORMANCE of one." },
+                        { speaker: "mill", text: "And yet, Jean-Jacques - forgive me - where does one desert to? I was manufactured myself, deliberately, by my father, as one manufactures a barometer. What saved me was not solitude but OTHER society: poetry, friendship, one remarkable woman. The cure for bad company is not no company." },
+                        { speaker: "marx", text: "John Stuart edges toward the truth and stops to apologize to it. Man is a species-being, gentlemen: even your hermit, Jean-Jacques, thinks in a language he did not invent, with a head full of neighbors. The individual is not society's opposite - he is its product, currently produced badly." }
+                    ]
+                },
+                {
+                    theme: "The Terms of Membership",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Badly - there we touch! Then state your terms, gentlemen, for I have mine: I will live among men the day no man must smile for his bread. Until then my window looks out at society, and my door, you will notice, has a lock." },
+                        { speaker: "hobbes", text: "My terms are posted, and modest: obey, and be protected. You may keep the lock, Jean-Jacques. The sovereign owns the street." },
+                        { speaker: "marx", text: "Terms are exactly the point, Thomas - yours were dictated. Change the production and you change the membership: an association in which the free development of each is the CONDITION for the free development of all. I put it in the Manifesto's one gentle sentence." },
+                        { speaker: "mill", text: "And I will co-sign that sentence, Karl, with one rider in my hand: the association must protect the member who declines to develop as scheduled. A society is measured by what it does with its remainders - its cranks, heretics, and locked doors. I have generally been fondest of the remainders." }
                     ]
                 }
             ],
-            finale: "Society creates, corrupts, serves, and constitutes individuals - all at once.",
-            resolution: "Perhaps individual and society are not opposed but mutually constituting."
+            finale: "The membership forms lie signed, amended, and initialed against abuses - and everyone quietly keeps a copy.",
+            resolution: "A minor seventh - membership in a wistful key. There is no exit from society, and all four have stopped pretending otherwise; the seventh holds the remainder: the person the crowd will never quite contain."
         },
 
         'quartet_A_C_F_G': {
             philosophers: ["marx", "hobbes", "voltaire", "mill"],
             title: "Power and Progress",
             arendtAppears: false,
-            preamble: "Does progress require power, or freedom from power?",
+            preamble: "Four engines are wheeled in to explain how the world improves. None of them starts without the others.",
             movements: [
                 {
-                    theme: "How Does Progress Happen?",
+                    theme: "The Engines",
                     exchanges: [
-                        { speaker: "hobbes", text: "Progress requires order! Only stable sovereignty allows arts and sciences to flourish." },
-                        { speaker: "voltaire", text: "Progress requires freedom to criticize! Question everything, mock folly!" },
-                        { speaker: "mill", text: "Progress requires experiments in living. Diversity of thought and practice." },
-                        { speaker: "marx", text: "Progress requires changing the economic base. Everything else follows." }
+                        { speaker: "hobbes", text: "Progress, gentlemen, is a tenant of peace. No arts, no letters, no navigation in the war of every man - fear of violence is the mother of every academy. My sword does not write books. It makes books possible." },
+                        { speaker: "voltaire", text: "Yet your sword, Thomas, reads over the author's shoulder. My engine is criticism: England buried Newton like a king because it let men doubt Aristotle aloud. Progress is heresy, licensed - each age advances exactly as far as its blasphemers go unhanged." },
+                        { speaker: "mill", text: "And unhanged blasphemers need somewhere to differ, Monsieur - my engine is the experiment in living. Truth wants collision; character wants trying. A society of one opinion is becalmed, however correct the opinion. Antagonism, gentlemen, is the ship's wind." },
+                        { speaker: "marx", text: "Wind, licenses, peace - superstructure, all of it. The engine is the engine: water frame, spinning jenny, steam. The hand-mill gives you the feudal lord, the steam-mill the industrial capitalist - and your liberties, John Stuart, arrived by rail. Progress is production quarreling with its own property forms." }
+                    ]
+                },
+                {
+                    theme: "The Stall",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Then observe the mechanism seize, Karl. Your steam-mill hires my censors back: no baron ever burned pamphlets as efficiently as a proprietor buys the paper. Each engine, it appears, manufactures its own brake." },
+                        { speaker: "mill", text: "I confirm it from my own district, Monsieur - prosperity breeding conformity, the mass content to have opinion delivered like coal. My free collisions require colliders, and comfort produces passengers." },
+                        { speaker: "hobbes", text: "And my peace, I concede - one entry only, gentlemen, savor it - can pickle a people as well as preserve them. An awe too complete leaves nothing moving but the sovereign's clock." },
+                        { speaker: "marx", text: "So the engines stall each other, and you are all surprised. That grinding, gentlemen, is history's actual sound: every order builds the tools that outgrow it, then hires philosophers to call the fit permanent. The brake and the engine are the same part. It has never once held." }
                     ]
                 }
             ],
-            finale: "Order, criticism, experimentation, transformation - four engines of progress.",
-            resolution: "Perhaps progress needs all four in different proportions at different times."
+            finale: "Four engines coupled to one train, each braking the others - and the train, unaccountably, still moving.",
+            resolution: "Suspended, mid-motion: progress never resolves to a single engine, and stalls whenever one claims the whole track. Peace, heresy, collision, production - the train runs on the argument between them."
         },
 
         'quartet_A_D_E_F': {
             philosophers: ["marx", "locke", "rousseau", "voltaire"],
             title: "The Enlightenment and Its Heirs",
             arendtAppears: false,
-            preamble: "Three Enlightenment figures and the revolutionary who both completed and challenged them.",
+            preamble: "Three men who lit the eighteenth century meet the heir who says they left the job half done - and the wiring exposed.",
             movements: [
                 {
-                    theme: "What Did the Enlightenment Achieve?",
+                    theme: "The Estate",
                     exchanges: [
-                        { speaker: "voltaire", text: "We demolished superstition and established reason! A new age began." },
-                        { speaker: "locke", text: "We established natural rights and limited government. Freedom from arbitrary power!" },
-                        { speaker: "rousseau", text: "We diagnosed civilization's disease - even if we couldn't cure it." },
-                        { speaker: "marx", text: "You freed the bourgeoisie. I will free humanity - by completing your unfinished revolution." }
+                        { speaker: "voltaire", text: "The will is read, gentlemen: we left them reason, tolerance, and the habit of laughing at bishops. No small estate. When I arrived, Europe still broke men on wheels for rude songs about the Virgin. When I left, it merely bankrupted them." },
+                        { speaker: "locke", text: "And the deed runs deeper than the wit, Monsieur: government by consent, toleration in law, the mind's freedom argued from the mind's nature. We proved arbitrary power ILLEGITIMATE - the age merely took a century to serve the papers." },
+                        { speaker: "rousseau", text: "And I am in the will as the disinherited son who told the truth at dinner. Your lights burned bright and warmed nobody: sciences and arts garlanding iron chains, politeness perfected while inequality compounded. I loved you both. I said it anyway." },
+                        { speaker: "marx", text: "And I am the executor nobody appointed. A magnificent estate, gentlemen - and mortgaged. Your reason freed trade before men; your consent enfranchised property before persons; the Rights of Man arrived wearing the Rights of the Bourgeois underneath. I have come to foreclose on the difference." }
+                    ]
+                },
+                {
+                    theme: "The Unfinished Wing",
+                    exchanges: [
+                        { speaker: "locke", text: "Foreclose carefully, Karl. My century learned that demolishing arbitrary power is easier than not becoming it. Executors in a hurry have historically moved into the master bedroom." },
+                        { speaker: "voltaire", text: "*swirling his glass* He is right, and I hold the guillotine receipts. Yet the boy has a point, John - we did stop at the drawing room. I mocked the Church and dined with Frederick; my courage kept a seating chart." },
+                        { speaker: "rousseau", text: "Voltaire, honest! Mark the date on the wall! Then finish the house, gentlemen: the light must reach the kitchen, the field, the nursery - or it is a chandelier, admiring itself. I asked for a compact of equals. I am still holding the pen." },
+                        { speaker: "marx", text: "Keep holding it, Jean-Jacques - history is looking for a signature. The Enlightenment is not refuted; it is UNFINISHED. Reason stopped at the factory gate and called the rest of the building private. The heirs' work is one sentence: turn on the lights in every room the deed forgot." }
                     ]
                 }
             ],
-            finale: "The Enlightenment ended tyranny, established rights, diagnosed modernity, and inspired revolution.",
-            resolution: "Every enlightenment casts new shadows - and creates new questions it cannot answer."
+            finale: "The chandelier blazes over a house half-lit; four shadows argue over the fuse box, fondly.",
+            resolution: "D minor with an added ninth: inheritance in a wistful key, one bright tone of the unfinished ringing above it. The light was real, the shadows are real, and the estate passes to whoever reads next."
         },
 
         'quartet_A_E_F_G': {
             philosophers: ["marx", "rousseau", "voltaire", "mill"],
             title: "Dreams of a Better World",
             arendtAppears: false,
-            preamble: "Four visions of how the world could be improved - each confident, each different.",
+            preamble: "Four utopias unpacked on one table: a republic, a garden, a commune, and a debating society with excellent rules.",
             movements: [
                 {
-                    theme: "What Would Make the World Better?",
+                    theme: "The Brochures",
                     exchanges: [
-                        { speaker: "voltaire", text: "Crush superstition! Let reason and tolerance prevail everywhere." },
-                        { speaker: "rousseau", text: "Return to simpler ways! Strip away the corruptions of civilization." },
-                        { speaker: "mill", text: "Maximize liberty! Let individuals flourish in their own ways." },
-                        { speaker: "marx", text: "Transform economic relations! End exploitation and alienation." }
+                        { speaker: "rousseau", text: "Mine first, for it is oldest: a small republic where every citizen can be known, none can buy another, and the laws are few enough to be loved. Not Eden, gentlemen - I know that road is closed. Call it Geneva, as Geneva should have been." },
+                        { speaker: "voltaire", text: "Candide toured six of those, Jean-Jacques; the survivors send regards. My better world is smaller and EXISTS: my garden at Ferney - watches made, taxes low, no monk within a morning's ride, and the wretched of three kingdoms welcome at the gate. Utopia is a well-run village with a printing press." },
+                        { speaker: "mill", text: "Mine, I confess, is less a place than a weather: a society where no opinion is safe from challenge and no person from improvement - each life an experiment, results published, cruelty alone forbidden. I dream, gentlemen, of institutionalized disagreement. I am aware of how that sounds." },
+                        { speaker: "marx", text: "You are all decorating cells in the same prison. My world has no brochure because it has no landlord: production in common, the state withered to a filing cabinet, man at last making history on purpose. I decline to draw it further - recipes are for the cook-shops of the future. I deal in the demolition order." }
+                    ]
+                },
+                {
+                    theme: "The Neighbors' Objections",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Then let us inspect one another's paradises, as neighbors do. Karl: a world without landlords still has locksmiths. Who holds YOUR keys, and may I mock him in print? ...You did not answer. That silence is a constitution." },
+                        { speaker: "rousseau", text: "And your Ferney, Monsieur, is a benevolent kingdom of ONE - utopia as a proprietor's hobby. The wretched at your gate eat, yes, and applaud on schedule. My republic at least asks men to rule each other, not to be gardened." },
+                        { speaker: "mill", text: "Jean-Jacques, yours frightens me most gently: a town where everyone is known has no room to be unknown in - and some of us survived childhood only by that room. I will take your equality, if I may keep the door that locks from the inside." },
+                        { speaker: "marx", text: "Note what has occurred, gentlemen: each dream corrected by the others' nightmares. That process - not my commune, not your garden, republic, or debating weather - may be the only better world actually under construction. History, as usual, is building it without asking us." }
                     ]
                 }
             ],
-            finale: "Reason, simplicity, liberty, equality - four dreams that may or may not be compatible.",
-            resolution: "Perhaps the better world requires elements of all four - carefully balanced."
+            finale: "Four blueprints on one table, each annotated in the other three hands - the marginalia better than any single plan.",
+            resolution: "No chord - four dreams with no common tonic, agreeing only to keep arguing in tune. Perhaps that is the better world already in session: every utopia audited by neighbors it cannot evict."
         },
 
         'quartet_B_C_D_E': {
