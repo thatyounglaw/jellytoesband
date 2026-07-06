@@ -1036,698 +1036,977 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "hobbes", "rousseau"],
             title: "The Radical Quartet",
             arendtAppears: true,
-            preamble: "Four voices that shattered comfortable assumptions about human nature and society.",
+            preamble: "Four demolition men of comfortable opinion convene to decide what a human being is. The specimen declines to hold still.",
             movements: [
                 {
                     theme: "What Are We?",
                     exchanges: [
-                        { speaker: "hobbes", text: "We are wolves in sheep's clothing - civilization merely muzzles us." },
-                        { speaker: "rousseau", text: "We were lambs corrupted into wolves! The beast within is civilization's creation." },
-                        { speaker: "marx", text: "We are what production makes us! Neither wolves nor lambs but workers alienated from our nature." },
-                        { speaker: "nietzsche", text: "We are bridges, not destinations! The beast and the angel - both to be overcome!" }
+                        { speaker: "hobbes", text: "Wolves, gentlemen - wolves in bought clothing. I watched the tailoring come off in 1642. Man is an appetite with a horizon, and civilization is the muzzle he rents by the year." },
+                        { speaker: "rousseau", text: "You met the wolf and never asked who bred him, Thomas! Natural man wanted a meal, a nap, and a little pity for his neighbor. It took markets, muskets, and men like you to teach him arithmetic with teeth." },
+                        { speaker: "marx", text: "Wolves, lambs - a barnyard, when the question is a workshop! Man is what his labor makes him, gentlemen. Show me the tools of an epoch and I will draw you its soul. Jean-Jacques, yours was drawn by a fence post." },
+                        { speaker: "nietzsche", text: "*softly, delighted* And mine by a hammer. You are all correct - that is the tragedy. Beast, innocent, worker: inventories of what man has been. He is a bridge, gentlemen, not an exhibit. The interesting question is what crosses." }
+                    ]
+                },
+                {
+                    theme: "Then What Must Be Done?",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Undo it, then! Not backward - I never preached the woods, whatever Voltaire tells his dinner parties - but forward, to a compact where no man wears another. I want every link of the chain examined in daylight." },
+                        { speaker: "hobbes", text: "Examined by whom, Jean-Jacques? Loosen the links and you will not meet natural pity - you will meet the year I fled to Paris. Keep the muzzle. Polish it, if sentiment requires." },
+                        { speaker: "marx", text: "The muzzle is not the problem, Thomas - the kennel's owner is. Change who owns the yard and your wolf question dissolves: men were never wolves, only starved into the impression of them." },
+                        { speaker: "nietzsche", text: "And fed into the impression of sheep! Karl, your paradise smells of the same stable. I ask for the one creature none of your systems can budget: a man neither kept nor keeper. Let him occur - THEN we shall learn what we are." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has seen humanity at its worst and best speaks.",
-                line: "You ask what we ARE - but humans are not things with fixed natures. We are beings who act, who begin, who can always start something new. That capacity for beginning - for natality - is what totalitarianism tried to destroy, and what politics must protect."
+                intro: "The tape hiss thins to a silence with the texture of a roll call. A woman who saw the human question answered by force is standing among them.",
+                line: "You ask what man is. I studied a regime that believed it knew, and set about finishing him - human nature as raw material, the camps as the workshop. It proved only this: everything can be taken from a person except the fact of having been born a beginning. You are not finished, gentlemen. No one is entitled to finish you."
             },
-            finale: "Wolves, lambs, workers, bridges - or something that can always become otherwise?",
-            resolution: "Human nature may be precisely this: the creature that cannot stop asking what it is - and can always answer differently."
+            finale: "Four definitions set down their tools. In the quiet, the question stands up - unfinished, and breathing.",
+            resolution: "No triad forms; the notes agree only to keep arguing in tune. Fitting: a creature that could be settled by definition would not keep producing definers. The open question is the species' signature."
         },
 
         'quartet_C_D_E_F': {
             philosophers: ["hobbes", "locke", "rousseau", "voltaire"],
             title: "The Enlightenment Quartet",
             arendtAppears: false,
-            preamble: "Four voices of modernity's birth - who agreed on almost nothing except that the old world was dying.",
+            preamble: "Four midwives at modernity's birth, disagreeing about the child, the mother, and whether to congratulate anyone.",
             movements: [
                 {
                     theme: "On Reason",
                     exchanges: [
-                        { speaker: "voltaire", text: "Reason! The light that dispels superstition! Trust it utterly, gentlemen!" },
-                        { speaker: "rousseau", text: "Trust reason? Reason built the Bastille. Reason is a tool - it serves whatever master holds it." },
-                        { speaker: "hobbes", text: "Reason without enforcement is mere wind. Men can reason their way to any conclusion that serves their appetite." },
-                        { speaker: "locke", text: "Then you do not trust reason at all, Thomas - only fear. But I say: reason well-exercised leads to natural law." }
+                        { speaker: "voltaire", text: "*raising his glass to the light* Reason, gentlemen - the one candle that never lit a pyre. I carried it into every cathedral in Europe and watched the bats evacuate. Trust it." },
+                        { speaker: "rousseau", text: "Trust it! Reason drafted the lettres de cachet, Monsieur - your own arrest warrants were beautifully argued. It is a lamp, and it will light whatever cellar its owner prefers. The heart must hold it, or the jailer will." },
+                        { speaker: "hobbes", text: "The heart! Reason is reckoning - addition and subtraction of consequences, nothing loftier. In the war I watched both armies reckon impeccably. What was wanting was not logic but a sovereign to make one sum final." },
+                        { speaker: "locke", text: "And yet here we stand, Thomas, four men correcting each other without a sword on the table. Reason well consulted is exactly this - slow, public, revisable. I grant the candle flickers. I have never once seen the sword read." }
                     ]
                 },
                 {
                     theme: "On Progress",
                     exchanges: [
-                        { speaker: "voltaire", text: "We progress! Each generation knows more, suffers less!" },
-                        { speaker: "rousseau", text: "We REGRESS! Each generation knows more ways to be miserable!" },
-                        { speaker: "hobbes", text: "Progress, regress - words for the same motion. Human nature does not change." },
-                        { speaker: "locke", text: "Then why do you write, Thomas? Even you believe in some kind of improvement." }
+                        { speaker: "voltaire", text: "Progress, then. We inoculate against smallpox; we no longer burn widows' cats, or, with some exceptions, their owners. Each generation laughs at more of its grandfathers' terrors. I call that a direction." },
+                        { speaker: "rousseau", text: "Each generation also invents refinements of misery its grandfathers could not have afforded! You count the terrors retired, Monsieur, never the appetites hired. Your polished age is a debtor's ball - dancing, and owned." },
+                        { speaker: "hobbes", text: "You are both measuring the wallpaper. The house is unchanged: fear, appetite, and the sword that holds them in ranks. Improve the furnishings all you like - the tenant does not change." },
+                        { speaker: "locke", text: "Then why publish, Thomas? A man who thought readers unimprovable would spare himself the printing costs. Every book on this shelf is a wager that the tenant learns - and gentlemen, all four of us are in print." }
                     ]
                 }
             ],
-            finale: "Four notes, four visions, one impossible chord. The Enlightenment argued with itself, and from that argument modernity was born.",
-            resolution: "What unites them is not agreement but ambition: the belief that human beings could, through thought, remake their world."
+            finale: "Four quills poised over one blank continent called the future - each certain the others are writing it wrong.",
+            resolution: "No common key - the Enlightenment never had one. It was not a doctrine but a quarrel conducted in daylight, and its heirs inherit the daylight, not the conclusions."
         },
 
         'quartet_D_E_F_G': {
             philosophers: ["locke", "rousseau", "voltaire", "mill"],
             title: "Democratic Foundations",
             arendtAppears: true,
-            preamble: "Four architects of democratic thought - whose blueprints often contradicted.",
+            preamble: "Consent, will, wit, and dissent: four load-bearing walls for a house nobody has finished building.",
             movements: [
                 {
                     theme: "What Makes Democracy?",
                     exchanges: [
-                        { speaker: "locke", text: "Consent! Government derives just powers from the consent of the governed." },
-                        { speaker: "rousseau", text: "Not mere consent - the general will! True democracy is not counting heads but finding the common good." },
-                        { speaker: "voltaire", text: "Neither! Democracy requires enlightened citizens who can judge - and mock - their rulers." },
-                        { speaker: "mill", text: "All this, plus protection for the dissenter. Democracy without minority rights is tyranny by majority." }
+                        { speaker: "locke", text: "Consent, gentlemen - it is not mysterious. Power is a loan from the governed: recorded, conditional, and recallable. Democracy is simply the bookkeeping done honestly." },
+                        { speaker: "rousseau", text: "Bookkeeping! John, a ledger of private wants is exactly what democracy must overcome. The general will is not the sum of appetites polled - it is the people asking one question: what is best for US? Count souls, not signatures." },
+                        { speaker: "voltaire", text: "And who counts, Jean-Jacques? I have seen 'the voice of the people' hired by breakfast and unanimous by noon. Democracy requires citizens who can read, doubt, and laugh at the winning side - preferably in that order." },
+                        { speaker: "mill", text: "You are all describing the majority, forgive me, and democracy's character is decided elsewhere - at the edge. Any government can gratify fifty-one percent. The democratic question is what happens, that evening, to the man it outvoted." }
+                    ]
+                },
+                {
+                    theme: "How It Dies",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Now, practically: how is the house lost? In my experience, to boredom. The citizens tire of judging and subcontract it - first to priests, then to ministers, at last to whichever voice is loudest at dinner." },
+                        { speaker: "locke", text: "Or it is lost lawfully, Monsieur - the cruelest route. Every clause observed, every election held, while the trust is quietly rewritten by its trustee. Dissolution can arrive with all the seals intact." },
+                        { speaker: "rousseau", text: "It dies earlier than that, gentlemen - the day citizens say 'the state's affairs' instead of 'our affairs.' Once men would rather pay a representative than attend, the general will is already a widow." },
+                        { speaker: "mill", text: "And sometimes, I am sorry to report, it dies of contentment. A people can vote itself a comfortable silence - no censor required. When no one dissents, democracy has not been completed. It has been concluded." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has seen democracy succeed and fail adds depth.",
-                line: "You speak of consent, will, enlightenment, protection - but democracy lives in action, not structures. It is the capacity to found something new together, to make promises and keep them, to appear before each other as equals who differ."
+                intro: "The stage light dims to the gray of newsreel. A woman who watched republics die with their constitutions in force takes the empty chair.",
+                line: "I can add a fact, gentlemen. The regimes that ended democracy in my century did not begin by closing parliaments. They began by making action feel useless - by turning citizens into spectators of their own affairs. Democracy is not an arrangement of institutions. It is the experience of acting together, and it exists only while that experience is renewed."
             },
-            finale: "Consent, general will, enlightened judgment, minority protection, political action - democracy requires all of these, in tension.",
-            resolution: "Democracy is not a destination but a practice - something done, not merely had."
+            finale: "Four foundations, and a warning laid across them like a level: the people's house stands only while the people are in it.",
+            resolution: "No chord underwrites it - democracy has no tonic, only voices staying in tune by listening. It is not a possession but a practice, relearned every generation or lost by heart."
         },
 
         'quartet_A_D_F_G': {
             philosophers: ["marx", "locke", "voltaire", "mill"],
             title: "Liberty vs. Equality",
             arendtAppears: true,
-            preamble: "The great tension of modern politics: can we have both freedom and equality?",
+            preamble: "The two promises every revolution makes and no republic has kept in full. Four men divide the estate.",
             movements: [
                 {
-                    theme: "The Tension",
+                    theme: "The Ancient Quarrel",
                     exchanges: [
-                        { speaker: "locke", text: "Liberty must come first! Equal in rights, not outcomes. Any attempt to equalize outcomes requires tyranny." },
-                        { speaker: "marx", text: "Your 'equal rights' protect unequal power! True equality: from each according to ability, to each according to need." },
-                        { speaker: "voltaire", text: "I care nothing for equality of condition - only equality before wit! Let the clever rise, let the fool be mocked." },
-                        { speaker: "mill", text: "Must we choose? Progressive taxation, universal education - liberty and equality can grow together." }
+                        { speaker: "locke", text: "Let us define before we duel. Men are equal in right - none born saddled, none born spurred. From that, liberty follows: each disposes of his own labor and its fruits. Equalize the fruits by force and you have unsaddled no one. You have changed riders." },
+                        { speaker: "marx", text: "How generous, John - equal rights for the man who owns the field and the man who owns his hunger! Your equality ends at the property line, which is to say, where it might cost something. Between equal rights, force decides. I wrote that. Your century underlined it." },
+                        { speaker: "voltaire", text: "Equality of condition, Karl? I have dined with peasants and with kings, and the conversation was unequal in both directions. Make men equal before the law and before the critic - after that, let them climb, fall, and amuse." },
+                        { speaker: "mill", text: "And yet, Monsieur, a boy who enters the mill at six is not free to climb, however equal your statutes. I say this reluctantly, loving liberty above all things: freedom without the means of exercise is a title without an estate." }
+                    ]
+                },
+                {
+                    theme: "The Price of Each",
+                    exchanges: [
+                        { speaker: "marx", text: "Then price it honestly, John Stuart. Liberal liberty was purchased in installments - enclosure, colony, the twelve-hour shift. I do not oppose freedom. I oppose the bill being sent, forever, to the same address." },
+                        { speaker: "locke", text: "And your remedy, Karl, appoints a magistrate over every barn and bushel. To distribute all things, the state must first hold all things - and I know of no trustee in the historical record improved by holding everything." },
+                        { speaker: "voltaire", text: "There is the trap, gentlemen: to free men, level; to level, empower; and power, once fed, dines regularly. I would laugh, but the joke has a garrison." },
+                        { speaker: "mill", text: "Then we hold the question open on purpose - a little leveling, watched closely; a liberty, audited for who can actually use it. It is not a triumph, I grant. But between the field and the barracks, an honest ledger may be the only free ground." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has thought deeply about political foundations speaks.",
-                line: "You pose a false choice. Equality is not sameness - it is the recognition that we are all capable of speech and action in the public realm. Liberty is not isolation - it is the freedom to appear before others as who we are. Both require, and enable, each other."
+                intro: "A chill of archives enters the room. A woman who watched liberty and equality set against each other, to the ruin of both, takes off her gloves.",
+                line: "You treat them as rivals for one throne. I saw what follows when either wins outright: liberty without equality became a market with exits for the few; equality without liberty, a barracks with rations for all. They are not competing answers. They are the two conditions of politics - equals, in freedom, acting together - and neither survives the other's funeral."
             },
-            finale: "Perhaps liberty and equality are not opposites but twins - each incomplete without the other.",
-            resolution: "The question is not liberty OR equality, but what kind of liberty and equality make each other possible."
+            finale: "The scale trembles between two weights and will not settle - and no one in the room dares press it.",
+            resolution: "A suspended chord: neither note yields, and the ear learns to love the tension. Liberty and equality are not to be reconciled but held - and the holding is called a republic."
         },
 
         'quartet_A_B_C_G': {
             philosophers: ["marx", "nietzsche", "hobbes", "mill"],
             title: "Power's Shadows",
             arendtAppears: true,
-            preamble: "When the extreme visions of power gather, their shadows merge into something darker.",
+            preamble: "Three theories of power at full volume, one man asking about the exits - and a witness who has seen the doors welded shut.",
             movements: [
                 {
                     theme: "Power Unbound",
                     exchanges: [
-                        { speaker: "hobbes", text: "Without absolute sovereign power, there is only chaos. Better the Leviathan than the war of all." },
-                        { speaker: "marx", text: "But your Leviathan serves only the ruling class! Replace it with the dictatorship of the proletariat - then power withers." },
-                        { speaker: "nietzsche", text: "Neither your bourgeois state nor your worker's revolution! The will to power transcends your political toys." },
-                        { speaker: "mill", text: "You all terrify me. Absolute power - in any hands - threatens the individual. The only legitimate power is limited power." }
+                        { speaker: "hobbes", text: "Power divided is war on an installment plan, gentlemen. I would sooner arm one Leviathan than referee ten thousand duels. Absolute and undivided - the ledger of the civil war explains my arithmetic." },
+                        { speaker: "marx", text: "Your Leviathan has an employer, Thomas - check whose seal is on its pay. State power is class power in ceremonial dress. Seize it once, openly, for the class that has nothing, and it can at last be retired." },
+                        { speaker: "nietzsche", text: "*from the organ bench* Retired! Karl, power is not a post to be filled or vacated - it is the pulse of life itself. Your dictatorship of the proletariat is will to power in a work shirt, denying its own appetite. At least Thomas admits he is building an idol." },
+                        { speaker: "mill", text: "Gentlemen, forgive me, but you are auctioning a thing none of you should own. Power absolute, power seized, power exalted - I have one dull question for all three: when it errs, who may say so aloud, and what happens to him that evening?" }
+                    ]
+                },
+                {
+                    theme: "The Auditor's Question",
+                    exchanges: [
+                        { speaker: "nietzsche", text: "There speaks the auditor of greatness! John Stuart, your harm principle is a railing bolted around everything interesting. A power that must apologize hourly will never build, never overflow - it will file." },
+                        { speaker: "hobbes", text: "For once the German and I share a pew. Your limited sovereign, Mr. Mill, is a sword sworn to consult its scabbard. The first plague, the first invasion, and your checks become the enemy's calendar." },
+                        { speaker: "marx", text: "And I will say the quiet part: your question protects the questioner's class, John. 'Who may object?' means 'who may own a newspaper.' Liberty of criticism, without bread, audits nothing." },
+                        { speaker: "mill", text: "Then I answer all three. Friedrich: power that cannot hear 'no' builds only monuments to its deafness. Thomas: emergencies end; emergency powers, I observe, do not. Karl: give every man bread AND a printing press - but heaven help us if one office issues both." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A witness to power's worst abuses speaks.",
-                line: "I have seen where unlimited power leads - in the camps, in the purges, in the midnight knock. Power without limit becomes terror. And terror does not rule - it destroys the capacity for rule itself, leaving only violence."
+                intro: "The lamps gutter as if the room had grown suddenly larger, and colder. A woman who has inventoried absolute power steps out of the dark.",
+                line: "I studied the regime your three theories, braided, made possible - sovereignty without limit, history with a license, greatness beyond good and evil. It did not merely abuse power; it abolished the plural world where power lives. Terror is not power's excess, gentlemen. It is power's corpse, still moving."
             },
-            finale: "Four visions of power - three that claimed necessity, one that warned against them all.",
-            resolution: "The shadow of totalitarianism falls across every theory that imagines power can solve all problems."
+            finale: "Three grand theories stand accused by one dull question - and the question is the only thing left standing.",
+            resolution: "No triad, no tonic - four notes refusing a common root, in a debate where a common root is the danger. Power kept plural stays power; perfected, it becomes terror. The dissonance is the safeguard."
         },
 
         'quartet_A_D_E_G': {
             philosophers: ["locke", "rousseau", "mill", "marx"],
             title: "The Equality Dilemma",
             arendtAppears: false,
-            preamble: "Four thinkers who championed equality - and meant radically different things.",
+            preamble: "Four egalitarians open the crate marked EQUALITY and find four different machines inside.",
             movements: [
                 {
                     theme: "Equal in What?",
                     exchanges: [
-                        { speaker: "locke", text: "Equal in natural rights - life, liberty, property. Not equal in outcomes!" },
-                        { speaker: "rousseau", text: "Equal in our original condition - before property introduced inequality!" },
-                        { speaker: "mill", text: "Equal in opportunity, equal before the law, equal in voice." },
-                        { speaker: "marx", text: "None of this is equality! True equality: from each according to ability, to each according to need!" }
+                        { speaker: "locke", text: "Equal in right, gentlemen - that far and no further. No man is born with a saddle on his back, none booted and spurred to ride him. But equal title to run the race is not equal claim to the prize." },
+                        { speaker: "rousseau", text: "How tidy, John - equality declared at the starting line of a course your class surveyed! I measured the distance between 'equal in right' and the beggar at the château gate. Unequal means make a mockery of equal titles, and the law arrives precisely to notarize the mockery." },
+                        { speaker: "mill", text: "I would only add - forgive me, Jean-Jacques, you were mid-thunder - a homelier measure: opportunity. Open the schools, the franchise, the professions - to women too, gentlemen, do not look away - and see what the race reveals once everyone is permitted shoes." },
+                        { speaker: "marx", text: "Shoes! You propose to equalize runners while one man owns the track. Bourgeois equality is exchange between owners - equal as buyer and seller of labor are equal, with hunger holding the seller's coat. From each by ability, to each by need. Everything else is heraldry." }
                     ]
                 },
                 {
-                    theme: "The Price of Equality",
+                    theme: "The Price",
                     exchanges: [
-                        { speaker: "locke", text: "Forced equality of outcomes requires tyranny over the productive." },
-                        { speaker: "marx", text: "Your 'freedom' is the freedom of the strong to exploit the weak!" },
-                        { speaker: "mill", text: "Must we choose? Can't progressive measures preserve liberty while reducing inequality?" },
-                        { speaker: "rousseau", text: "You're all rearranging deck chairs. The ship of civilization was sinking when it launched." }
+                        { speaker: "locke", text: "Then reckon the cost of your 'need,' Karl. Who assesses it? An office. Who staffs the office? Men. And men empowered to assign all bread have never yet, in the record, remained mere clerks of need." },
+                        { speaker: "marx", text: "The record! Your record begins at enclosure and files everything before it under prehistory. Yes, the transition has clerks - your revolution had muskets and a stock exchange. I decline lectures on cost from the ledger's beneficiaries." },
+                        { speaker: "rousseau", text: "You are both haggling over the patient's coffin. No republic survives where one man can buy another - and none where any man must sell himself. Between those two lines, gentlemen, THERE is equality. I ask nothing more and will burn for nothing less." },
+                        { speaker: "mill", text: "Then may I record the agreement we have brushed against? Jean-Jacques has drawn two lines, and each of you patrols one. Perhaps equality is not a condition to be achieved but a corridor to be kept - and the keeping, I suspect, is permanent." }
                     ]
                 }
             ],
-            finale: "The four-note chord refuses resolution. Equality of what? For whom? At what cost?",
-            resolution: "Perhaps equality is not a destination but a direction - a star to navigate by, never reached but always orienting."
+            finale: "Four machines assembled into one engine that runs only while someone is arguing over it.",
+            resolution: "The chord suspends and holds. Equality is not a destination but a bearing: a floor no one sinks beneath, a height no one buys above - and the standing argument that keeps both lines drawn."
         },
 
         'quartet_A_B_C_F': {
             philosophers: ["marx", "nietzsche", "hobbes", "voltaire"],
             title: "Power, Will, and Wit",
             arendtAppears: false,
-            preamble: "The absolutist, the revolutionary, the prophet, and the satirist debate the foundations of authority.",
+            preamble: "Four men who never knelt compare notes on thrones - and stumble, mildly appalled, into harmony.",
             movements: [
                 {
-                    theme: "The Nature of Authority",
+                    theme: "The Costume of Authority",
                     exchanges: [
-                        { speaker: "hobbes", text: "Authority must be absolute and undivided. The sovereign's word is law." },
-                        { speaker: "voltaire", text: "And when the sovereign is a fool? Better to mock authority than to worship it blindly." },
-                        { speaker: "marx", text: "Your sovereign serves capital, Thomas. Your mockery changes nothing, Voltaire." },
-                        { speaker: "nietzsche", text: "You all cling to authority - political, economic, or rational. The Overman creates his own values!" }
+                        { speaker: "hobbes", text: "Let us be candid, as none of us can be hanged twice. Authority is manufactured - I said so plainly. The Leviathan is an artificial man, made by covenant and kept by awe. I merely insist the manufacture is necessary." },
+                        { speaker: "voltaire", text: "Necessary, perhaps - but Thomas, the tailoring! Crowns, croziers, Latin at the correct moments. I spent a lifetime pulling one thread, the divine one, to see how much unraveled. Answer: all of it, given ink and a good printer." },
+                        { speaker: "marx", text: "You pulled the thread and left the loom, Monsieur. Majesty is manufactured, yes - in a real factory, with real owners. The ruling ideas of every age are the ideas of its ruling class; the crown is the ledger wearing velvet." },
+                        { speaker: "nietzsche", text: "How you all delight me tonight! Idols hollow, thrones tailored, ideas invoiced - agreed, agreed, agreed. Now the question you are avoiding: when every costume is confiscated, who still commands? Because SOMETHING will. Reverence abhors a vacuum." }
+                    ]
+                },
+                {
+                    theme: "After the Unmasking",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Something indeed, Friedrich - I nominate laughter. A society that can laugh at its masters at close range has a constitution no lawyer can repeal. My little pamphlets were its case law." },
+                        { speaker: "hobbes", text: "And I nominate fear, honestly worn. Men obeyed before they read, Monsieur. Strip every costume and the sword remains - the one argument that requires no belief, only eyesight." },
+                        { speaker: "marx", text: "Both nominations fail the same audit: laughter and fear each leave the warehouse under the old management. Authority ends when its material base ends - expropriate the expropriators, and the costumes hang in a museum, labeled." },
+                        { speaker: "nietzsche", text: "A museum I would pay to enter! But hear the miracle, gentlemen: four men, no two worshipping the same thing, and not one believer in thrones among us. The unmasking is COMPLETE in this room. What remains is what we make of ourselves - and that, friends, no sovereign ever issued." }
                     ]
                 }
             ],
-            finale: "Authority defended, mocked, unmasked, and transcended - four responses to the same human need.",
-            resolution: "Perhaps authority is inevitable, and the question is only whether we bow, laugh, resist, or rise above."
+            finale: "Four lifelong unbelievers look around the room and find, for one bar, no one to overthrow.",
+            resolution: "F major, of all things - a plain, sunlit chord from the four least reverent men on the tapes. Genuine accord: no throne is owed awe it cannot earn in the open. They will quarrel forever over what earns it."
         },
 
         'quartet_A_B_D_E': {
             philosophers: ["marx", "nietzsche", "locke", "rousseau"],
             title: "Human Nature Disputed",
             arendtAppears: false,
-            preamble: "Four radically different visions of what human beings fundamentally are.",
+            preamble: "Blank page, lost Eden, social product, rough draft: four theories of what a person is made of, none holding still.",
             movements: [
                 {
-                    theme: "What Are We?",
+                    theme: "The Material",
                     exchanges: [
-                        { speaker: "locke", text: "Rational beings capable of discovering natural law. Reason defines us." },
-                        { speaker: "rousseau", text: "Naturally good beings corrupted by society. Innocence defines us - before we lost it." },
-                        { speaker: "marx", text: "Productive beings defined by our labor. Economic relations shape everything." },
-                        { speaker: "nietzsche", text: "Beings capable of self-overcoming! We are bridges to something greater." }
+                        { speaker: "locke", text: "Begin where the evidence begins: the mind arrives a white paper, void of characters. Everything after - vice, virtue, the taste for tyranny - is written by experience. I offer this as hope, gentlemen. What is written can be written better." },
+                        { speaker: "rousseau", text: "Not blank, John - GOOD. The child feels pity before he can spell it; I watched it, I did not deduce it. Your white paper flatters every schoolmaster in Europe: it hands them the pen. Nature wrote first, and everything since is marginalia by fools." },
+                        { speaker: "marx", text: "You are both examining the page and ignoring the paper mill. Man is no abstraction squatting outside the world - he is the ensemble of his social relations. Change what men do together and you change what they are. The pen, Jean-Jacques, is called production." },
+                        { speaker: "nietzsche", text: "Scribes, all of you! Written on by teachers, by Eden, by the economy - always PASSIVE, this creature of yours. I know a hand that writes itself, revises itself, crosses out its own commandments. Rare, I grant. But one specimen ruins all three theories, and mine looks back from the mirror - on his better mornings." }
+                    ]
+                },
+                {
+                    theme: "The Revision",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then revise us, Friedrich - toward what? Every 'improvement' I have witnessed made men cleverer and lonelier in equal measure. Before you hand mankind another pen, ask why he weeps more in cities than he ever did under trees." },
+                        { speaker: "locke", text: "Because under the trees, Jean-Jacques, no one recorded the weeping. But I accept the burden: if experience writes us, the whole quarrel of politics is over who arranges the experiences. Tyranny is a curriculum. So is liberty." },
+                        { speaker: "marx", text: "At last, John - a materialist by accident! Yes: the curriculum has owners. The self you call natural, the goodness Jean-Jacques mourns, the greatness Friedrich breeds for - each is a crop, and the question is always who holds the field." },
+                        { speaker: "nietzsche", text: "And still none of you will say it: there is no final draft. No Eden behind, no communism ahead, no completed gentleman - man is the animal whose nature is to exceed its nature. You all want the manuscript finished. I want margins, forever." }
                     ]
                 }
             ],
-            finale: "Rational, innocent, productive, or transcendent - perhaps we are all of these in different moments.",
-            resolution: "Human nature may be precisely its plasticity - we become what we believe we are."
+            finale: "The manuscript lies open between them, corrections in four hands - and the ink, obligingly, still wet.",
+            resolution: "Suspended, unresolved - correctly. A creature still being written cannot be summarized, and every theory is another hand reaching for the pen. The insight is the unfinished page."
         },
 
         'quartet_A_B_D_F': {
             philosophers: ["marx", "nietzsche", "locke", "voltaire"],
             title: "Against the Old Order",
             arendtAppears: false,
-            preamble: "Four revolutionaries of thought - who would rebuild the world on different foundations.",
+            preamble: "Four arsonists of the old world share a single match - and eye each other's kindling.",
             movements: [
                 {
-                    theme: "What Must Be Destroyed?",
+                    theme: "What Must Burn",
                     exchanges: [
-                        { speaker: "voltaire", text: "Superstition and religious tyranny! Ecrasez l'infame!" },
-                        { speaker: "locke", text: "Arbitrary power and divine right! Government requires consent." },
-                        { speaker: "marx", text: "The entire economic system! Capital exploits labor." },
-                        { speaker: "nietzsche", text: "All slave morality! Including your 'reason' and 'rights' and 'equality'!" }
+                        { speaker: "voltaire", text: "Gentlemen, to business: écrasez l'infâme. The stake, the rack, the miracle-mongers who bless both - superstition armed is the oldest tyranny, and ridicule the cheapest torch. I hold receipts from three kingdoms." },
+                        { speaker: "locke", text: "I would burn less and evict more, Monsieur. Divine right is the tenant to remove: no king holds title from heaven, only from consent. Serve the notice lawfully - my countrymen tried the alternative, and the fire spread to the deeds." },
+                        { speaker: "marx", text: "Notices! Torches! You are both redecorating. Priest and king are clerks of an older firm - property in its present form. Burn the church, evict the crown, and capital will hire new chaplains by Michaelmas. The base, gentlemen. Burn the base." },
+                        { speaker: "nietzsche", text: "And who audits YOUR fire, Karl? I smell incense in it - the last shall be first, judgment day with committees. You would burn the church and keep its morality: the true infamy! My hammer goes deeper - good and evil themselves. Sound them. Hollow, both." }
+                    ]
+                },
+                {
+                    theme: "What Must Be Spared",
+                    exchanges: [
+                        { speaker: "locke", text: "Then let each man name what the others may not touch. I claim the law - not its wigs, its habit of binding the strong. Burn that, and every fire afterward burns unsupervised." },
+                        { speaker: "voltaire", text: "I claim tolerance - the one flower that grew in all this ash. Friedrich, your hammer makes no exceptions, and men without exceptions frighten me more than bishops do." },
+                        { speaker: "marx", text: "Keep your law and your tolerance - I claim the fruits. The machines, the science, the abundance capital built despite itself: the estate is not to be burned, gentlemen, but inherited. By everyone." },
+                        { speaker: "nietzsche", text: "How prudent the arsonists become at midnight! Very well: I claim the flame itself - the right to question even your law, your tolerance, your inheritance. Guard your relics. But the man who tells me 'this far and no further' has founded the next church." }
                     ]
                 }
             ],
-            finale: "Each saw different chains. Perhaps they were all right - and all incomplete.",
-            resolution: "Revolution succeeds when it destroys what was rotten. It fails when it destroys what was sound."
+            finale: "Four fires banked for the night, four sentries who do not sleep - each watching the others' matches.",
+            resolution: "A half-diminished chord: truce, with the ground still smoking. They agree the old order earned its fire - and each keeps a bucket of water ready, labeled with the other three names."
         },
 
         'quartet_A_B_D_G': {
             philosophers: ["marx", "nietzsche", "locke", "mill"],
             title: "The Individual Question",
             arendtAppears: false,
-            preamble: "Four visions of the individual - protected, transcended, or dissolved in collective.",
+            preamble: "Is the individual a right, an experiment, a summit, or a fiction? Four answers - and an unexpected handshake.",
             movements: [
                 {
                     theme: "What Is the Individual?",
                     exchanges: [
-                        { speaker: "locke", text: "A bearer of natural rights that no power may justly violate." },
-                        { speaker: "mill", text: "An experiment in living whose liberty benefits all humanity." },
-                        { speaker: "nietzsche", text: "A potential for greatness - or a member of the herd, depending on will." },
-                        { speaker: "marx", text: "A fiction of bourgeois ideology! We are fundamentally social beings." }
+                        { speaker: "locke", text: "A person, gentlemen, is a forensic term - a continuity of consciousness that owns its acts, therefore its labor, therefore rights no assembly issued and none may repeal. The individual is where the law runs out of jurisdiction." },
+                        { speaker: "mill", text: "And where the future comes from, if I may build on that. Every custom your law protects began as one person's eccentricity, probably ridiculed. Genius breathes only in an atmosphere of freedom - the individual is not merely to be spared, John. He is to be cultivated." },
+                        { speaker: "nietzsche", text: "Cultivated - like asparagus! You both defend the individual as a UNIT: one each, rights included, kindly do not fold. I speak of the individual as an achievement - the man who becomes what he is. Most of what walks about calling itself 'I,' gentlemen, is an echo with a hat." },
+                        { speaker: "marx", text: "An echo with a wage, Friedrich. Your sovereign self, John, your eccentric, your Overman - show me one who eats without a thousand hands he never sees. 'The individual' was invented rather recently, by men with property to explain. I have read the invoice." }
+                    ]
+                },
+                {
+                    theme: "The Concession Ledger",
+                    exchanges: [
+                        { speaker: "mill", text: "Then let me attempt honest bookkeeping. Karl is right that my free man arrives pre-assembled by society - I have written myself that character is formed by circumstances. But formed is not finished. The formed man turns and re-forms the former. That turning is the individual, and it is real." },
+                        { speaker: "nietzsche", text: "*grudging, amused* And I will enter this: the self-creator does not create from nothing - he is his ancestors, his diet, his century, in revolt against themselves. Even my Overman needs a herd to overcome. Preferably nearby, and audible." },
+                        { speaker: "marx", text: "Then take my entry, and mark the date: men make their own history - I wrote it - not under conditions of their choosing, but they MAKE it. The relations are the stage. I never said the play performs itself." },
+                        { speaker: "locke", text: "Why, gentlemen - audited from four directions, the account balances. Society all the way down, and yet somewhere in it, something that says no and means it. Whatever that is: my law protects it, John Stuart schools it, Friedrich sharpens it, and Karl - Karl feeds it." }
                     ]
                 }
             ],
-            finale: "Protected, celebrated, challenged, or denied - the individual remains the great question of modern thought.",
-            resolution: "Perhaps the individual is real but not fundamental - a creation of society that can reshape society in turn."
+            finale: "Four skeptics discover they have been guarding the same small flame from four different winds.",
+            resolution: "G major with an added ninth - accord, plus one bright unexpected tone. The individual is real: socially made, legally shielded, and still capable of surprise. The added note is the surprise."
         },
 
         'quartet_A_B_E_F': {
             philosophers: ["marx", "nietzsche", "rousseau", "voltaire"],
             title: "Civilization on Trial",
             arendtAppears: false,
-            preamble: "Four critics of civilization - with incompatible verdicts.",
+            preamble: "The defendant: civilization. The prosecution: everyone. Counsel for the defense has not appeared.",
             movements: [
                 {
-                    theme: "The Case Against",
+                    theme: "The Charges",
                     exchanges: [
-                        { speaker: "voltaire", text: "Civilization is progress marred by superstition. Purify it with reason!" },
-                        { speaker: "rousseau", text: "Civilization is corruption wearing a pretty mask. Return to nature!" },
-                        { speaker: "marx", text: "Civilization is class oppression justified by ideology. Transform its base!" },
-                        { speaker: "nietzsche", text: "Civilization is the revenge of the weak against the strong. Transcend it!" }
+                        { speaker: "rousseau", text: "I read the indictment, having filed it first. Civilization is charged with the theft of a species from itself: it took pity and returned etiquette, took enough and returned more, took man and returned the opinion of man. The first fence is Exhibit A." },
+                        { speaker: "voltaire", text: "*rising, courtly* My learned colleague forgets he mailed me that indictment, and that I replied one longs, reading him, to walk on all fours. I prosecute narrower counts - the rack, the pyre, Jean Calas broken on the wheel. Civilization's crime is not existing. It is malpractice." },
+                        { speaker: "marx", text: "Malpractice implies a physician. I charge the institution itself: every civilization so far has been a machine for moving surplus upward - pyramids, cathedrals, factories, the same invoice in three hands. The defendant's character witnesses are its beneficiaries. Note it." },
+                        { speaker: "nietzsche", text: "And I appear as prosecutor AND grateful client. Civilization tamed the beast into something interesting; its cruelty carved memory into the animal; without the discipline I indict, none of us could spell 'indictment.' My charge is what it breeds NOW: the tame, the last, the blinking." }
+                    ]
+                },
+                {
+                    theme: "The Sentencing Problem",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Now, sentencing - and here the comedy begins. Abolition? Gentlemen, every remedy on our table is the defendant's product: courts, printing, the leisure to deplore. We are asked to hang the ladder we stand on." },
+                        { speaker: "rousseau", text: "I never proposed hanging it - only remembering, at every rung, that it is a ladder and not the sky! Sentence civilization to honesty about its cost. Perpetual honesty. No parole." },
+                        { speaker: "marx", text: "Sentence it to labor, rather - its own. Civilization has built the means of its correction: abundance without masters. The defendant is not to be destroyed but expropriated. History is already drafting the order." },
+                        { speaker: "nietzsche", text: "History drafts nothing, Karl; men do, when they are strong enough to sign. I sentence the defendant to remain on trial - forever, before judges who love it too much to acquit. A civilization certain of its innocence is the only kind that hangs." }
                     ]
                 }
             ],
-            finale: "Four diagnoses, four prescriptions - purify, return, transform, transcend.",
-            resolution: "Perhaps civilization contains all these diseases - and all their cures as well."
+            finale: "The court adjourns without a verdict. The defendant, as usual, pays for the courtroom.",
+            resolution: "Sentence suspended - deliberately. A civilization is acquitted only by its corpses' silence; kept on trial, it may yet improve. The suspension is the mercy, and the leash."
         },
 
         'quartet_A_B_E_G': {
             philosophers: ["marx", "nietzsche", "rousseau", "mill"],
             title: "Happiness and History",
             arendtAppears: false,
-            preamble: "Is history progress toward happiness, or something else entirely?",
+            preamble: "Does history go anywhere - and would we be happier when it arrived? Four timetables, no shared station.",
             movements: [
                 {
-                    theme: "What Is Progress?",
+                    theme: "The Direction of the March",
                     exchanges: [
-                        { speaker: "mill", text: "Progress is increasing happiness for increasing numbers. Utility is the measure." },
-                        { speaker: "rousseau", text: "Your 'progress' is regress! Natural man was happier than any philosophe." },
-                        { speaker: "marx", text: "History progresses through class struggle toward communist society - then true happiness." },
-                        { speaker: "nietzsche", text: "Happiness is the goal of the last man! History should produce greatness, not comfort." }
+                        { speaker: "mill", text: "I hold, cautiously, that the ledger improves: fewer burned, fewer enslaved, more literate, more consulted. Progress is real, gentlemen - unheroic, clerical, and real. My grandfather could be flogged into the navy. I may merely be shouted at in Parliament." },
+                        { speaker: "rousseau", text: "Your ledger counts what your century values, John Stuart - that is its cunning. Add the columns it omits: men who cannot sit alone in a room, wants invented faster than they can be fed, the poor now poor IN FRONT of shop windows. The savage lacked everything and missed nothing." },
+                        { speaker: "marx", text: "You are both right, which is dialectics. Yes, Jean-Jacques: torn from the land, herded into mills, robbed even of their misery's old dignity. And yes, John: the same mills forge the class that ends the robbery. History advances by its bad side. The timetable is grief, and it is going somewhere." },
+                        { speaker: "nietzsche", text: "GOING somewhere! There is the shared superstition - Karl's paradise ahead, John's incremental heaven, Jean-Jacques' Eden filed behind instead. History is not a train, gentlemen; it is weather. The only question is what grows in it. Mostly turnips. Occasionally Goethe." }
+                    ]
+                },
+                {
+                    theme: "The Passenger's Complaint",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then let the turnip speak! While you three timetable the species, actual men are homesick in their own houses. I put one question to history's conductors: happiness for those aboard NOW - or always for a station they will die before reaching?" },
+                        { speaker: "marx", text: "Now is a station too, Jean-Jacques, and I did not lay the track. The present generation is not sacrificed BY my theory; it is being sacrificed anyway, hourly, at wages. I merely propose the sacrifice acquire a destination." },
+                        { speaker: "nietzsche", text: "And I refuse the whole religion of destinations. Suppose this life, exactly as it is, returned to you eternally - every mill shift, every toothache, every committee. Could you say YES to that? There is my test. It requires no future. It requires spine." },
+                        { speaker: "mill", text: "Friedrich, I failed your test at twenty, and it nearly killed me - the machine said yes, the man said no, and poetry had to arbitrate. So I distrust all grand timetables, including my own. Happiness comes sideways, while one attends to something else. Perhaps history does too." }
                     ]
                 }
             ],
-            finale: "Happiness measured, happiness lost, happiness promised, happiness scorned.",
-            resolution: "Perhaps different souls need different destinations - and forcing one path is the real tragedy."
+            finale: "The timetable dissolves; the passengers remain, mid-journey, disputing whether the train exists.",
+            resolution: "Suspended: history will not resolve on schedule, and happiness, watched, evaporates. Both arrive sideways, while the argument holds our attention. Perhaps that is what the argument is for."
         },
 
         'quartet_A_B_F_G': {
             philosophers: ["marx", "nietzsche", "voltaire", "mill"],
             title: "Freedom's Voices",
             arendtAppears: false,
-            preamble: "Four champions of freedom - with irreconcilable definitions.",
+            preamble: "Four liberators unpack the word 'freedom' and find four different tools wrapped in the same flag.",
             movements: [
                 {
-                    theme: "What Is Freedom?",
+                    theme: "Free From What?",
                     exchanges: [
-                        { speaker: "voltaire", text: "Freedom to think, speak, and mock! Let reason destroy superstition." },
-                        { speaker: "mill", text: "Freedom to live as one chooses, harming no others. Experiments in living!" },
-                        { speaker: "marx", text: "Freedom from exploitation! Your abstract liberty means nothing to the starving." },
-                        { speaker: "nietzsche", text: "Freedom to create values! Your 'freedom' is just permission to be mediocre." }
+                        { speaker: "voltaire", text: "From the lie, first - the miracle that licenses the dungeon. A man free to doubt aloud is already half escaped; I tunneled out of two centuries with a goose quill. Everything else is furniture." },
+                        { speaker: "mill", text: "From the neighbors, next, Monsieur - I say it with affection for neighbors. The law stopped racking heretics and society took up the tongs: custom, opinion, the polite siege of the different. My harm principle is a fence against the well-meaning." },
+                        { speaker: "marx", text: "Fences, quills - freedom from want, gentlemen, or your liberties are a menu nailed outside a locked kitchen. The freedom of the propertyless is the freedom to choose an employer or starve, twice daily. Doubt and eccentricity digest poorly on an empty stomach." },
+                        { speaker: "nietzsche", text: "Free FROM, free FROM - beggars' grammar! Any slave can list his chains. Free FOR WHAT, gentlemen? Voltaire, free to mock - and then? John, free to differ - toward what? Karl, fed - for what afterward? A freedom that cannot answer 'for what' is a door banging in the wind." }
+                    ]
+                },
+                {
+                    theme: "Free For What?",
+                    exchanges: [
+                        { speaker: "mill", text: "For the experiments, Friedrich - I can answer. Free so that a thousand ways of living may be tried and compared, most failing, a few remaking the species. I cannot know in advance which oddity is the next Socrates. That ignorance is the whole argument." },
+                        { speaker: "voltaire", text: "For the pleasure of it, may I add - a freedom used only solemnly is a cathedral with no wine cellar. I cultivated my garden AND my enemies. Both bore fruit." },
+                        { speaker: "marx", text: "For the first act of human history, gentlemen - everything so far has been rehearsal in costume. Beyond necessity's kingdom lies freedom's: labor become life's own want - to hunt in the morning, criticize after dinner, and never be filed under either." },
+                        { speaker: "nietzsche", text: "*softly, for once* And for self-overcoming - the freedom to legislate one's own table of values and be crushed by it honestly. Look at us: the joke, the experiment, the abundance, the summit. Four freedoms, no treaty. Good. A treaty would have been a new prison." }
                     ]
                 }
             ],
-            finale: "Freedom of thought, freedom of action, freedom from want, freedom to create.",
-            resolution: "Perhaps complete freedom requires all four - and they support rather than contradict each other."
+            finale: "Four keys on one ring, and no lock in sight that takes them all.",
+            resolution: "No chord contains these four - the cluster is the finding. Freedom has no tonic: it is doubt, difference, bread, and becoming, each keeping the others from ruling. In tune only while quarreling."
         },
 
         'quartet_A_C_D_E': {
             philosophers: ["marx", "hobbes", "locke", "rousseau"],
             title: "The Social Contract Wars",
             arendtAppears: true,
-            preamble: "Three architects of social contract theory meet their most radical critic.",
+            preamble: "Three drafts of the founding bargain lie on the table - and an auditor asks whether anyone was free to decline.",
             movements: [
                 {
-                    theme: "Why Government?",
+                    theme: "The Terms",
                     exchanges: [
-                        { speaker: "hobbes", text: "To escape the war of all against all! Without sovereign power, chaos!" },
-                        { speaker: "locke", text: "To protect our natural rights! Government is a trust, revocable if violated." },
-                        { speaker: "rousseau", text: "To realize the general will! True freedom through collective self-rule." },
-                        { speaker: "marx", text: "Government is class rule masquerading as social contract! The state serves capital." }
+                        { speaker: "hobbes", text: "The terms are brutally simple, gentlemen: each man lays down his right of war, provided all others do, and the sword collects the signatures. Not affection - covenant. I watched the alternative empty villages." },
+                        { speaker: "locke", text: "Simpler still, Thomas, and less bloody: we contract to secure what nature already gave - life, liberty, estate. The sovereign is a party to the agreement, not its owner. Break trust, and the contract reverts to its makers." },
+                        { speaker: "rousseau", text: "You have both drafted surrenders, not contracts! Each gives himself to ALL, and so to no one - and receives himself back, a citizen. The clause you keep omitting, John, is equality: a compact between rich and poor is a treaty between the wolf and the pantry." },
+                        { speaker: "marx", text: "Gentlemen, produce the document. No one has ever seen it - because the actual contract is signed daily, at the factory gate, between a man with capital and a man with hunger, both free as air. Your states of nature are the market, projected backward and called eternal." }
+                    ]
+                },
+                {
+                    theme: "The Signatures",
+                    exchanges: [
+                        { speaker: "locke", text: "Tacit consent, Karl - the man who travels the king's highway and keeps his purse under the king's peace has signed with his feet. Though I grant the doctrine has been stretched further than I would walk it." },
+                        { speaker: "hobbes", text: "And consent under fear is still consent, John - I insist on the clause; it is the only kind history stocks. The conquered who submits, the frightened who covenant: the contract's beauty is that it does not require good weather." },
+                        { speaker: "rousseau", text: "Then hear what you have both confessed! A signature extracted by hunger or the sword obligates no one - it binds like a highwayman's receipt. The contract must be re-signed by every generation, or it is not consent. It is inheritance of chains." },
+                        { speaker: "marx", text: "And when a generation declines to re-sign, Jean-Jacques? I will tell you the procedure: property calls its lawyers, the lawyers call the state, and the state - John's trustee, Thomas's peacekeeper - reveals which party drafted it. The war in these contract wars was never metaphorical." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has seen contracts broken speaks.",
-                line: "You argue about why government exists. But I have seen governments do the unthinkable. The question is not 'why government?' but 'what spaces must remain beyond its reach?'"
+                intro: "A draft of cold air, as if a door had opened onto the century where the contracts burned. A woman enters carrying no papers at all.",
+                line: "I watched states void every contract at once, and what fell out was not your war of all against all, Thomas. It was people left with nothing to promise and no one obliged to hear them. Your theories never imagined the stateless - the man no contract will have. From them I learned the first right: the right to have rights. No signature secures it. Only other people do."
             },
-            finale: "Protection, rights, general will, or class rule - the social contract wears many faces.",
-            resolution: "Perhaps every social contract contains both liberation and potential tyranny."
+            finale: "Three contracts and an audit await a signature that must arrive fresh in every generation.",
+            resolution: "Suspended - the fourth hanging over the third, consent forever pending. A founding is never finished: the contract holds exactly as long as the living keep choosing to sign. That pen never dries."
         },
 
         'quartet_A_C_D_F': {
             philosophers: ["marx", "hobbes", "locke", "voltaire"],
             title: "Foundations of Modernity",
             arendtAppears: false,
-            preamble: "Four thinkers who shaped the modern world - often by disagreeing with each other.",
+            preamble: "Four masons of the modern world tour the finished building - and quietly note which cracks they poured themselves.",
             movements: [
                 {
-                    theme: "What Made Us Modern?",
+                    theme: "What We Built",
                     exchanges: [
-                        { speaker: "hobbes", text: "The recognition that order must be constructed, not assumed. We made the state." },
-                        { speaker: "locke", text: "The discovery of natural rights that limit power. We made constitutionalism." },
-                        { speaker: "voltaire", text: "The courage to question everything. We made the Enlightenment." },
-                        { speaker: "marx", text: "The rise of capitalism - and its contradictions. We made history conscious of itself." }
+                        { speaker: "hobbes", text: "I laid the foundation stone, gentlemen, and it is not pretty: the discovery that order is MADE. No divine mortar, no natural hierarchy - an artificial man, built by frightened ones. Modernity begins when men stop finding the state and start constructing it." },
+                        { speaker: "locke", text: "And I fitted the load-bearing walls, Thomas - limits. Power held on conditions, toleration for the sects, property as the fence around a man's labor. The modern discovery is not only that we build the house, but that the builder may not lock every room." },
+                        { speaker: "voltaire", text: "I did the windows, gentlemen - and knocked several through walls you two had certified structural. Publicity! The lettre de cachet dies in daylight; so does the miracle. A modern state is one that can be laughed at, in print, by Tuesday." },
+                        { speaker: "marx", text: "And I surveyed the ground you all built on: capital. Be proud - your artificial man, your fenced labor, your daylight dissolved feudal Europe like acid; all that is solid melts into air. I admired it in print, gentlemen, in the Manifesto itself. Then I sent the bill." }
+                    ]
+                },
+                {
+                    theme: "The Cracks",
+                    exchanges: [
+                        { speaker: "voltaire", text: "The bill, yes. Let us itemize what we omit from the brochures. My daylight shines impartially on cathedrals and on stock frauds; I freed the mind, and the mind, at its first liberty, opened a casino." },
+                        { speaker: "locke", text: "My fence line has been surveyed... generously. I wrote a proviso - enough, and as good, left for others - and my heirs recite the ownership and skip the proviso. A limit no one enforces is a preface." },
+                        { speaker: "hobbes", text: "And my artificial man has grown organs I never drew - ministries, police, files. I designed an awe to end the war of all against all. I did not ask what happens when the awe is bored, and peaceful, and still hungry." },
+                        { speaker: "marx", text: "Keep your dismay, gentlemen - it does you credit and no good. The cracks are not flaws in the design; they ARE the design, bearing weight. A house built on accumulation settles toward its heaviest tenant. Admit only this: the building was never finished, and is not ours." }
                     ]
                 }
             ],
-            finale: "State-building, rights, critique, and economic analysis - the pillars of modern thought.",
-            resolution: "Modernity is not one thing but a conversation - still ongoing, still unresolved."
+            finale: "Four architects on the unfinished roof at dusk, admiring the view and testing, with one foot each, the joists.",
+            resolution: "D minor seventh - accomplishment in a minor key. They built the modern world, and it is magnificent, and none of them would certify it safe. Pride and misgiving resolve into one chord: it stands, so far."
         },
 
         'quartet_A_C_E_F': {
             philosophers: ["marx", "hobbes", "rousseau", "voltaire"],
             title: "Order and Its Enemies",
             arendtAppears: false,
-            preamble: "The defender of order meets three who challenged it - from different directions.",
+            preamble: "One man sells order; three arrive with complaints. By closing time, everyone has bought something.",
             movements: [
                 {
-                    theme: "Is Order Good?",
+                    theme: "The Complaints Department",
                     exchanges: [
-                        { speaker: "hobbes", text: "Order is the precondition of everything! Without the sovereign, only chaos." },
-                        { speaker: "voltaire", text: "Order that crushes thought is not worth having. Mock tyrants, question everything!" },
-                        { speaker: "rousseau", text: "Your 'order' is chains! Natural freedom was lost when we submitted to states." },
-                        { speaker: "marx", text: "Your order is class domination! It will be swept away by revolution." }
+                        { speaker: "hobbes", text: "State your grievances singly, gentlemen; the sovereign hears petitions in an orderly fashion. That orderliness, I note before we begin, is my entire product." },
+                        { speaker: "voltaire", text: "Then the service, Thomas, has declined. Your product jailed me twice, exiled me thrice, and burned better books than either of ours. I do not oppose order - I oppose order with a censor's stamp where its conscience should be." },
+                        { speaker: "rousseau", text: "My complaint is older, Monsieur. Order was founded crooked: the rich man, frightened for his stolen goods, invented 'law and order' and sold it to the poor as protection - the shrewdest confidence trick in history. I have the pamphlet with me. I wrote it." },
+                        { speaker: "marx", text: "And I file the modern edition, Thomas: your peace patrols the perimeter of property and calls the patrol neutrality. Strikes are 'disorder'; starvation wages are 'stability.' Your Leviathan keeps excellent order - in one direction." }
+                    ]
+                },
+                {
+                    theme: "The Counteroffer",
+                    exchanges: [
+                        { speaker: "hobbes", text: "Noted, all three - now the counteroffer. Monsieur, your press requires a peace to print in. Jean-Jacques, your tender compact requires someone to disarm the man who mocks it. Karl, your revolution's first act, by your own account, is to seize - what was the word - ORDER. I stock the one good none of you can boycott." },
+                        { speaker: "voltaire", text: "*laughing despite himself* He has us at the ledger, gentlemen. I did prefer my tyrants strong enough to ignore me - one cannot satirize a riot." },
+                        { speaker: "rousseau", text: "I concede it through clenched teeth: even the general will needs a quiet room to deliberate in. But the room's quiet is not the room's PURPOSE, Thomas - forget that, and the meeting never starts." },
+                        { speaker: "marx", text: "Order as scaffolding, then - never as monument. I will sign that, dated, with a review clause every generation. You will find, Thomas, that I read contracts closely." }
                     ]
                 }
             ],
-            finale: "Order defended against wit, nostalgia, and revolution - and perhaps strengthened by the attack.",
-            resolution: "Perhaps order survives only by incorporating its critics - or by crushing them."
+            finale: "The shop closes with every complaint upheld and the merchandise sold anyway - order, on revised terms.",
+            resolution: "F major seventh: true accord with one note sweetly refusing to settle. Order they all need; the unresolved seventh keeps asking order for whom - and the chord is finer for never quite answering."
         },
 
         'quartet_A_C_E_G': {
             philosophers: ["marx", "hobbes", "rousseau", "mill"],
             title: "Society and the Individual",
             arendtAppears: false,
-            preamble: "What is the relationship between the individual and the collective?",
+            preamble: "Does society make us, serve us, corrupt us, or simply outnumber us? Four men take the question personally.",
             movements: [
                 {
-                    theme: "Individual or Society First?",
+                    theme: "Which Made Which?",
                     exchanges: [
-                        { speaker: "hobbes", text: "Society creates individuals! Outside the commonwealth, we are merely beasts." },
-                        { speaker: "rousseau", text: "Individuals create society - and are corrupted by their creation." },
-                        { speaker: "mill", text: "Society serves individuals. Its purpose is human flourishing." },
-                        { speaker: "marx", text: "Individuals are social beings. There is no 'individual' outside social relations." }
+                        { speaker: "hobbes", text: "Outside the commonwealth, gentlemen, there are no persons - only bodies in motion with opinions. Contract first; then trade, letters, clocks, philosophy. The individual you all cherish is the state's most expensive manufacture." },
+                        { speaker: "rousseau", text: "Manufactured - yes, that is precisely the indictment, Thomas! Natural man was whole and solitary; social man exists only in the eyes of others, a house built entirely of windows. Society did not make the individual. It made the PERFORMANCE of one." },
+                        { speaker: "mill", text: "And yet, Jean-Jacques - forgive me - where does one desert to? I was manufactured myself, deliberately, by my father, as one manufactures a barometer. What saved me was not solitude but OTHER society: poetry, friendship, one remarkable woman. The cure for bad company is not no company." },
+                        { speaker: "marx", text: "John Stuart edges toward the truth and stops to apologize to it. Man is a species-being, gentlemen: even your hermit, Jean-Jacques, thinks in a language he did not invent, with a head full of neighbors. The individual is not society's opposite - he is its product, currently produced badly." }
+                    ]
+                },
+                {
+                    theme: "The Terms of Membership",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Badly - there we touch! Then state your terms, gentlemen, for I have mine: I will live among men the day no man must smile for his bread. Until then my window looks out at society, and my door, you will notice, has a lock." },
+                        { speaker: "hobbes", text: "My terms are posted, and modest: obey, and be protected. You may keep the lock, Jean-Jacques. The sovereign owns the street." },
+                        { speaker: "marx", text: "Terms are exactly the point, Thomas - yours were dictated. Change the production and you change the membership: an association in which the free development of each is the CONDITION for the free development of all. I put it in the Manifesto's one gentle sentence." },
+                        { speaker: "mill", text: "And I will co-sign that sentence, Karl, with one rider in my hand: the association must protect the member who declines to develop as scheduled. A society is measured by what it does with its remainders - its cranks, heretics, and locked doors. I have generally been fondest of the remainders." }
                     ]
                 }
             ],
-            finale: "Society creates, corrupts, serves, and constitutes individuals - all at once.",
-            resolution: "Perhaps individual and society are not opposed but mutually constituting."
+            finale: "The membership forms lie signed, amended, and initialed against abuses - and everyone quietly keeps a copy.",
+            resolution: "A minor seventh - membership in a wistful key. There is no exit from society, and all four have stopped pretending otherwise; the seventh holds the remainder: the person the crowd will never quite contain."
         },
 
         'quartet_A_C_F_G': {
             philosophers: ["marx", "hobbes", "voltaire", "mill"],
             title: "Power and Progress",
             arendtAppears: false,
-            preamble: "Does progress require power, or freedom from power?",
+            preamble: "Four engines are wheeled in to explain how the world improves. None of them starts without the others.",
             movements: [
                 {
-                    theme: "How Does Progress Happen?",
+                    theme: "The Engines",
                     exchanges: [
-                        { speaker: "hobbes", text: "Progress requires order! Only stable sovereignty allows arts and sciences to flourish." },
-                        { speaker: "voltaire", text: "Progress requires freedom to criticize! Question everything, mock folly!" },
-                        { speaker: "mill", text: "Progress requires experiments in living. Diversity of thought and practice." },
-                        { speaker: "marx", text: "Progress requires changing the economic base. Everything else follows." }
+                        { speaker: "hobbes", text: "Progress, gentlemen, is a tenant of peace. No arts, no letters, no navigation in the war of every man - fear of violence is the mother of every academy. My sword does not write books. It makes books possible." },
+                        { speaker: "voltaire", text: "Yet your sword, Thomas, reads over the author's shoulder. My engine is criticism: England buried Newton like a king because it let men doubt Aristotle aloud. Progress is heresy, licensed - each age advances exactly as far as its blasphemers go unhanged." },
+                        { speaker: "mill", text: "And unhanged blasphemers need somewhere to differ, Monsieur - my engine is the experiment in living. Truth wants collision; character wants trying. A society of one opinion is becalmed, however correct the opinion. Antagonism, gentlemen, is the ship's wind." },
+                        { speaker: "marx", text: "Wind, licenses, peace - superstructure, all of it. The engine is the engine: water frame, spinning jenny, steam. The hand-mill gives you the feudal lord, the steam-mill the industrial capitalist - and your liberties, John Stuart, arrived by rail. Progress is production quarreling with its own property forms." }
+                    ]
+                },
+                {
+                    theme: "The Stall",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Then observe the mechanism seize, Karl. Your steam-mill hires my censors back: no baron ever burned pamphlets as efficiently as a proprietor buys the paper. Each engine, it appears, manufactures its own brake." },
+                        { speaker: "mill", text: "I confirm it from my own district, Monsieur - prosperity breeding conformity, the mass content to have opinion delivered like coal. My free collisions require colliders, and comfort produces passengers." },
+                        { speaker: "hobbes", text: "And my peace, I concede - one entry only, gentlemen, savor it - can pickle a people as well as preserve them. An awe too complete leaves nothing moving but the sovereign's clock." },
+                        { speaker: "marx", text: "So the engines stall each other, and you are all surprised. That grinding, gentlemen, is history's actual sound: every order builds the tools that outgrow it, then hires philosophers to call the fit permanent. The brake and the engine are the same part. It has never once held." }
                     ]
                 }
             ],
-            finale: "Order, criticism, experimentation, transformation - four engines of progress.",
-            resolution: "Perhaps progress needs all four in different proportions at different times."
+            finale: "Four engines coupled to one train, each braking the others - and the train, unaccountably, still moving.",
+            resolution: "Suspended, mid-motion: progress never resolves to a single engine, and stalls whenever one claims the whole track. Peace, heresy, collision, production - the train runs on the argument between them."
         },
 
         'quartet_A_D_E_F': {
             philosophers: ["marx", "locke", "rousseau", "voltaire"],
             title: "The Enlightenment and Its Heirs",
             arendtAppears: false,
-            preamble: "Three Enlightenment figures and the revolutionary who both completed and challenged them.",
+            preamble: "Three men who lit the eighteenth century meet the heir who says they left the job half done - and the wiring exposed.",
             movements: [
                 {
-                    theme: "What Did the Enlightenment Achieve?",
+                    theme: "The Estate",
                     exchanges: [
-                        { speaker: "voltaire", text: "We demolished superstition and established reason! A new age began." },
-                        { speaker: "locke", text: "We established natural rights and limited government. Freedom from arbitrary power!" },
-                        { speaker: "rousseau", text: "We diagnosed civilization's disease - even if we couldn't cure it." },
-                        { speaker: "marx", text: "You freed the bourgeoisie. I will free humanity - by completing your unfinished revolution." }
+                        { speaker: "voltaire", text: "The will is read, gentlemen: we left them reason, tolerance, and the habit of laughing at bishops. No small estate. When I arrived, Europe still broke men on wheels for rude songs about the Virgin. When I left, it merely bankrupted them." },
+                        { speaker: "locke", text: "And the deed runs deeper than the wit, Monsieur: government by consent, toleration in law, the mind's freedom argued from the mind's nature. We proved arbitrary power ILLEGITIMATE - the age merely took a century to serve the papers." },
+                        { speaker: "rousseau", text: "And I am in the will as the disinherited son who told the truth at dinner. Your lights burned bright and warmed nobody: sciences and arts garlanding iron chains, politeness perfected while inequality compounded. I loved you both. I said it anyway." },
+                        { speaker: "marx", text: "And I am the executor nobody appointed. A magnificent estate, gentlemen - and mortgaged. Your reason freed trade before men; your consent enfranchised property before persons; the Rights of Man arrived wearing the Rights of the Bourgeois underneath. I have come to foreclose on the difference." }
+                    ]
+                },
+                {
+                    theme: "The Unfinished Wing",
+                    exchanges: [
+                        { speaker: "locke", text: "Foreclose carefully, Karl. My century learned that demolishing arbitrary power is easier than not becoming it. Executors in a hurry have historically moved into the master bedroom." },
+                        { speaker: "voltaire", text: "*swirling his glass* He is right, and I hold the guillotine receipts. Yet the boy has a point, John - we did stop at the drawing room. I mocked the Church and dined with Frederick; my courage kept a seating chart." },
+                        { speaker: "rousseau", text: "Voltaire, honest! Mark the date on the wall! Then finish the house, gentlemen: the light must reach the kitchen, the field, the nursery - or it is a chandelier, admiring itself. I asked for a compact of equals. I am still holding the pen." },
+                        { speaker: "marx", text: "Keep holding it, Jean-Jacques - history is looking for a signature. The Enlightenment is not refuted; it is UNFINISHED. Reason stopped at the factory gate and called the rest of the building private. The heirs' work is one sentence: turn on the lights in every room the deed forgot." }
                     ]
                 }
             ],
-            finale: "The Enlightenment ended tyranny, established rights, diagnosed modernity, and inspired revolution.",
-            resolution: "Every enlightenment casts new shadows - and creates new questions it cannot answer."
+            finale: "The chandelier blazes over a house half-lit; four shadows argue over the fuse box, fondly.",
+            resolution: "D minor with an added ninth: inheritance in a wistful key, one bright tone of the unfinished ringing above it. The light was real, the shadows are real, and the estate passes to whoever reads next."
         },
 
         'quartet_A_E_F_G': {
             philosophers: ["marx", "rousseau", "voltaire", "mill"],
             title: "Dreams of a Better World",
             arendtAppears: false,
-            preamble: "Four visions of how the world could be improved - each confident, each different.",
+            preamble: "Four utopias unpacked on one table: a republic, a garden, a commune, and a debating society with excellent rules.",
             movements: [
                 {
-                    theme: "What Would Make the World Better?",
+                    theme: "The Brochures",
                     exchanges: [
-                        { speaker: "voltaire", text: "Crush superstition! Let reason and tolerance prevail everywhere." },
-                        { speaker: "rousseau", text: "Return to simpler ways! Strip away the corruptions of civilization." },
-                        { speaker: "mill", text: "Maximize liberty! Let individuals flourish in their own ways." },
-                        { speaker: "marx", text: "Transform economic relations! End exploitation and alienation." }
+                        { speaker: "rousseau", text: "Mine first, for it is oldest: a small republic where every citizen can be known, none can buy another, and the laws are few enough to be loved. Not Eden, gentlemen - I know that road is closed. Call it Geneva, as Geneva should have been." },
+                        { speaker: "voltaire", text: "Candide toured six of those, Jean-Jacques; the survivors send regards. My better world is smaller and EXISTS: my garden at Ferney - watches made, taxes low, no monk within a morning's ride, and the wretched of three kingdoms welcome at the gate. Utopia is a well-run village with a printing press." },
+                        { speaker: "mill", text: "Mine, I confess, is less a place than a weather: a society where no opinion is safe from challenge and no person from improvement - each life an experiment, results published, cruelty alone forbidden. I dream, gentlemen, of institutionalized disagreement. I am aware of how that sounds." },
+                        { speaker: "marx", text: "You are all decorating cells in the same prison. My world has no brochure because it has no landlord: production in common, the state withered to a filing cabinet, man at last making history on purpose. I decline to draw it further - recipes are for the cook-shops of the future. I deal in the demolition order." }
+                    ]
+                },
+                {
+                    theme: "The Neighbors' Objections",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Then let us inspect one another's paradises, as neighbors do. Karl: a world without landlords still has locksmiths. Who holds YOUR keys, and may I mock him in print? ...You did not answer. That silence is a constitution." },
+                        { speaker: "rousseau", text: "And your Ferney, Monsieur, is a benevolent kingdom of ONE - utopia as a proprietor's hobby. The wretched at your gate eat, yes, and applaud on schedule. My republic at least asks men to rule each other, not to be gardened." },
+                        { speaker: "mill", text: "Jean-Jacques, yours frightens me most gently: a town where everyone is known has no room to be unknown in - and some of us survived childhood only by that room. I will take your equality, if I may keep the door that locks from the inside." },
+                        { speaker: "marx", text: "Note what has occurred, gentlemen: each dream corrected by the others' nightmares. That process - not my commune, not your garden, republic, or debating weather - may be the only better world actually under construction. History, as usual, is building it without asking us." }
                     ]
                 }
             ],
-            finale: "Reason, simplicity, liberty, equality - four dreams that may or may not be compatible.",
-            resolution: "Perhaps the better world requires elements of all four - carefully balanced."
+            finale: "Four blueprints on one table, each annotated in the other three hands - the marginalia better than any single plan.",
+            resolution: "No chord - four dreams with no common tonic, agreeing only to keep arguing in tune. Perhaps that is the better world already in session: every utopia audited by neighbors it cannot evict."
         },
 
         'quartet_B_C_D_E': {
             philosophers: ["nietzsche", "hobbes", "locke", "rousseau"],
             title: "Human Nature: Four Portraits",
             arendtAppears: false,
-            preamble: "What are human beings really like? Four radically different answers.",
+            preamble: "Four portraits of man hang in one gallery: predator, pupil, exile, sketch. The sitter, as usual, failed to appear.",
             movements: [
                 {
-                    theme: "The Human Condition",
+                    theme: "The Gallery",
                     exchanges: [
-                        { speaker: "hobbes", text: "Competitive, fearful, glory-seeking. Without restraint, we destroy each other." },
-                        { speaker: "locke", text: "Rational, capable of recognizing natural law. We can live in peace through reason." },
-                        { speaker: "rousseau", text: "Naturally good, corrupted by society. The savage was content; we are miserable." },
-                        { speaker: "nietzsche", text: "You all describe the herd! Some humans can overcome - can create new values." }
+                        { speaker: "hobbes", text: "Mine is painted from life, gentlemen - 1642 to 1651, England sitting for it daily. Subject: a creature of appetite and fear, dangerous chiefly when hopeful. I flatter no one. Flattery is how the sitting turned to shooting." },
+                        { speaker: "locke", text: "Grim work, Thomas, and the varnish is fear itself. Mine shows the same creature younger: a white paper, waiting. Paint him fearful and he learns fear; reason with him and he reasons. Your portrait is an accusation. Mine is a curriculum." },
+                        { speaker: "rousseau", text: "And both were painted indoors! Mine I sketched from the window - the subject before the academies got him: solitary, whole, pitying whatever suffers, comparing himself to no one. Every wrinkle you two recorded, civilization put there. You painted the frame and called it the face." },
+                        { speaker: "nietzsche", text: "Three finished portraits - how proud you are of the varnish! Mine I leave deliberately incomplete: man is the as-yet-undetermined animal, a sketch revising itself while you grind your pigments. Hang your certainties, gentlemen. Mine at least admits it is still wet." }
+                    ]
+                },
+                {
+                    theme: "The Sitter Speaks",
+                    exchanges: [
+                        { speaker: "locke", text: "Yet note what our disagreement proves. Four educated eyes, one species, no consensus - the sitter is either very various or very shy. My canvas at least explains the variety: different hands wrote on us." },
+                        { speaker: "hobbes", text: "Or the variety is costume, John, and the fear beneath is uniform. Strip any of your subjects - pupil, innocent, sketch - and maroon him one hungry winter, and my portrait walks in wearing his face. I have seen it happen to bishops." },
+                        { speaker: "rousseau", text: "What you saw, Thomas, was your patron's world confirming its own paint! Man shown wolves learns wolfing - your portrait TEACHES its subject; that is its horror. Hang mine in the schoolroom instead, and see what walks in twenty years hence." },
+                        { speaker: "nietzsche", text: "And there, Jean-Jacques, you betray the secret of all four easels: each of us paints the man his philosophy requires. The fear needs the wolf, the curriculum needs the paper, the indictment needs the exile - and I, yes, need the sketch. The portraits are self-portraits. They always were." }
                     ]
                 }
             ],
-            finale: "Fearful beasts, rational agents, corrupted innocents, potential Overmen - perhaps all at once.",
-            resolution: "Human nature may be precisely its openness - we become what we believe ourselves to be."
+            finale: "Four canvases turned to face the room - and in each frame, unmistakably, the painter.",
+            resolution: "No chord: the notes will not agree on a root, and the portraits will not agree on a face. The gallery's verdict - every theory of human nature is a confession. The species keeps its likeness unpainted."
         },
 
         'quartet_B_C_D_F': {
             philosophers: ["nietzsche", "hobbes", "locke", "voltaire"],
             title: "Reason on Trial",
             arendtAppears: false,
-            preamble: "Three defenders of reason meet their greatest critic.",
+            preamble: "Reason stands accused in a courtroom it designed, before judges it trained. The defense keeps citing the prosecution.",
             movements: [
                 {
-                    theme: "Can Reason Guide Us?",
+                    theme: "The Case for the Defense",
                     exchanges: [
-                        { speaker: "locke", text: "Reason reveals natural law. It is the candle God set up in us." },
-                        { speaker: "voltaire", text: "Reason demolishes superstition! It is our greatest weapon." },
-                        { speaker: "hobbes", text: "Reason requires enforcement. Without power, it's mere wind." },
-                        { speaker: "nietzsche", text: "Your Reason is another idol! I philosophize with a hammer - and your temples crumble." }
+                        { speaker: "locke", text: "I appear for the defendant. Reason is the candle the Lord set up in us - dim, I grant, but sufficient for our concerns: it found the laws of nature, the limits of kings, the grounds of toleration. Dim light, honestly used, beats brilliant darkness." },
+                        { speaker: "voltaire", text: "Co-counsel, entering exhibits: inoculation, Newton, the acquittal of Jean Calas - posthumous, gentlemen, but reason won him the verdict the Church denied him with a grave. My client's record is the only one in Europe improving by the decade." },
+                        { speaker: "hobbes", text: "The court should hear what the defendant does for a living. Reason is reckoning - a clerk, hired by the passions and paid by the appetite. A superb clerk! But in the war I watched him keep books for both armies with equal diligence. Character witness, gentlemen. Not judge." },
+                        { speaker: "nietzsche", text: "And I appear for the prosecution - reluctantly, the prosecution being also my client's invention. Whence this famous faith in reason, gentlemen? A moral demand: truth at any price. How very Christian, that pricing! Your candle, John, is a votive. I ask the court to note who lit it." }
+                    ]
+                },
+                {
+                    theme: "The Verdict Problem",
+                    exchanges: [
+                        { speaker: "voltaire", text: "The prosecution will now propose an alternative illumination. We are waiting, Friedrich. Instinct? Blood? The stomach? I have seen those courts in session - they meet at night, in mobs, and their verdicts wear pitch and feathers." },
+                        { speaker: "locke", text: "And note, Friedrich, that your indictment travels by syllogism - premise, evidence, conclusion, neatly filed. You reason splendidly against reason. The defendant thanks you for the retainer." },
+                        { speaker: "nietzsche", text: "Of course I use the clerk, John - he is the best clerk we have! I dispute his PROMOTION. Reason as servant of life: magnificent. Reason as owner - measuring, filing, embalming until nothing dances - that is the fraud on trial. Even my hammer, gentlemen, keeps excellent time." },
+                        { speaker: "hobbes", text: "Then the court has its finding: the defendant is guilty of impersonating a sovereign and indispensable as a minister. No one leaves the room, since the room is his. Sentence: supervised employment, in perpetuity. All parties to supply the supervision - and God help the parties." }
                     ]
                 }
             ],
-            finale: "Reason divine, reason militant, reason requiring force, reason demolished.",
-            resolution: "Perhaps reason is a tool, not a master - useful but not ultimate."
+            finale: "Court adjourns on unstable ground: the bench, the dock, and the gavel are all the defendant's handiwork.",
+            resolution: "B diminished - a chord with no floor, stacked entirely on itself. Reason judging reason finds no ground outside its own courtroom; it stands, if it stands, on use, not proof. Mind the step."
         },
 
         'quartet_B_C_D_G': {
             philosophers: ["nietzsche", "hobbes", "locke", "mill"],
             title: "The Individual and Power",
             arendtAppears: false,
-            preamble: "How should power and individuals relate? Four very different answers.",
+            preamble: "One person, and the power that surrounds him: sold, loaned, fenced, or seized? Four contracts on the table.",
             movements: [
                 {
-                    theme: "Individual vs. Power",
+                    theme: "The Terms on Offer",
                     exchanges: [
-                        { speaker: "hobbes", text: "Individuals surrender power to the sovereign for protection. That is the deal." },
-                        { speaker: "locke", text: "Individuals retain natural rights. Power exists only to protect them." },
-                        { speaker: "mill", text: "Power must leave individuals free to live as they choose, harming none." },
-                        { speaker: "nietzsche", text: "Power is for those strong enough to seize it! Rights are consolation prizes for the weak." }
+                        { speaker: "hobbes", text: "The commonwealth's offer, priced to survive scrutiny: the subject surrenders judgment on public things; the sovereign delivers a life not ended by neighbors. All liberties dangle from that clause. The small print is a casualty list." },
+                        { speaker: "locke", text: "Read the deed more carefully, Thomas: some articles were never ours to sell. Life, liberty, and estate travel with the person - power may be lent for their protection and recalled for their abuse. The subject is not a purchase. He is the landlord." },
+                        { speaker: "mill", text: "And may I extend the survey inward? The deed must also bind the neighbors, John - the majority, custom, the moral police of the parlor. Over himself, over his own body and mind, the individual is sovereign. That sentence has no exceptions clause, and I have spent a career declining to add one." },
+                        { speaker: "nietzsche", text: "Contracts, deeds, clauses - a NOTARY'S metaphysics! Gentlemen, power is not paperwork; it is appetite, gradient, ascent. Your individual is not power's counterparty - he is its instrument or its artist. The herd files claims. The strong file nothing." }
+                    ]
+                },
+                {
+                    theme: "The Enforcement Question",
+                    exchanges: [
+                        { speaker: "locke", text: "Then, Friedrich, a plain question from a plain notary: when your artist of power wants my orchard, what stands between us? Name it - or concede that your aristocracy of appetite is Thomas's state of nature with better prose." },
+                        { speaker: "nietzsche", text: "*delighted* Better prose is not nothing, John! But I concede more than you expect: the sovereign individual - the one entitled to make promises - is bred by long ages of exactly your dreary law. The cage came first; the bird is its escape. I honor the cage. From outside." },
+                        { speaker: "hobbes", text: "The bird will forgive me for noting where escaped birds winter. But mark what the German admits, gentlemen: even his free spirit is the sword's grandson. Every liberty in this room was minted in my treasury." },
+                        { speaker: "mill", text: "Minted, Thomas, yes - and a mint is not an owner. My accounting: power made the individual possible; the individual is now the only audit power receives. Neither may retire. 'Who yields?' stays open - kept open on purpose, I have come to believe, and we are the keeping." }
                     ]
                 }
             ],
-            finale: "Surrendered, retained, protected, seized - four relationships between individual and power.",
-            resolution: "Perhaps the question is not whether to limit power, but for whom and how."
+            finale: "Sword, deed, fence, and flight arranged around one small figure - who, inconveniently for all four theories, keeps moving.",
+            resolution: "Suspended: the fourth leans on the third and neither falls. Power makes persons possible; persons make power answerable - a settlement forever pending, renewed at each asking. The asking is the liberty."
         },
 
         'quartet_B_C_E_F': {
             philosophers: ["nietzsche", "hobbes", "rousseau", "voltaire"],
             title: "Civilization: Pro and Con",
             arendtAppears: false,
-            preamble: "Four judgments on civilization - none entirely favorable.",
+            preamble: "Motion before the house: that civilization has been worth the receipts. One vote for, two against, one loud abstention.",
             movements: [
                 {
-                    theme: "Is Civilization Worth It?",
+                    theme: "The Division",
                     exchanges: [
-                        { speaker: "hobbes", text: "Civilization saves us from chaos! Without it, life is nasty, brutish, short." },
-                        { speaker: "voltaire", text: "Civilization has promise, marred by superstition. Purify it with reason!" },
-                        { speaker: "rousseau", text: "Civilization corrupts! We traded natural freedom for gilded chains." },
-                        { speaker: "nietzsche", text: "Civilization domesticates! It breeds tame animals where there should be wild creators." }
+                        { speaker: "hobbes", text: "I move the motion, and briskly: without civilization - the sword, the covenant, the common power - your lives are solitary, poor, nasty, brutish, and short. Gentlemen, three of you are only alive to vote against it because it passed. Carried, I should think." },
+                        { speaker: "rousseau", text: "Against, with every fiber! Your motion counts what civilization saved and hides what it spent: pity, wholeness, the sweet equality of men who need nothing from each other. You did not rescue natural man, Thomas - you invented a drowning so you could invoice the plank." },
+                        { speaker: "voltaire", text: "For - conditionally, as I pay all my bills. Civilization gave us surgery without sermons, and Lisbon rebuilt while the priests were still explaining the earthquake. Its crimes are on file with me personally, gentlemen. I merely note the filing cabinet is ALSO civilization." },
+                        { speaker: "nietzsche", text: "I abstain - loudly. You are voting on a breeding program: civilization is the taming of the human animal, and taming CUTS. It carved conscience into us; I neither forgive that nor vote to undo it - the wound is where the music enters. Count me as the sound of the question." }
+                    ]
+                },
+                {
+                    theme: "The Recount",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Before the tally, a practical amendment: more of the complaint against civilization is printed on its own presses than anywhere else on earth. I move we keep the machine and change the operators. Quarterly." },
+                        { speaker: "rousseau", text: "And I move what none of you dares second: keep the machine, but let it remember the meadow it is built on! Teach the child before the citizen, the heart before the ledger - or your presses, Monsieur, will print nothing but better-argued chains." },
+                        { speaker: "hobbes", text: "The chair notes that both amendments presuppose the peace the motion provides, and rules - with the tedium of a man never refuted, merely resented - that the house may abuse civilization all it likes, PROVIDED the house stands. Order is the floor of this assembly, not one of its options." },
+                        { speaker: "nietzsche", text: "Then the abstention's commentary: a civilization that pays its own prosecutors, prints its own indictments, and breeds men who bite the hand that tamed them is not to be voted up or down. It is to be OVERCOME, gratefully. The house is a chrysalis. Preserving it is not the same as staying inside." }
                     ]
                 }
             ],
-            finale: "Civilization: necessity, project, corruption, or cage? Perhaps all at once.",
-            resolution: "We cannot go back to nature - but we need not accept civilization as it is."
+            finale: "The motion carries, fails, and dissolves, depending on the teller - and the house votes to remain in session indefinitely.",
+            resolution: "No chord - ayes, noes, and an abstention that outsings both. Civilization's true constitution: an assembly that survives by keeping its own worth an open question. The session is the yes."
         },
 
         'quartet_B_C_E_G': {
             philosophers: ["nietzsche", "hobbes", "rousseau", "mill"],
             title: "Order, Nature, Freedom, Happiness",
             arendtAppears: false,
-            preamble: "Four ultimate values in conflict - or perhaps in conversation.",
+            preamble: "Four men each guard one door of the good life - and discover the doors all open into the same house.",
             movements: [
                 {
-                    theme: "What Matters Most?",
+                    theme: "Four Doors",
                     exchanges: [
-                        { speaker: "hobbes", text: "Order! Without it, no rights, no freedom, no happiness - only chaos." },
-                        { speaker: "rousseau", text: "Nature! We were happy before civilization poisoned us with comparison and vanity." },
-                        { speaker: "mill", text: "Freedom! The right to pursue happiness in our own way, harming no others." },
-                        { speaker: "nietzsche", text: "Greatness! What do I care for your happiness? I want excellence, tragedy, heights!" }
+                        { speaker: "hobbes", text: "I keep the outer door, gentlemen: order. Not because it is noble - because everything noble is indoors. Your natures, freedoms, and felicities are house-guests of the peace; I merely ask that the guests stop insulting the walls." },
+                        { speaker: "rousseau", text: "And I keep the garden door, Thomas - the one your masons bricked over. Nature: the body that walks, the heart that pities before it calculates. A house sealed against its garden is not a dwelling. It is a specimen jar with rent." },
+                        { speaker: "mill", text: "The inner doors are mine, gentlemen - all of them, unlocked. Freedom: each resident to arrange his own room, read his own books, make his own instructive mistakes. A house is judged by whether one may shut a door from the inside and open it again from the same side." },
+                        { speaker: "nietzsche", text: "And I keep the staircase to the roof. Order, garden, unlocked rooms - excellent, a fine house for CONVALESCENTS. But some resident will always climb past the last banister, to build in the weather. Lock the roof, gentlemen, and your good house becomes a good kennel." }
+                    ]
+                },
+                {
+                    theme: "The House Tour",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Let us test each other's doors, then. Thomas, I have seen your outer door from the wrong side - the poor man's side, where 'order' reads 'keep out.' A peace that only property enjoys is a garden wall, not a wall against the wolf." },
+                        { speaker: "hobbes", text: "And I have watched your garden door swing in a civil war, Jean-Jacques - it opens onto the meadow right up until the harvest fails, and then onto my chapter thirteen. But I grant the wall wants windows, or the tenants hang themselves indoors. Peace unenjoyed is unrentable." },
+                        { speaker: "mill", text: "Then note what is happening, gentlemen: each door, defended alone, becomes a wall; opened to the others, a passage. My unlocked rooms need Thomas's gate, Jean-Jacques's garden air, and - I say this with some astonishment - Friedrich's roof access. Eccentricity requires a height to be eccentric toward." },
+                        { speaker: "nietzsche", text: "And the roof, I confess between us, requires the house - I have tried building in pure weather; one gets aphorisms and pneumonia. Very well, John Stuart: a guarded gate, a wild garden, no interior locks, an open roof. I would not live there forever. I would recommend it to everyone I love." }
                     ]
                 }
             ],
-            finale: "Order, nature, freedom, greatness - perhaps we need all, in different proportions.",
-            resolution: "The good life may require elements each philosopher feared to include."
+            finale: "Four doorkeepers stand in one hallway, keys exchanged - the house, briefly, at peace with its own architecture.",
+            resolution: "C major seventh: real accord, one sweet tone left ringing. The good life needs all four doors - and the seventh is the roof door, ajar, through which somebody is always climbing toward more than the house can hold."
         },
 
         'quartet_B_C_F_G': {
             philosophers: ["nietzsche", "hobbes", "voltaire", "mill"],
             title: "Authority and Its Critics",
             arendtAppears: false,
-            preamble: "The defender of absolute authority meets three very different critics.",
+            preamble: "Authority takes questions from the floor: the satirist, the liberal, the immoralist - and its own counsel, billing by the hour.",
             movements: [
                 {
-                    theme: "Is Authority Necessary?",
+                    theme: "Questions from the Floor",
                     exchanges: [
-                        { speaker: "hobbes", text: "Absolute authority is the only alternative to absolute chaos!" },
-                        { speaker: "voltaire", text: "Authority that cannot withstand mockery deserves none. Let us laugh!" },
-                        { speaker: "mill", text: "Limited authority only - enough to prevent harm, no more." },
-                        { speaker: "nietzsche", text: "The strong need no authority over them. Only the herd requires shepherds." }
+                        { speaker: "hobbes", text: "I will represent authority, since none of you will and someone must. Its case is one sentence long: covenants without the sword are but words. Everything you three do for a living - mocking, dissenting, transvaluing - is done inside a peace someone armed. Questions." },
+                        { speaker: "voltaire", text: "One, from the back row of the Bastille, where I researched. If authority exists to keep the peace, why does it keep, in my experience, mostly its own secrets? An institution that cannot survive a pamphlet was never load-bearing, Thomas. It was scenery with a garrison." },
+                        { speaker: "mill", text: "A supplementary, if I may. Grant the sword, Thomas - grant every word of your chapter seventeen. My question is narrower and, forgive me, sharper: by what right does the peace extend past my neighbor's safety into my neighbor's OPINIONS? Authority that answers 'habit' has stopped being government and become weather." },
+                        { speaker: "nietzsche", text: "And my question is for the questioners! You bargain with authority like tenants disputing rent. I ask where the LANDLORD came from. All authority is congealed obedience - a command that outlived its commander and calcified into a right. I propose we check, now and then, whether anyone is still upstairs." }
+                    ]
+                },
+                {
+                    theme: "Authority Replies",
+                    exchanges: [
+                        { speaker: "hobbes", text: "Authority thanks the gentlemen. To the satirist: scenery with a garrison has kept more men alive than sincerity without one. To the economist of harm: the line you draw around opinion is drawn in ink my sword supplies. To the German: someone is always upstairs, sir. When you cannot name him, he is quieter." },
+                        { speaker: "voltaire", text: "Then let us keep him audible! That is my entire politics: authority endures mockery or it deserves none. I have buried two kings rhetorically and note that France ran on regardless - the office survived the joke. Whatever survives the joke may stay." },
+                        { speaker: "mill", text: "And whatever survives contradiction, Monsieur - my amendment stands. Authority is a means, tested daily against the one question it cannot answer for itself: what are you FOR this morning? The moment it answers 'for being obeyed,' the court adjourns to the streets." },
+                        { speaker: "nietzsche", text: "So the terms emerge, and how comically modest: authority may remain, PROVISIONALLY - mocked by Voltaire, audited by Mill, garrisoned by Hobbes, and inspected in the attic by me. An eternal probation! Gentlemen, we have not abolished the master. We have condemned him to interviews." }
                     ]
                 }
             ],
-            finale: "Authority defended, mocked, limited, and transcended - the eternal debate.",
-            resolution: "Perhaps different people need different relationships to authority."
+            finale: "Authority remains standing - hat in hand, contract unsigned, probation renewed until further notice.",
+            resolution: "Suspended: obedience withheld from resolution. Authority's tenure is never granted, only extended - and the extension hearings, noisy and perpetual, are what a free people sounds like."
         },
 
         'quartet_B_D_E_F': {
             philosophers: ["nietzsche", "locke", "rousseau", "voltaire"],
             title: "The Self and Its Masks",
             arendtAppears: false,
-            preamble: "Four views on authenticity - whether the 'true self' exists and how to find it.",
+            preamble: "Four philosophers go looking for the true self. The masks come off, one by one - onto other masks.",
             movements: [
                 {
-                    theme: "Who Are We Really?",
+                    theme: "The Unmasking",
                     exchanges: [
-                        { speaker: "locke", text: "We are continuous consciousness - memory and reason define the self." },
-                        { speaker: "rousseau", text: "The true self lies beneath social masks. Strip away artifice and find nature." },
-                        { speaker: "voltaire", text: "The self is what it does and says. Judge by actions, not hidden essences." },
-                        { speaker: "nietzsche", text: "There is no 'true self' to find - only one to CREATE. Become who you are!" }
+                        { speaker: "locke", text: "Let us proceed carefully - identity is my subject, and it is slipperier than it looks. The self is not the body, gentlemen, nor the soul-substance: it is consciousness stitched to memory. I am whoever can remember being me. The prince waking in the cobbler is the prince still." },
+                        { speaker: "rousseau", text: "Cold, John, cold - a filing system with a pulse! I know the self another way: from within, as feeling. Beneath the wig, the salon smile, the OPINIONS - a warmth that says I. I spent twelve books confessing mine, every shameful ounce, precisely because no other witness can reach it." },
+                        { speaker: "voltaire", text: "Twelve books - such modest packaging. I distrust interiors on principle: too many men discover, within, exactly the self their audience was buying. Show me what a man DOES - whom he feeds, what he signs, when he flinches. The rest is novelization." },
+                        { speaker: "nietzsche", text: "Now watch them vanish, gentlemen! John's rememberer - who DOES the remembering? Jean-Jacques's warm little I - a parliament of drives wearing one name for convenience. Monsieur's public record - masks judging masks. There is no doer behind the deed. Peel the onion and weep at what you do not find." }
+                    ]
+                },
+                {
+                    theme: "What Wears the Masks?",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then what wept, Friedrich, when I set down in the Confessions the children I gave away? A 'parliament of drives'? Something in me has never stopped paying that page. Call it fiction and you have not found the truth about the self - you have found an anesthetic. I decline it." },
+                        { speaker: "locke", text: "And I decline the vertigo, on procedural grounds. Friedrich, when you deny the doer, who signs the denial? Some continuity carried your argument from its first clause to its last - memory, gentlemen, mine again. The onion objection peels every theory and leaves the peeler standing." },
+                        { speaker: "voltaire", text: "An experiment instead. I have been Arouet, prisoner, courtier, gardener, and 'Voltaire,' my own invention. Yet SOMETHING kept the accounts - laughed at the same cruelties, flinched at the same wheel. Perhaps the self is not behind the masks but in the style of their succession. The handwriting, not the signature." },
+                        { speaker: "nietzsche", text: "*softly, the organ barely breathing* Monsieur, you say my sentence better than I do: one thing is needful - to give style to one's character. No doer behind the deed, then, but perhaps a dancer in it. Only do not ask the dance to hold still for its portrait - that error is all four of ours. And the floor is still moving." }
                     ]
                 }
             ],
-            finale: "Remembered, uncovered, performed, created - the self wears many masks, including 'authenticity.'",
-            resolution: "Perhaps the question 'who am I really?' is less important than 'who will I become?'"
+            finale: "The last mask comes away in their hands - warm, still smiling, and facing both directions.",
+            resolution: "A diminished chord: every note leans on a neighbor, and there is no floor. The self finds no ground beneath its masks - only the style of their wearing. The dance holds; the dancer is the dance's rumor."
         },
 
         'quartet_B_D_E_G': {
             philosophers: ["nietzsche", "locke", "rousseau", "mill"],
             title: "Freedom: Four Dimensions",
             arendtAppears: false,
-            preamble: "Four visions of what it means to be free.",
+            preamble: "Freedom measured four ways - fenced, self-legislated, unsupervised, self-mastered - and none of the rulers agree.",
             movements: [
                 {
-                    theme: "What Is Freedom?",
+                    theme: "The Measurements",
                     exchanges: [
-                        { speaker: "locke", text: "Freedom is security in natural rights - life, liberty, property protected by law." },
-                        { speaker: "rousseau", text: "Freedom is obedience to laws we give ourselves - the general will liberates." },
-                        { speaker: "mill", text: "Freedom is space to live as we choose, experiment, and grow - the harm principle." },
-                        { speaker: "nietzsche", text: "Freedom is self-mastery and value-creation. External liberty means nothing without inner power." }
+                        { speaker: "locke", text: "Begin with the measurable, gentlemen: freedom is a boundary honored. My life, liberty, and estate under standing law - not license, LAW; where there is no law, there is no freedom. The fence does not diminish the field. The fence is why it is mine to plant." },
+                        { speaker: "rousseau", text: "Fenced freedom, John, is freedom for whatever the fence enclosed first! I measure otherwise: a man is free when he obeys no will but one he helped to make. Not the absence of law - the AUTHORSHIP of it. Your field-holder is free; the man who trims his hedges votes nowhere and obeys everything." },
+                        { speaker: "mill", text: "I would carry the survey past the statute book. A man may be enfranchised, John's fences in order, Jean-Jacques's assembly attended - and still unfree at his own dinner table, policed by the raised eyebrows of his relations. My measure is homelier: may he live as seems good to himself, without asking the room?" },
+                        { speaker: "nietzsche", text: "Three EXTERNAL rulers, laid against a door that opens inward. Fences, franchises, tolerant relations - and behind the door, a man who obeys his appetites like a valet and calls the service 'himself.' My measure: what can he COMMAND in his own house? Freedom is self-overcoming, or it is upholstery." }
+                    ]
+                },
+                {
+                    theme: "The Missing Dimension",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then hear the grief under my arithmetic: I measured citizen-freedom because I never possessed the other kind. Dependent on patrons and applause, I wrote the Social Contract in other men's guest houses. The free republic was my prosthesis. Friedrich is not wrong about the inner house. I could not afford it." },
+                        { speaker: "locke", text: "An honest entry, Jean-Jacques - then mine: my fences have sheltered masters as readily as men. I wrote a proviso, enough and as good for others, and lived on investments I did not inspect closely. A boundary honored is only as clean as what it encloses. Law is freedom's grammar. Not, I concede, its poetry." },
+                        { speaker: "mill", text: "Then I will enter the third omission. My harm principle guards the door and says nothing of whether anyone knocks. Liberty gave me space; it was Harriet who made the space inhabited. A freedom of uninterrupted solitude, gentlemen, I have tried. It is called being left alone, and it is not the same thing." },
+                        { speaker: "nietzsche", text: "And mine: I preached self-mastery from rented rooms, mastered migraines, and commanded a household of one. The free spirit requires friends to be free AMONG - my letters were all posted to the future. Four freedoms, each bought in the others' coin. The ledger does not balance. It rhymes." }
                     ]
                 }
             ],
-            finale: "Security, self-legislation, non-interference, self-creation - four freedoms, four projects.",
-            resolution: "Perhaps complete freedom requires all four dimensions working together."
+            finale: "Four measures laid side by side in the lamplight - none sufficient, none retracted, all four signed.",
+            resolution: "E minor seventh - freedom in the wistful key. Fence, franchise, open door, mastered house: each man built the dimension he lacked most. The chord holds all four, tenderly, and resolves into none of them."
         },
 
         'quartet_B_D_F_G': {
             philosophers: ["nietzsche", "locke", "voltaire", "mill"],
             title: "The Liberal Tradition and Its Critic",
             arendtAppears: false,
-            preamble: "Three architects of liberalism meet their great antagonist.",
+            preamble: "Three architects of liberalism, one demolition consultant - and a chord that cannot stay where it is.",
             movements: [
                 {
-                    theme: "Is Liberalism Enough?",
+                    theme: "The Tradition States Its Case",
                     exchanges: [
-                        { speaker: "locke", text: "Natural rights, limited government, consent - the foundation of free society." },
-                        { speaker: "voltaire", text: "Free thought, tolerance, critique of authority - the engine of progress." },
-                        { speaker: "mill", text: "Individual liberty, the harm principle, experiments in living - human flourishing." },
-                        { speaker: "nietzsche", text: "Your liberalism produces the last man - comfortable, mediocre, incapable of greatness!" }
+                        { speaker: "locke", text: "The foundation, gentlemen, since I poured it: government by consent, toleration by right, property by labor. Modest materials - but observe what stands on them: every parliament that outlived its king." },
+                        { speaker: "voltaire", text: "And I supplied the ventilation, John - without free air the finest foundation grows mold. Écrasez l'infâme was pest control, nothing loftier. A liberal order is one where the fool who calls me a fool tonight prints it tomorrow, and we dine on Thursday." },
+                        { speaker: "mill", text: "And I, arriving late, wrote the maintenance manual. Consent decays into custom, toleration into indifference - liberty must be EXERCISED, gentlemen, like a limb. Hence my whole doctrine in one line: the worth of a state, in the long run, is the worth of the individuals composing it." },
+                        { speaker: "nietzsche", text: "*a single organ note, held* How sturdy. How maintained. And WHOM does it produce? I have seen him - the last man, who blinks. 'We have invented happiness,' he says, and blinks. No chaos left in him, no star to give birth to. Your tradition does not fail, gentlemen. It SUCCEEDS. That is my indictment." }
+                    ]
+                },
+                {
+                    theme: "The Chord Demands",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Then improve our tenant, Friedrich, but touch the house and I recall the Bastille's interior décor. Your higher man has historically arrived on horseback, requisitioning." },
+                        { speaker: "locke", text: "Yet mark, Monsieur - we cannot simply dismiss him. My consent presumes men worth consulting; a consenting herd is Friedrich's point wearing my vocabulary. The critic has found a room I left unbuilt: what the free man is FOR." },
+                        { speaker: "mill", text: "That room was my nightmare first, Friedrich - I wrote it as the despotism of custom, mankind ceasing to be progressive from sheer comfort. So build WITH us: liberty as the greenhouse of the excellence you demand. Genius needs an atmosphere of freedom - your Overman suffocates in barracks." },
+                        { speaker: "nietzsche", text: "And there, John Stuart, you almost seduce me - the one Englishman I would spare! Keep your greenhouse, then. But know what you have conceded: liberalism cannot rest in itself; it is a BRIDGE or it is a barn. Your tradition survives only leaning toward what exceeds it. Lean, gentlemen. The chord is already leaning." }
                     ]
                 }
             ],
-            finale: "Liberalism defended on three fronts, attacked on one - but perhaps strengthened by the challenge.",
-            resolution: "Perhaps liberalism needs its critics to avoid the comfortable mediocrity Nietzsche fears."
+            finale: "The dominant seventh hangs, aching for a tonic no one in the room can supply alone - and everyone hears where it must go.",
+            resolution: "A dominant seventh: the chord that cannot stay, only lead. Liberalism resolved and satisfied is the last man's lullaby; kept leaning toward an excellence it cannot decree, it remains music. The ache is load-bearing."
         },
 
         'quartet_B_E_F_G': {
             philosophers: ["nietzsche", "rousseau", "voltaire", "mill"],
             title: "Culture and Critique",
             arendtAppears: false,
-            preamble: "Four cultural critics - each dissatisfied with their world in different ways.",
+            preamble: "Four men bite the hand that taught them to write - and take careful notes on each other's teeth.",
             movements: [
                 {
-                    theme: "What's Wrong With Us?",
+                    theme: "The Reports",
                     exchanges: [
-                        { speaker: "voltaire", text: "Superstition and intolerance! We cling to absurd beliefs and persecute those who question." },
-                        { speaker: "rousseau", text: "Inauthenticity and inequality! We perform for each other instead of living truly." },
-                        { speaker: "mill", text: "Conformity and tyranny of majority! We crush eccentricity and punish difference." },
-                        { speaker: "nietzsche", text: "Weakness and ressentiment! We call our failures virtues and drag down the exceptional." }
+                        { speaker: "voltaire", text: "My report is brief, gentlemen, and profitable: our culture believes absurdities, and therefore commits atrocities - I have traced the supply chain personally. Superstition upstream, Saint Bartholomew downstream. The correction is also brief: laughter, applied at the source, daily." },
+                        { speaker: "rousseau", text: "Mine runs longer, Monsieur, because the disease does. I arrived in Paris and watched a civilization perform itself: wit without warmth, friendship by subscription, men so polished no one could find them. Your laughter is not upstream of that - it IS that. The atrocity begins where sincerity dies." },
+                        { speaker: "mill", text: "My district reports a quieter malady: nothing so vivid as massacre or masquerade - merely conformity, settling like coal dust. Opinions worn like hats, lives lived as apologies. Something worse than your diseases, gentlemen, because voluntary: persons shrinking into 'one does' and 'one does not.'" },
+                        { speaker: "nietzsche", text: "And my report subsumes all three. Cruelty, masquerade, coal dust - symptoms, gentlemen, of one condition: ressentiment. A culture that could not have what is noble redefined nobility as a disease, then prescribed itself as the cure. I have identified the patient - and I am ALSO the fever chart." }
+                    ]
+                },
+                {
+                    theme: "The Critics Examined",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then let us examine the examiners, since Friedrich volunteers. Every line I wrote against society was written FOR its applause - I denounced letters in a prize essay and wept over my own reviews. The critic of performance, performing. I say it before Voltaire can." },
+                        { speaker: "voltaire", text: "Too late, Jean-Jacques - I have said it for twenty years, and charged less. But turnabout: I mocked fanaticism from a château staffed by its beneficiaries; I ridiculed power and banked its pensions. Culture pays its critics in the very coin they audit. There is my report's missing appendix." },
+                        { speaker: "mill", text: "Mine as well, gentlemen: I indicted conformity in prose so scrupulously balanced that Parliament mistook it for agreement. The critic of custom, punctual to a fault. And yet - here is the strange comfort - our compromised reports were READ. The culture keeps its accusers on salary. Why?" },
+                        { speaker: "nietzsche", text: "Because, John Stuart, a culture is the animal that needs its own bite! A people that cannot digest its critics is already a corpse in regalia. We are not the culture's enemies; we are its metabolism. It made us sharp, we keep it living - and neither party will admit the arrangement. Except, apparently, tonight." }
                     ]
                 }
             ],
-            finale: "Superstitious, inauthentic, conformist, resentful - four diagnoses of cultural disease.",
-            resolution: "Perhaps all four diseases are symptoms of the same underlying condition."
+            finale: "Four reports filed against the culture - which binds them in leather, shelves them with honors, and grows.",
+            resolution: "E minor, the critics' key: wistful, filial, unresolved into blame. They flayed the culture that fed them, and the flaying fed it. Critique is how a civilization loves itself with a straight face."
         },
 
         'quartet_C_D_E_G': {
             philosophers: ["hobbes", "locke", "rousseau", "mill"],
             title: "The Social Contract Evolved",
             arendtAppears: false,
-            preamble: "The social contract tradition from its origins through its refinement.",
+            preamble: "Why do we stay together? Fear, trust, regret, and hope compare leases on the same crowded house.",
             movements: [
                 {
-                    theme: "Why Do We Live Together?",
+                    theme: "Why We Stay",
                     exchanges: [
-                        { speaker: "hobbes", text: "Fear drives us together. Without the sovereign, life is war." },
-                        { speaker: "locke", text: "Reason brings us together. We recognize mutual advantage in cooperation." },
-                        { speaker: "rousseau", text: "Corruption brought us together - and chains us still." },
-                        { speaker: "mill", text: "We live together to flourish - society enables what isolation prevents." }
+                        { speaker: "hobbes", text: "The original lease, gentlemen, in my hand: we stay because outside is worse. Fear is an honest landlord - collects on time, never flatters. Every clause since has been renovation; mine is the roof." },
+                        { speaker: "locke", text: "A roof, Thomas - but men do not live in roofs. My clause added the reason anyone signs willingly: the house protects what each brought to it - his labor, his conscience, his say in the household rules. Fear herds men into caves. Trust builds streets." },
+                        { speaker: "rousseau", text: "And my clause is the one nobody wanted notarized: we stay because we are RUINED for solitude - softened, entangled, grown into one another like roots under a shared wall. I signed under protest and weep at renewals. But I signed. The heart is a co-signatory." },
+                        { speaker: "mill", text: "Then permit the late amendment, drafted after your centuries of tenancy: we stay for what only the crowded house makes possible - the collision of minds, the division of labors and of sympathies, the fact that no one discovers who he is in an empty room. We stay, in short, because leaving would be smaller." }
+                    ]
+                },
+                {
+                    theme: "The Renewal",
+                    exchanges: [
+                        { speaker: "locke", text: "Then observe what we hold, Thomas: four different signatures, one standing house. And the miracle you never priced - the lease has been AMENDED for three centuries without burning the building. That was my wager against you, and I believe I have won it slowly." },
+                        { speaker: "hobbes", text: "Won it under a roof that never once blew off - grant the roof its dull victory. But I concede this much; enter it in the minutes: I built for tenants who would merely refrain from murder. They have instead put up bookshelves. The house exceeded its architect. Buildings do." },
+                        { speaker: "rousseau", text: "Then let an old tenant say it plainly, since the roof and the fences have made their peace: what began as shelter has become - I use the word carefully, gentlemen - a HOME. Not Eden; the garden is lost, and I have stopped digging for the gate. But company in exile, honestly kept, is no small clause." },
+                        { speaker: "mill", text: "Then let the amendment stand as our accord: the contract is not a document but a practice - renewed each time a tenant is heard, revised each time one dissents, and roomier, we may hope, with every generation of signatures. I move we adopt it. Seeing four hands, gentlemen - carried." }
                     ]
                 }
             ],
-            finale: "Fear, reason, corruption, flourishing - four stories about the same arrangement.",
-            resolution: "Perhaps society is all of these - our protection, our opportunity, our prison, and our garden."
+            finale: "Four signatures on one renewing lease - fear's roof, trust's walls, the heart's hearth, and a door that opens outward.",
+            resolution: "C major with an added ninth: genuine accord, plus one bright tone of the not-yet. They stay - fear, trust, love, and hope co-signing - and the added note is next year's tenant, already expected."
         },
 
         'quartet_C_D_F_G': {
             philosophers: ["hobbes", "locke", "voltaire", "mill"],
             title: "The Making of the Modern State",
             arendtAppears: false,
-            preamble: "Four thinkers who shaped how we think about government.",
+            preamble: "Order, rights, light, and restraint: the modern state promises all four. Its draftsmen check the arithmetic.",
             movements: [
                 {
-                    theme: "What Should Government Do?",
+                    theme: "The Promises",
                     exchanges: [
-                        { speaker: "hobbes", text: "Maintain order! Everything else depends on security from violence." },
-                        { speaker: "locke", text: "Protect rights! Life, liberty, property - nothing more, nothing less." },
-                        { speaker: "voltaire", text: "Enable progress! Support reason, crush superstition, tolerate difference." },
-                        { speaker: "mill", text: "Maximize liberty! Prevent harm, then leave individuals alone to flourish." }
+                        { speaker: "hobbes", text: "The first promise is mine and remains the mortgage on all others: protection. A state that cannot keep its subjects alive keeps no other appointments. Everything on your agendas, gentlemen, is scheduled inside my peace." },
+                        { speaker: "locke", text: "The second promise limits the first, Thomas, or the first devours the calendar: protection OF something - life, liberty, estate - and by consent. A state that guards its subjects as a farmer guards cattle has kept your promise and broken mine." },
+                        { speaker: "voltaire", text: "The third promise is candor, gentlemen - mine by adverse possession, no minister having claimed it. The modern state operates in daylight or it operates a dungeon with stationery. Publish the budgets, the trials, the salaries; a government embarrassed by arithmetic is confessing." },
+                        { speaker: "mill", text: "And the fourth promise is restraint - the strangest of the four, being a promise NOT to act. Past the prevention of harm, the state's help is a trespass with good references. I ask of every bureau what I ask of every benefactor: did anyone ring for you?" }
+                    ]
+                },
+                {
+                    theme: "The Arithmetic",
+                    exchanges: [
+                        { speaker: "voltaire", text: "Now audit the interactions, for the promises dine at each other's expense. Thomas's protection, fully funded, buys my daylight a curfew. Every clerk of order I have met considers candor a security risk - usually his own." },
+                        { speaker: "locke", text: "And restraint against protection, Monsieur - the oldest crossfire. Emergencies enlarge the first promise and suspend the other three; I have watched trustees discover the house is easiest to guard with the household confined to it. Hence my remedy of last resort, which Thomas will now denounce." },
+                        { speaker: "hobbes", text: "I will, and briefly: your remedy dissolves the government whenever the governed feel dissolved. Yet enter mine in the audit: a protection never questioned becomes a protection racket. The sword, unwatched, invoices whom it pleases. I said men need a common power. I never said the power needed no arithmetic." },
+                        { speaker: "mill", text: "Then the sum, gentlemen, and it will not total: four promises, each true, each unlimited only at the others' expense. The modern state is not a solved equation but a standing negotiation - order against right, light against secrecy, help against trespass - and its citizens are the arithmetic, done daily or done wrong." }
                     ]
                 }
             ],
-            finale: "Order, rights, progress, liberty - the modern state promises all four.",
-            resolution: "The question is whether any state can deliver all four - and what happens when they conflict."
+            finale: "Four promises pinned to one charter, pulling four directions - the document holds precisely because the tension does.",
+            resolution: "Suspended - the chord of pending business. The modern state is never finished being founded: its four promises balance only in motion, and they stay honest exactly as long as the audit stays open."
         },
 
         'quartet_C_E_F_G': {
             philosophers: ["hobbes", "rousseau", "voltaire", "mill"],
             title: "Security, Nature, Reason, Freedom",
             arendtAppears: false,
-            preamble: "Four fundamental values - each defended as primary, each challenged by the others.",
+            preamble: "Four first principles, each claiming the downbeat. The measure begins anyway.",
             movements: [
                 {
-                    theme: "What Comes First?",
+                    theme: "The Claims of Priority",
                     exchanges: [
-                        { speaker: "hobbes", text: "Security first! Without it, no nature, reason, or freedom survives." },
-                        { speaker: "rousseau", text: "Nature first! Your 'security' is a cage; reason and freedom corrupt us." },
-                        { speaker: "voltaire", text: "Reason first! It demolishes superstition and shows the way to all else." },
-                        { speaker: "mill", text: "Freedom first! Security, nature, and reason serve human flourishing, not vice versa." }
+                        { speaker: "hobbes", text: "Security first, gentlemen, by the logic of prerequisites: the dead hold no principles. Before your nature walks, your reason publishes, or your freedom experiments, someone must guarantee the walker, the press, and the laboratory a tomorrow. I am not first by merit. I am first by clock." },
+                        { speaker: "rousseau", text: "The clock lies, Thomas - nature was first by BIRTH. Before your gates and guarantees there was the body that needed neither: sound, self-sufficient, pitying. Security of what, if the thing secured is already deformed? You bolt the door of a house whose tenant died in the fitting rooms." },
+                        { speaker: "voltaire", text: "Chronology twice over, gentlemen, and both irrelevant - the question is not what came first but what CORRECTS the others. That is reason. Observe: Thomas, your security, unexamined, garrisons itself; Jean-Jacques, your nature is a memoir. Reason is the one principle here that can audit the table." },
+                        { speaker: "mill", text: "And yet, Monsieur, an audit needs a client. Security for whom, nature toward what, reason in whose service? Freedom is my candidate - not as eldest but as PURPOSE. The others are scaffolding, and scaffolding that outlives its building is called a cage. I am content to be last, gentlemen. Ends usually are." }
+                    ]
+                },
+                {
+                    theme: "The Downbeat That Never Comes",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then hear what your orderings do to each other in practice. John Stuart, I have seen your 'purpose' from below: freedom crowning a man too hungry to use it is a paper hat. Until the body and the heart are restored, your end arrives at an empty address." },
+                        { speaker: "voltaire", text: "And I have seen YOUR restoration prescribed, Jean-Jacques - by men who decided what nature intended and enforced the intention. Every principle at this table, granted the downbeat, conducts the rest at gunpoint. Yes, even mine. Reason unchecked becomes a tribunal. I have watched it powder its wig." },
+                        { speaker: "hobbes", text: "Then note the curiosity, gentlemen: each principle is poison as sovereign and medicine as minister. My security serves; enthroned, it embalms. The truth is disagreeable to all four of us equally - the cabinet governs, and the crown stays empty." },
+                        { speaker: "mill", text: "An empty crown, Thomas - you of all men proposing it! Then let the measure begin without a downbeat: security keeping watch, nature keeping conscience, reason keeping accounts, freedom keeping the destination - and each keeping, above all, the others off the throne. It is not harmony, gentlemen. It may be government." }
                     ]
                 }
             ],
-            finale: "Security, nature, reason, freedom - each claims priority, each depends on the others.",
-            resolution: "Perhaps the question is not 'which first?' but 'how together?'"
+            finale: "Four principles circle an empty throne, each guarding it - from the other three, and from itself.",
+            resolution: "Suspended: no principle takes the downbeat, and the music runs on the waiting. First things refuse to come first - a polity is four claims held in mid-air, and the holding, sustained, is the state."
         }
     }
 };
