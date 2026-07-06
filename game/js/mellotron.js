@@ -30,12 +30,12 @@ const Mellotron = {
         startNote: 48, // C3 in MIDI
     },
 
-    // Wood and aesthetic colors
+    // Wood and aesthetic colors — deeper shadows for the dark stage
     colors: {
-        woodDark: '#4A3728',
-        woodMid: '#6B5344',
-        woodLight: '#8B7355',
-        woodHighlight: '#A08060',
+        woodDark: '#3E2D20',
+        woodMid: '#5E4836',
+        woodLight: '#7E644A',
+        woodHighlight: '#96785C',
         cream: '#F5F0E1',
         ivory: '#FFFFF0',
         ivoryPressed: '#E8E0C8',
@@ -43,7 +43,8 @@ const Mellotron = {
         ebonyPressed: '#333333',
         gold: '#D4A574',
         goldDark: '#B8864A',
-        shadow: '#2C2C2C',
+        shadow: '#241A12',
+        rimLight: 'rgba(248, 244, 235, 0.18)',
         glow: 'rgba(212, 165, 116, 0.6)',
     },
 
@@ -266,9 +267,9 @@ const Mellotron = {
         this.canvas.addEventListener('touchend', (e) => this.handleTouchEnd(e));
         this.canvas.addEventListener('touchmove', (e) => this.handleTouchMove(e), { passive: false });
 
-        // Keyboard events (computer keyboard to mellotron mapping)
+        // Keyboard events (computer keyboard to mellotron mapping).
+        // Keys latch on keydown, same as clicking — press again to lift.
         document.addEventListener('keydown', (e) => this.handleKeyDown(e));
-        document.addEventListener('keyup', (e) => this.handleKeyUp(e));
     },
 
     /**
@@ -411,28 +412,13 @@ const Mellotron = {
         const keyIndex = keyMap[e.key.toLowerCase()];
         if (keyIndex !== undefined && keyIndex < this.keys.length) {
             const key = this.keys.find(k => k.index === keyIndex);
-            if (key && !this.pressedKeys.has(key.index)) {
-                this.pressKey(key);
-            }
-        }
-    },
-
-    /**
-     * Handle keyboard key up
-     */
-    handleKeyUp(e) {
-        const keyMap = {
-            'z': 0, 'x': 2, 'c': 4, 'v': 5, 'b': 7, 'n': 9, 'm': 11, ',': 12,
-            's': 1, 'd': 3, 'g': 6, 'h': 8, 'j': 10, 'l': 13,
-            'q': 12, 'w': 14, 'e': 16, 'r': 17, 't': 19, 'y': 21, 'u': 23, 'i': 24,
-            '2': 13, '3': 15, '5': 18, '6': 20, '7': 22, '9': 25
-        };
-
-        const keyIndex = keyMap[e.key.toLowerCase()];
-        if (keyIndex !== undefined) {
-            const key = this.keys.find(k => k.index === keyIndex);
             if (key) {
-                this.releaseKey(key);
+                // Toggle-latch, same as mouse/touch
+                if (key.pressed) {
+                    this.releaseKey(key);
+                } else {
+                    this.pressKey(key);
+                }
             }
         }
     },
@@ -541,6 +527,14 @@ const Mellotron = {
         ctx.beginPath();
         ctx.roundRect(10, 10, width - 20, height - 20, 15);
         ctx.fill();
+
+        // Rim light: the stage light catching the top edge of the case
+        ctx.strokeStyle = this.colors.rimLight;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(26, 11);
+        ctx.lineTo(width - 26, 11);
+        ctx.stroke();
 
         // Top panel (where tape mechanisms would be)
         const topGradient = ctx.createLinearGradient(0, 20, 0, 160);
@@ -715,6 +709,13 @@ const Mellotron = {
     drawDecorations() {
         const ctx = this.ctx;
         const { width, height } = this.config;
+
+        // Key-bed shadow: the case overhang darkens the tops of the keys
+        const bedShadow = ctx.createLinearGradient(0, this.config.keyboardY, 0, this.config.keyboardY + 14);
+        bedShadow.addColorStop(0, 'rgba(0, 0, 0, 0.4)');
+        bedShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = bedShadow;
+        ctx.fillRect(28, this.config.keyboardY, width - 56, 14);
 
         // Tape reel indicators (decorative circles)
         const reelY = 70;

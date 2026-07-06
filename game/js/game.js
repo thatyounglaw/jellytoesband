@@ -949,10 +949,11 @@ const Game = {
 
             const percentage = Math.min(100, value);
             const color = philosopher.color || '#D4A574';
+            const shortName = philosopher.name.split(' ').pop();
 
             html += `
                 <div class="resonance-bar-container">
-                    <div class="resonance-bar-label">${philosopher.name}</div>
+                    <div class="resonance-bar-label">${shortName}</div>
                     <div class="resonance-bar-track">
                         <div class="resonance-bar-fill" style="width: ${percentage}%; background: ${color};"></div>
                     </div>
