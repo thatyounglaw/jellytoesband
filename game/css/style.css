@@ -518,6 +518,19 @@ body {
     50% { filter: drop-shadow(0 0 44px var(--ghost-glow, var(--ghost-blue))); }
 }
 
+/* Whoever is speaking steps into the light */
+.philosopher-slot.speaking {
+    transform: translateY(-4px) scale(1.06);
+}
+
+.philosopher-slot.speaking .philosopher-portrait {
+    filter: drop-shadow(0 0 40px var(--ghost-glow, var(--ghost-blue)));
+}
+
+.philosopher-slot:not(.speaking).visible {
+    opacity: 0.72;
+}
+
 /* Philosopher-specific glow colors */
 .philosopher-portrait.hobbes { --ghost-glow: var(--ghost-blue); color: var(--ghost-blue); }
 .philosopher-portrait.locke { --ghost-glow: var(--ghost-gold); color: var(--ghost-gold); }
@@ -864,6 +877,28 @@ body {
     50% { box-shadow: 0 0 30px rgba(255, 94, 120, 0.55); }
 }
 
+/* The machine's whisper (idle haunting) */
+#haunt-whisper {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 14;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    text-shadow: 0 0 14px rgba(232, 232, 240, 0.25);
+    opacity: 0;
+    transition: opacity 2.4s var(--ease);
+    pointer-events: none;
+}
+
+#haunt-whisper.visible {
+    opacity: 1;
+}
+
 /* ========================================
    CODEX
    ======================================== */
@@ -873,6 +908,10 @@ body {
     top: 200px;
     left: 16px;
     z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
 }
 
 #codex-button {
@@ -1094,6 +1133,215 @@ body {
 .codex-hint p {
     font-style: italic;
     color: var(--amber-light);
+}
+
+/* ========================================
+   THE TAPE ARCHIVE
+   ======================================== */
+
+#archive-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 35;
+}
+
+#archive-content {
+    background: #101010;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    width: 92%;
+    max-width: 860px;
+    max-height: 84vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.8);
+}
+
+#archive-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--hairline-soft);
+}
+
+#archive-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--text);
+    margin: 0 0 4px;
+}
+
+#archive-count {
+    font-family: var(--font-tape);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+}
+
+.archive-tier {
+    margin-bottom: var(--spacing-lg);
+}
+
+.archive-tier h3 {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--hairline-soft);
+    padding-bottom: 6px;
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+}
+
+.archive-tier h3 span {
+    color: var(--amber);
+    letter-spacing: 0.08em;
+}
+
+.reel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.reel-card {
+    background: var(--panel);
+    border: 1px solid var(--hairline-soft);
+    border-radius: 8px;
+    padding: 12px 10px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.reel-card.discovered {
+    cursor: pointer;
+}
+
+.reel-card.discovered:hover {
+    background: var(--panel-hover);
+    border-color: var(--amber);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(212, 165, 116, 0.15);
+}
+
+.reel-card.blank {
+    opacity: 0.38;
+}
+
+.reel-disc {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--amber-deep);
+    position: relative;
+    background:
+        radial-gradient(circle at center, var(--amber-deep) 0 3px, transparent 3px),
+        repeating-conic-gradient(from 0deg, rgba(212, 165, 116, 0.35) 0deg 8deg, transparent 8deg 52deg);
+    transition: transform 0.6s var(--ease);
+}
+
+.reel-card.discovered:hover .reel-disc {
+    transform: rotate(120deg);
+}
+
+.reel-card.blank .reel-disc {
+    border-color: var(--hairline);
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15) 0 3px, transparent 3px);
+}
+
+.reel-card--council .reel-disc {
+    border-color: var(--ghost-white);
+    box-shadow: 0 0 14px rgba(232, 232, 240, 0.35);
+}
+
+.reel-title {
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.reel-card.blank .reel-title {
+    font-style: italic;
+    color: var(--text-faint);
+}
+
+.reel-notes {
+    font-family: var(--font-tape);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    color: var(--text-faint);
+}
+
+/* ========================================
+   LINER NOTES (ending screen)
+   ======================================== */
+
+#liner-notes {
+    margin: var(--spacing-lg) auto 0;
+    max-width: 460px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--hairline-soft);
+    border-radius: 8px;
+    padding: var(--spacing-lg);
+}
+
+#liner-notes h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--amber-light);
+    margin-bottom: 4px;
+}
+
+.liner-sub {
+    font-family: var(--font-tape);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin-bottom: var(--spacing-md);
+}
+
+#liner-notes ul {
+    list-style: none;
+    margin-bottom: var(--spacing-md);
+}
+
+#liner-notes li {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    padding: 3px 0;
+}
+
+#liner-notes li strong {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.liner-fine {
+    font-size: 0.7rem;
+    font-style: italic;
+    color: var(--text-faint);
+    line-height: 1.7;
 }
 
 /* ========================================

@@ -55,12 +55,21 @@ const browser = await chromium.launch({ executablePath: CHROMIUM });
         'AudioContext running after Start gesture');
     await shot(page, 'e2e-02-stage');
 
+    // --- The Full Council resists before the eighth voice is found ---
+    for (const k of ['z', 'x', 'c', 'v', 'b', 'n', 'm']) await page.keyboard.press(k);
+    await page.waitForTimeout(700);
+    check((await page.evaluate(() => { Game.completeTyping(); return document.getElementById('dialogue-text').textContent; }))
+        .includes('eighth reel'), 'seven notes are refused until the witness is found');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+
     // --- single note (C / Hobbes) ---
     await page.keyboard.press('z');
     await page.waitForTimeout(800);
     check(await page.evaluate(() => Game.state.isDialogueActive), 'single-note dialogue opens');
     check((await page.evaluate(() => document.getElementById('speaker-name').textContent))
         .includes('Hobbes'), 'C summons Hobbes');
+    check(await page.evaluate(() => !!AudioEngine.hissSource), 'tape room tone is running');
     await shot(page, 'e2e-03-single');
     await page.keyboard.press('z'); // lift
     await page.waitForTimeout(400);
@@ -117,6 +126,73 @@ const browser = await chromium.launch({ executablePath: CHROMIUM });
         await shot(page, 'e2e-06-quartet-concord');
     }
     await page.keyboard.press('Escape');
+
+    // --- The Eighth Key: Arendt's black key answers alone ---
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+    await page.evaluate(() => {
+        const key = Mellotron.keys.find(k => k.midiNote === 75);
+        Mellotron.pressKey(key);
+    });
+    await page.waitForTimeout(700);
+    // advance past the first-time stage beat to her line
+    await page.evaluate(() => { Game.completeTyping(); Game.advanceDialogue(); });
+    await page.waitForTimeout(300);
+    check((await page.evaluate(() => document.getElementById('speaker-name').textContent))
+        .includes('Arendt'), 'the Eighth Key speaks with Arendt\'s voice');
+    await page.evaluate(() => Mellotron.releaseAll());
+    await page.waitForTimeout(300);
+
+    // --- The Full Council sits once all eight voices are found ---
+    if (await playToConcord(['z', 'x', 'c', 'v', 'b', 'n', 'm'], 'full council')) {
+        const { shown, expected } = await page.evaluate(() => ({
+            shown: document.getElementById('dialogue-text').textContent,
+            expected: Syntheses.council.resolution,
+        }));
+        check(shown === expected, 'the Full Council reaches its whole-octave concord');
+        await shot(page, 'e2e-10-council');
+    }
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+
+    // --- The Tape Archive: reels render, replays grant nothing ---
+    await page.click('#archive-button');
+    await page.waitForTimeout(500);
+    const archive = await page.evaluate(() => ({
+        open: !document.getElementById('archive-modal').classList.contains('hidden'),
+        discovered: document.querySelectorAll('.reel-card.discovered').length,
+        blanks: document.querySelectorAll('.reel-card.blank').length,
+        count: document.getElementById('archive-count').textContent,
+    }));
+    check(archive.open && archive.discovered >= 3 && archive.blanks > 80,
+        `archive renders reels (${archive.count}; ${archive.discovered} discovered)`);
+    await shot(page, 'e2e-11-archive');
+
+    const resonanceBefore = await page.evaluate(() => ({ ...Game.state.resonance }));
+    await page.evaluate(() => {
+        document.querySelector('.reel-card.discovered').click();
+    });
+    await page.waitForTimeout(600);
+    const replay = await page.evaluate(() => ({
+        active: Game.state.isDialogueActive,
+        resonance: { ...Game.state.resonance },
+    }));
+    check(replay.active &&
+        JSON.stringify(replay.resonance) === JSON.stringify(resonanceBefore),
+        'archive replay runs the debate without granting resonance');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+
+    // --- Idle haunting (invoked directly; the real trigger is a 45s timer) ---
+    const haunt = await page.evaluate(() => {
+        Game.idleHaunt();
+        return {
+            whisper: document.getElementById('haunt-whisper').classList.contains('visible'),
+            keys: Mellotron.hauntedKeys.size,
+        };
+    });
+    check(haunt.whisper && haunt.keys >= 2,
+        `machine haunts an undiscovered chord (${haunt.keys} keys shimmer)`);
 
     // --- 91-combo sweep: every combination must produce a concord beat ---
     const sweep = await page.evaluate(() => {

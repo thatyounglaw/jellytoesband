@@ -29,9 +29,14 @@ const Game = {
         endingAvailable: false,
         hasStarted: false,
         codexOpen: false,
+        archiveOpen: false,
         onboardingStage: 0,      // 0 press-a-key, 1 try-a-chord, 2 go-deeper, 3 done
         combosSinceArendt: 0,    // trio/quartet plays without the eighth voice
         hintFadeTimer: null,
+        hauntTimer: null,        // the machine plays itself when left alone
+        hauntCount: 0,
+        arendtKeyPresses: 0,     // solo presses of the eighth key
+        isReplay: false,         // archive replays grant no resonance
 
         // Beat-driven dialogue
         isDialogueActive: false,
@@ -153,10 +158,26 @@ const Game = {
             this.elements.helpPopover?.classList.toggle('hidden');
         });
 
+        // Archive
+        document.getElementById('archive-button')?.addEventListener('click', () => this.openArchive());
+        document.getElementById('archive-close')?.addEventListener('click', () => this.closeArchive());
+        document.getElementById('archive-modal')?.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('archive-modal')) {
+                this.closeArchive();
+            }
+        });
+
+        // Liner notes (ending screen)
+        document.getElementById('liner-notes-button')?.addEventListener('click', () => {
+            document.getElementById('liner-notes')?.classList.toggle('hidden');
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if (!this.elements.helpPopover?.classList.contains('hidden')) {
                     this.elements.helpPopover.classList.add('hidden');
+                } else if (this.state.archiveOpen) {
+                    this.closeArchive();
                 } else if (this.state.codexOpen) {
                     this.closeCodex();
                 } else if (Mellotron.pressedKeys?.size > 0) {
@@ -229,6 +250,7 @@ const Game = {
      */
     startGame() {
         AudioEngine.resume();
+        AudioEngine.startRoomTone?.();
         this.showScreen('game');
         this.state.hasStarted = true;
 
@@ -237,6 +259,85 @@ const Game = {
         }
 
         this.refreshHint();
+        this.armIdleHaunt();
+    },
+
+    // ========================================
+    // THE MACHINE PLAYS ITSELF (idle haunting)
+    // ========================================
+
+    hauntWhispers: [
+        'the machine hums a chord no one has played...',
+        'two reels turn on their own, listening for each other',
+        'something in the tapes is rehearsing',
+        'a chord you have not found is finding itself',
+    ],
+
+    armIdleHaunt() {
+        if (this.state.hauntTimer) clearTimeout(this.state.hauntTimer);
+        const delay = this.state.hauntCount > 0 ? 65000 : 45000;
+        this.state.hauntTimer = setTimeout(() => this.idleHaunt(), delay);
+    },
+
+    idleHaunt() {
+        // Only haunt an idle, visible stage — and let onboarding breathe
+        if (this.state.screen !== 'game' || this.state.isDialogueActive ||
+            document.hidden || this.state.combinationsPlayed.size < 3) {
+            this.armIdleHaunt();
+            return;
+        }
+
+        const letters = this.pickHauntCombo();
+        if (letters) {
+            const midis = letters.map(l => 60 + (AudioEngine.noteValues[l] ?? 0));
+            AudioEngine.playGhostChord?.(midis);
+            if (typeof Mellotron !== 'undefined' && Mellotron.hauntLetters) {
+                Mellotron.hauntLetters(letters, 5500);
+            }
+            this.showWhisper(this.hauntWhispers[this.state.hauntCount % this.hauntWhispers.length]);
+            this.state.hauntCount += 1;
+        }
+        this.armIdleHaunt();
+    },
+
+    /**
+     * Choose a chord the machine hums to itself: unplayed Arendt trios
+     * first (while she is hidden), then any undiscovered combination.
+     */
+    pickHauntCombo() {
+        const played = this.state.combinationsPlayed;
+        let candidates = [];
+
+        if (!this.state.philosophersUnlocked.has('arendt') && this.state.onboardingStage >= 3) {
+            candidates = GameData.arendtTriggers.threeNote
+                .filter(k => !played.has('trio_' + k))
+                .map(k => k.split('_'));
+        }
+
+        if (candidates.length === 0 && typeof Syntheses !== 'undefined') {
+            const pools = [
+                [Syntheses.twoNote, 'duo_'.length],
+                [Syntheses.threeNote, 'trio_'.length],
+                [Syntheses.fourNote, 'quartet_'.length],
+            ];
+            for (const [table, prefixLen] of pools) {
+                for (const key of Object.keys(table)) {
+                    if (!played.has(key)) candidates.push(key.slice(prefixLen).split('_'));
+                }
+                if (candidates.length > 0) break;
+            }
+        }
+
+        if (candidates.length === 0) return null;
+        return candidates[Math.floor(Math.random() * candidates.length)];
+    },
+
+    showWhisper(text) {
+        const el = document.getElementById('haunt-whisper');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.add('visible');
+        setTimeout(() => el.classList.remove('visible'), 6000);
     },
 
     /**
@@ -288,6 +389,8 @@ const Game = {
         this.state.endingAvailable = false;
         this.state.onboardingStage = 0;
         this.state.combosSinceArendt = 0;
+        this.state.arendtKeyPresses = 0;
+        this.state.hauntCount = 0;
         Object.values(GameData.philosophers).forEach(p => { p.unlocked = false; });
 
         this.clearState();
@@ -306,6 +409,9 @@ const Game = {
      */
     onKeyPress(key) {
         this.state.activeKeys.push(key);
+
+        // Human hands quiet the haunting
+        this.armIdleHaunt();
 
         // A new pressed key interrupts any running dialogue
         this.interruptDialogue();
@@ -353,7 +459,15 @@ const Game = {
         this.updateChordDisplay();
 
         if (numNotes === 0) {
-            return; // black keys alone: sound, no summons
+            // Black keys alone are sound only — except the Eighth Key,
+            // once its owner has been found
+            if (keys.length === 1 && keys[0].midiNote === 75 &&
+                this.state.philosophersUnlocked.has('arendt')) {
+                this.showEighthKeyResponse();
+            }
+            return;
+        } else if (numNotes === 7) {
+            this.showFullCouncil(noteLetters);
         } else if (numNotes === 1) {
             this.showSingleNoteResponse(whiteKeys[0]);
         } else if (numNotes === 2) {
@@ -363,6 +477,80 @@ const Game = {
         } else {
             this.showFourNoteSynthesis(noteLetters.slice(0, 4));
         }
+    },
+
+    // ========================================
+    // THE EIGHTH KEY
+    // After Arendt is found, the highest black key - the note between -
+    // becomes hers.
+    // ========================================
+
+    eighthKeyLines: [
+        "So you found the key between the keys. Of course this is where I live - my century was not given a note in the old octave either.",
+        "The others each have a key, a color, a position. I keep a question instead: when the sorting of people into orders is finished, where do the sorted-out go? I speak for the remainder.",
+        "Do not press this key for answers. Press it when the other seven agree too quickly.",
+    ],
+
+    showEighthKeyResponse() {
+        const beats = [];
+        if (this.state.arendtKeyPresses === 0) {
+            beats.push({ kind: 'stage', arendt: true, text: 'A key that was never tuned - and yet it sounds.' });
+            this.state.combinationsPlayed.add('eighth_key');
+            this.saveState();
+        }
+        const line = this.eighthKeyLines[this.state.arendtKeyPresses % this.eighthKeyLines.length];
+        this.state.arendtKeyPresses += 1;
+
+        beats.push({ kind: 'line', speaker: 'arendt', text: line });
+        this.addResonance('arendt', 2);
+        this.showPhilosopher('arendt', 'center');
+        this.startBeats(beats);
+    },
+
+    // ========================================
+    // THE FULL COUNCIL
+    // All seven white notes at once - the machine's hidden finale.
+    // ========================================
+
+    showFullCouncil(noteLetters) {
+        // The council will not sit without its witness
+        if (!this.state.philosophersUnlocked.has('arendt')) {
+            AudioEngine.playSFX('dissonance');
+            this.startBeats([{
+                kind: 'stage',
+                arendt: true,
+                text: 'Seven keys strain against one another... the machine trembles, and holds back. An eighth reel has not yet woken - and the council will not sit without its witness.',
+            }]);
+            return;
+        }
+
+        const entry = (typeof Syntheses !== 'undefined') ? Syntheses.council : null;
+        if (!entry) {
+            this.startBeats([{ kind: 'stage', text: 'The tape hisses... this session is lost to time.' }]);
+            return;
+        }
+
+        Object.keys(GameData.notePhilosophers).forEach(n =>
+            this.unlockPhilosopher(GameData.notePhilosophers[n]));
+
+        if (!this.state.isReplay) {
+            Object.keys(this.state.resonance).forEach(id => this.addResonance(id, 5));
+            this.state.combinationsPlayed.add('council');
+            this.saveState();
+        }
+
+        const beats = [{ kind: 'title', title: entry.title, subtitle: entry.preamble }];
+        entry.exchanges.forEach(ex => {
+            beats.push({ kind: 'line', speaker: ex.speaker, text: ex.text, spotlight: true });
+        });
+        if (entry.arendtEntry) {
+            beats.push({ kind: 'stage', arendt: true, text: entry.arendtEntry.intro });
+            beats.push({ kind: 'line', speaker: 'arendt', text: entry.arendtEntry.line });
+        }
+        beats.push({ kind: 'stage', text: entry.finale });
+        beats.push({ kind: 'concord', text: entry.resolution, noteLetters });
+
+        this.startBeats(beats);
     },
 
     /**
@@ -711,6 +899,10 @@ const Game = {
         this.state.beatIndex += 1;
         this.updateBeatDots();
 
+        if (beat.kind !== 'line') {
+            this.setSpeaking(null);
+        }
+
         const box = this.elements.dialogueBox;
         box.classList.toggle('beat-title', beat.kind === 'title');
         box.classList.toggle('beat-stage', beat.kind === 'stage' || beat.kind === 'movement');
@@ -744,9 +936,11 @@ const Game = {
                 if (beat.speaker === 'arendt' && !this.state.philosophersUnlocked.has('arendt')) {
                     this.unlockPhilosopher('arendt');
                 }
-                if (beat.speaker === 'arendt') {
-                    this.showPhilosopher('arendt', 'center');
+                if (beat.speaker === 'arendt' || beat.spotlight) {
+                    this.showPhilosopher(beat.speaker, 'center');
                 }
+                this.setSpeaking(beat.speaker);
+                AudioEngine.playMotif?.(beat.speaker);
                 this.typeText(beat.text);
                 break;
             }
@@ -922,11 +1116,13 @@ const Game = {
     hideDialogue() {
         this.stopTyping();
         this.exitConcord();
+        this.setSpeaking(null);
         this.elements.dialogueContainer.classList.add('hidden');
         this.elements.dialogueContainer.classList.remove('interrupted');
         this.state.isDialogueActive = false;
         this.state.beatQueue = [];
         this.state.currentBeat = null;
+        this.state.isReplay = false;
 
         if (this.state.activeKeys.length === 0) {
             this.hidePhilosophers();
@@ -972,8 +1168,21 @@ const Game = {
         ['Left', 'Center', 'Right'].forEach(pos => {
             const slot = this.elements['philosopher' + pos];
             if (slot) {
-                slot.classList.remove('visible');
+                slot.classList.remove('visible', 'speaking');
             }
+        });
+    },
+
+    /**
+     * Spotlight whichever ghost is currently speaking
+     */
+    setSpeaking(philosopherId) {
+        ['Left', 'Center', 'Right'].forEach(pos => {
+            const slot = this.elements['philosopher' + pos];
+            if (!slot) return;
+            const speaking = philosopherId &&
+                slot.querySelector('.philosopher-portrait.' + philosopherId) !== null;
+            slot.classList.toggle('speaking', !!speaking);
         });
     },
 
@@ -988,6 +1197,9 @@ const Game = {
         if (!this.state.philosophersUnlocked.has(philosopherId)) {
             this.state.philosophersUnlocked.add(philosopherId);
             GameData.philosophers[philosopherId].unlocked = true;
+            if (philosopherId === 'arendt' && typeof Mellotron !== 'undefined') {
+                Mellotron.render(); // the Eighth Key begins to glow
+            }
             this.updateUI();
             this.saveState();
         }
@@ -1118,6 +1330,7 @@ const Game = {
             Mellotron.releaseAll();
         }
         AudioEngine.stopAll();
+        AudioEngine.stopRoomTone?.();
         AudioEngine.playSFX('harmony-chime');
         this.showScreen('ending');
     },
@@ -1125,6 +1338,120 @@ const Game = {
     // ========================================
     // CODEX
     // ========================================
+
+    // ========================================
+    // THE TAPE ARCHIVE
+    // Every debate you complete is recorded to a reel. Replay any of them.
+    // ========================================
+
+    openArchive() {
+        AudioEngine.playSFX('page-turn');
+        this.state.archiveOpen = true;
+        this.renderArchive();
+        document.getElementById('archive-modal')?.classList.remove('hidden');
+    },
+
+    closeArchive() {
+        this.state.archiveOpen = false;
+        document.getElementById('archive-modal')?.classList.add('hidden');
+    },
+
+    renderArchive() {
+        const sections = document.getElementById('archive-sections');
+        const countEl = document.getElementById('archive-count');
+        if (!sections || typeof Syntheses === 'undefined') return;
+
+        const played = this.state.combinationsPlayed;
+        const tiers = [
+            ['Duets', Syntheses.twoNote, 'duo_'.length],
+            ['Trios', Syntheses.threeNote, 'trio_'.length],
+            ['Quartets', Syntheses.fourNote, 'quartet_'.length],
+        ];
+
+        let discovered = 0, total = 0;
+        let html = '';
+
+        for (const [label, table, prefixLen] of tiers) {
+            const keys = Object.keys(table);
+            const found = keys.filter(k => played.has(k)).length;
+            discovered += found;
+            total += keys.length;
+
+            html += `<div class="archive-tier"><h3>${label} <span>${found} / ${keys.length}</span></h3><div class="reel-grid">`;
+            for (const key of keys) {
+                const entry = table[key];
+                const letters = key.slice(prefixLen).split('_');
+                if (played.has(key)) {
+                    const chord = typeof ChordDetection !== 'undefined'
+                        ? ChordDetection.getChordDisplay(letters).fullChordName : '';
+                    html += `
+                        <div class="reel-card discovered" data-key="${key}" title="Play this tape">
+                            <div class="reel-disc"></div>
+                            <div class="reel-title">${entry.title}</div>
+                            <div class="reel-notes">${letters.join(' · ')}${chord ? ' — ' + chord : ''}</div>
+                        </div>`;
+                } else {
+                    html += `
+                        <div class="reel-card blank">
+                            <div class="reel-disc"></div>
+                            <div class="reel-title">unlabeled</div>
+                            <div class="reel-notes">${letters.length} voices</div>
+                        </div>`;
+                }
+            }
+            html += '</div></div>';
+        }
+
+        // The council reel, if the machine has sat in session
+        if (played.has('council') && Syntheses.council) {
+            html += `<div class="archive-tier"><h3>Session Master <span>1 / 1</span></h3><div class="reel-grid">
+                <div class="reel-card discovered reel-card--council" data-key="council" title="Play this tape">
+                    <div class="reel-disc"></div>
+                    <div class="reel-title">${Syntheses.council.title}</div>
+                    <div class="reel-notes">C · D · E · F · G · A · B</div>
+                </div></div></div>`;
+        }
+
+        sections.innerHTML = html;
+        if (countEl) {
+            countEl.textContent = `${discovered} of ${total} reels labeled`;
+        }
+
+        sections.querySelectorAll('.reel-card.discovered').forEach(card => {
+            card.addEventListener('click', () => this.replayCombo(card.dataset.key));
+        });
+    },
+
+    /**
+     * Replay a recorded debate from the archive (no resonance, no unlocks)
+     */
+    replayCombo(key) {
+        this.closeArchive();
+        this.state.isReplay = true;
+
+        if (key === 'council') {
+            this.showFullCouncil(['C', 'D', 'E', 'F', 'G', 'A', 'B']);
+            return;
+        }
+
+        let tier, table, prefixLen;
+        if (key.startsWith('duo_')) { tier = 'duo'; table = Syntheses.twoNote; prefixLen = 4; }
+        else if (key.startsWith('trio_')) { tier = 'trio'; table = Syntheses.threeNote; prefixLen = 5; }
+        else { tier = 'quartet'; table = Syntheses.fourNote; prefixLen = 8; }
+
+        const entry = table[key];
+        if (!entry) return;
+
+        const letters = key.slice(prefixLen).split('_');
+        const philosophers = letters.map(l => GameData.notePhilosophers[l]).filter(Boolean);
+        const slots = ['left', 'center', 'right'];
+        philosophers.slice(0, 3).forEach((id, i) => this.showPhilosopher(id, slots[i]));
+
+        // The tape starts: a soft arpeggio of the chord it holds
+        AudioEngine.playChime?.(AudioEngine.chimeFreqsFromLetters(letters), 0.1);
+
+        this.startBeats(this.buildBeats(tier, entry, letters));
+    },
 
     openCodex() {
         AudioEngine.playSFX('page-turn');
@@ -1277,6 +1604,7 @@ const Game = {
             endingAvailable: this.state.endingAvailable,
             onboardingStage: this.state.onboardingStage,
             combosSinceArendt: this.state.combosSinceArendt,
+            arendtKeyPresses: this.state.arendtKeyPresses,
         };
         try {
             localStorage.setItem('mellotronSave', JSON.stringify(saveData));
@@ -1295,6 +1623,7 @@ const Game = {
                 this.state.endingAvailable = !!saveData.endingAvailable;
                 this.state.onboardingStage = saveData.onboardingStage || 0;
                 this.state.combosSinceArendt = saveData.combosSinceArendt || 0;
+                this.state.arendtKeyPresses = saveData.arendtKeyPresses || 0;
 
                 this.state.philosophersUnlocked.forEach(id => {
                     if (GameData.philosophers[id]) {

@@ -31,13 +31,34 @@
             <div id="dust-particles"></div>
             <div id="window-light"></div>
 
-            <!-- Philosopher Codex Button -->
+            <!-- Codex + Tape Archive Buttons -->
             <div id="codex-layer">
                 <button id="codex-button" class="vintage-button">
                     <span class="codex-icon">📜</span>
                     <span class="codex-text">Codex</span>
                 </button>
+                <button id="archive-button" class="vintage-button">
+                    <span class="codex-icon">📼</span>
+                    <span class="codex-text">Tapes</span>
+                </button>
             </div>
+
+            <!-- Tape Archive Modal -->
+            <div id="archive-modal" class="hidden">
+                <div id="archive-content">
+                    <div id="archive-header">
+                        <div>
+                            <h2>The Tape Archive</h2>
+                            <div id="archive-count"></div>
+                        </div>
+                        <button id="archive-close" class="vintage-button small">Close</button>
+                    </div>
+                    <div id="archive-sections"></div>
+                </div>
+            </div>
+
+            <!-- The machine's whisper (idle haunting) -->
+            <div id="haunt-whisper"></div>
 
             <!-- Philosopher Codex Modal -->
             <div id="codex-modal" class="hidden">
@@ -138,6 +159,25 @@
                 <div class="ending-actions">
                     <button id="return-stage" class="vintage-button">Return to the Stage</button>
                     <button id="play-again" class="vintage-button small">Begin Anew</button>
+                    <button id="liner-notes-button" class="vintage-button small">Liner Notes</button>
+                </div>
+                <div id="liner-notes" class="hidden">
+                    <h3>The Mellotron of Lost Voices</h3>
+                    <p class="liner-sub">Recorded on thirty keys, somewhere between 1651 and now.</p>
+                    <ul>
+                        <li><strong>Thomas Hobbes</strong> — brass, dread</li>
+                        <li><strong>John Locke</strong> — strings, deeds &amp; titles</li>
+                        <li><strong>Jean-Jacques Rousseau</strong> — choir, weather</li>
+                        <li><strong>Voltaire</strong> — flute, sedition</li>
+                        <li><strong>John Stuart Mill</strong> — strings, second thoughts</li>
+                        <li><strong>Karl Marx</strong> — brass, history</li>
+                        <li><strong>Friedrich Nietzsche</strong> — organ, altitude</li>
+                        <li><strong>Hannah Arendt</strong> — the room itself</li>
+                    </ul>
+                    <p class="liner-fine">Produced by the Machine. Mixed in the key of argument.
+                    Mastered from the original tapes, which do not exist.
+                    Jellytoes appear courtesy of themselves.
+                    No philosophers were harmed in the making of this record; several were resolved.</p>
                 </div>
                 <a href="https://jellytoesband.com" class="band-link">Visit Jellytoes</a>
             </div>

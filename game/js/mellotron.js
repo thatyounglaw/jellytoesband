@@ -17,6 +17,10 @@ const Mellotron = {
     lastFrameTime: 0,
     reducedMotion: false,
 
+    // Keys the machine is haunting (idle self-play highlights)
+    hauntedKeys: new Set(),
+    hauntTimeout: null,
+
     // Mellotron dimensions - sized to fit 30 keys (18 white + 12 black)
     config: {
         width: 600,
@@ -89,6 +93,29 @@ const Mellotron = {
         this.lampPhase += dt * 4.5;
         this.render();
         requestAnimationFrame(t => this.animate(t));
+    },
+
+    /**
+     * The machine plays itself: shimmer the mid-octave keys of a chord
+     * nobody has discovered yet
+     */
+    hauntLetters(letters, duration) {
+        this.hauntedKeys = new Set(
+            this.keys
+                .filter(k => !k.isBlack && k.octaveLevel === 'mid' && letters.includes(k.noteLetter))
+                .map(k => k.index)
+        );
+        this.startAnimation();
+        this.render();
+
+        if (this.hauntTimeout) clearTimeout(this.hauntTimeout);
+        this.hauntTimeout = setTimeout(() => {
+            this.hauntedKeys.clear();
+            if (this.pressedKeys.size === 0) {
+                this.stopAnimation();
+            }
+            this.render();
+        }, duration);
     },
 
     /**
@@ -662,6 +689,36 @@ const Mellotron = {
                     ctx.fill();
                 }
             }
+        }
+
+        // Haunted shimmer: the machine hinting at an unplayed chord
+        if (!key.pressed && this.hauntedKeys.has(key.index)) {
+            const hauntColor = philosopherColor || this.colors.gold;
+            const alpha = this.reducedMotion
+                ? 0.2
+                : Math.max(0.06, 0.15 + 0.12 * Math.sin(this.lampPhase * 0.8 + key.index));
+            ctx.save();
+            ctx.shadowColor = hauntColor;
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = this.hexToRgba(hauntColor, alpha);
+            ctx.beginPath();
+            ctx.roundRect(key.x, key.y, key.width - 1, key.height, [0, 0, 4, 4]);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // The Eighth Key: once Arendt is found, the highest black key is hers
+        if (key.midiNote === 75 && !key.pressed &&
+            typeof GameData !== 'undefined' && GameData.philosophers.arendt?.unlocked) {
+            const glow = this.reducedMotion ? 0.5 : 0.35 + 0.25 * Math.sin(this.lampPhase * 0.6);
+            ctx.save();
+            ctx.shadowColor = '#E8E8F0';
+            ctx.shadowBlur = 9;
+            ctx.fillStyle = `rgba(232, 232, 240, ${Math.max(0.15, glow)})`;
+            ctx.beginPath();
+            ctx.arc(key.x + key.width / 2, key.y - 6, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
         }
 
         // Pressed glow effect (use philosopher color if available)

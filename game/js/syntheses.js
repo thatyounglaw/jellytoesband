@@ -18,6 +18,31 @@
 
 const Syntheses = {
     // ========================================
+    // THE FULL COUNCIL
+    // The hidden finale: all seven white notes held at once.
+    // Only sits after the eighth voice has been found.
+    // ========================================
+    council: {
+        title: "The Full Council",
+        preamble: "Seven keys, one machine, every voice at once - the session the tapes were waiting for.",
+        exchanges: [
+            { speaker: "hobbes", text: "All of us sounding at once - this is precisely the tumult I wrote against. And yet... no one has drawn a sword. Curious. Deeply curious." },
+            { speaker: "locke", text: "Because we consented, Thomas - each of us, freely, to the same instrument. Look around you: you are standing inside my argument, and it is holding your weight." },
+            { speaker: "rousseau", text: "No - listen, both of you! No voice rules and no voice is silenced. For the length of one chord, the general will is not a theory. It is a sound." },
+            { speaker: "voltaire", text: "Seven philosophers in a single chord and not one heresy trial. If the machine arranged this, I withdraw half of what I have ever said about machines - the unkind half." },
+            { speaker: "mill", text: "Let the record show: every voice at liberty, every voice audible, harm to none. The greatest happiness of the greatest number, gentlemen - achieved, for once, without a committee." },
+            { speaker: "marx", text: "For one measure, the instrument of production belongs to everyone who plays it. Very well, machine. Now show me the chord that lasts past the measure." },
+            { speaker: "nietzsche", text: "A sevenfold dissonance, held with joy - THIS is what I meant, you understand. Not the end of conflict. Conflict, become music." }
+        ],
+        arendtEntry: {
+            intro: "And then the eighth voice - not on any key, but everywhere at once, like the room itself deciding to speak.",
+            line: "This is what I tried to tell my century: power is people acting in concert - not agreeing, acting. Seven positions, one instrument, nobody silent, nobody superfluous. Keep pressing, whoever you are. This chord is the republic."
+        },
+        finale: "The machine holds all seven notes without choosing among them. The reels turn like a small solar system.",
+        resolution: "Seven notes together are not a chord - they are the whole scale, standing upright. Not agreement: every possible disagreement, in tune. The argument was the music all along."
+    },
+
+    // ========================================
     // SINGLE NOTE QUOTES (7 philosophers x 3 octaves)
     // ========================================
     singleNotes: {

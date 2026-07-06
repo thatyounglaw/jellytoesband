@@ -76,6 +76,144 @@ const AudioEngine = {
     // Note letter -> semitone value (for chord-tuned chimes)
     noteValues: { 'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11 },
 
+    // Each philosopher's melodic signature — a short phrase in their own
+    // instrument, rooted on their own note, played softly under their
+    // spoken lines. Steps are semitones above the root.
+    motifs: {
+        hobbes:    { root: 'C', octave: 3, steps: [0, 0, 3, 0],    dur: 0.24, gap: 0.09, gain: 0.055 }, // a fist on the table
+        locke:     { root: 'D', octave: 4, steps: [0, 2, 4, 7],    dur: 0.20, gap: 0.06, gain: 0.05 },  // reason, ascending politely
+        rousseau:  { root: 'E', octave: 4, steps: [4, 2, 0, 2, 4], dur: 0.18, gap: 0.04, gain: 0.05 },  // a pastoral turn
+        voltaire:  { root: 'F', octave: 5, steps: [7, 9, 7, 12],   dur: 0.09, gap: 0.03, gain: 0.045 }, // quicksilver
+        mill:      { root: 'G', octave: 4, steps: [0, 4, 5, 4],    dur: 0.22, gap: 0.07, gain: 0.05 },  // weighing both pans
+        marx:      { root: 'A', octave: 3, steps: [0, 3, 5, 7],    dur: 0.19, gap: 0.04, gain: 0.055 }, // the march upward
+        nietzsche: { root: 'B', octave: 4, steps: [0, 6, 12, 11],  dur: 0.16, gap: 0.05, gain: 0.05 },  // a leap across the tritone
+        arendt:    { root: 'D', octave: 4, steps: [0, 7, 12],      dur: 0.42, gap: 0.14, gain: 0.05 },  // open fifths, very still
+    },
+
+    // Which instrument voices each motif (mirrors GameData but kept local
+    // so the audio engine has no data dependency)
+    motifInstruments: {
+        hobbes: 'brass', locke: 'strings', rousseau: 'choir', voltaire: 'flute',
+        mill: 'strings', marx: 'brass', nietzsche: 'organ', arendt: 'choir',
+    },
+
+    /**
+     * Play a philosopher's signature phrase quietly (under their dialogue)
+     */
+    playMotif(philosopherId) {
+        if (!this.initialized) return;
+        const motif = this.motifs[philosopherId];
+        if (!motif) return;
+
+        const instrument = this.instruments[this.motifInstruments[philosopherId]] || this.instruments.strings;
+        const rootMidi = 12 * (motif.octave + 1) + this.noteValues[motif.root];
+        let t = this.context.currentTime + 0.15;
+
+        motif.steps.forEach(step => {
+            const osc = this.context.createOscillator();
+            const gain = this.context.createGain();
+            const filter = this.context.createBiquadFilter();
+
+            osc.type = instrument.type;
+            osc.frequency.value = this.midiToFreq(rootMidi + step);
+            filter.type = 'lowpass';
+            filter.frequency.value = Math.min(instrument.filterFreq, 2400);
+            filter.Q.value = 0.7;
+
+            gain.gain.setValueAtTime(0, t);
+            gain.gain.linearRampToValueAtTime(motif.gain, t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + motif.dur + 0.25);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.reverbNode);
+
+            osc.start(t);
+            osc.stop(t + motif.dur + 0.4);
+            t += motif.dur + motif.gap;
+        });
+    },
+
+    // ----- Room tone: the tape machine's quiet hiss ------------------
+
+    hissSource: null,
+    hissGain: null,
+
+    startRoomTone() {
+        if (!this.initialized || this.hissSource) return;
+
+        const seconds = 3;
+        const buffer = this.context.createBuffer(1, this.context.sampleRate * seconds, this.context.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+            data[i] = (Math.random() * 2 - 1);
+        }
+
+        const source = this.context.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = this.context.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 6000;
+        filter.Q.value = 0.4;
+
+        const gain = this.context.createGain();
+        gain.gain.value = 0;
+        gain.gain.setTargetAtTime(0.006, this.context.currentTime, 2);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+        source.start();
+
+        this.hissSource = source;
+        this.hissGain = gain;
+    },
+
+    stopRoomTone() {
+        if (!this.hissSource) return;
+        const src = this.hissSource;
+        this.hissGain.gain.setTargetAtTime(0, this.context.currentTime, 0.5);
+        setTimeout(() => { try { src.stop(); src.disconnect(); } catch (e) { /* gone */ } }, 2000);
+        this.hissSource = null;
+        this.hissGain = null;
+    },
+
+    /**
+     * The ghost chord: the machine playing itself while no one touches it.
+     * Soft, slow, arpeggiated — never enters activeNotes.
+     */
+    playGhostChord(midiNotes) {
+        if (!this.initialized) return;
+        let t = this.context.currentTime + 0.1;
+
+        midiNotes.forEach(midi => {
+            const osc = this.context.createOscillator();
+            const gain = this.context.createGain();
+            const filter = this.context.createBiquadFilter();
+
+            osc.type = 'sine';
+            osc.frequency.value = this.midiToFreq(midi);
+            osc.detune.value = (Math.random() * 2 - 1) * 10; // dustier than a played note
+            filter.type = 'lowpass';
+            filter.frequency.value = 1200;
+
+            gain.gain.setValueAtTime(0, t);
+            gain.gain.linearRampToValueAtTime(0.05, t + 0.8);
+            gain.gain.setValueAtTime(0.05, t + 2.2);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 4.5);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.reverbNode);
+
+            osc.start(t);
+            osc.stop(t + 5);
+            t += 0.55;
+        });
+    },
+
     /**
      * Initialize the audio system
      */
