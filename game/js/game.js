@@ -1,7 +1,10 @@
 /**
  * MAIN GAME ENGINE
  * The Mellotron of Lost Voices
- * Ties together all game systems
+ *
+ * Orchestrates input, the beat-driven dialogue system, resonance,
+ * the codex, and the invited ending. Content lives in syntheses.js
+ * (schema v2) and data.js.
  */
 
 const Game = {
@@ -9,7 +12,7 @@ const Game = {
     state: {
         screen: 'title', // title, game, ending
         philosophersUnlocked: new Set(),
-        // Philosopher resonance - tracks how much you've engaged with each philosopher
+        // Philosopher resonance - how much you've engaged with each voice
         resonance: {
             hobbes: 0,
             locke: 0,
@@ -20,25 +23,41 @@ const Game = {
             nietzsche: 0,
             arendt: 0
         },
-        combinationsPlayed: new Set(), // Track unique combinations
-        currentNoteIndex: 0,
+        combinationsPlayed: new Set(),
         activeKeys: [],
         keyPressTimeout: null,
-        isDialogueActive: false,
-        dialogueQueue: [],
-        currentDialogue: null,
-        currentExchange: 0,
-        choices: [],
+        endingAvailable: false,
         hasStarted: false,
         codexOpen: false,
+        archiveOpen: false,
+        onboardingStage: 0,      // 0 press-a-key, 1 try-a-chord, 2 go-deeper, 3 done
+        combosSinceArendt: 0,    // trio/quartet plays without the eighth voice
+        hintFadeTimer: null,
+        hauntTimer: null,        // the machine plays itself when left alone
+        hauntCount: 0,
+        arendtKeyPresses: 0,     // solo presses of the eighth key
+        isReplay: false,         // archive replays grant no resonance
+
+        // Beat-driven dialogue
+        isDialogueActive: false,
+        beatQueue: [],
+        currentBeat: null,
+        beatIndex: 0,
+        beatTotal: 0,
+        typing: false,
+        typingTimer: null,
+        typingFull: '',
+        inputLockUntil: 0,
     },
 
     // Configuration
     config: {
-        chordDetectionTime: 300, // ms to wait for additional key presses
-        dialogueTypingSpeed: 30, // ms per character
-        philosopherDisplayTime: 500, // ms to show philosopher appearing
+        chordDetectionTime: 300,  // ms to wait for additional key presses
+        dialogueTypingSpeed: 13,  // ms per character (click to complete)
+        concordLockMs: 700,       // input lockout so the payoff can't be skipped
     },
+
+    reducedMotion: false,
 
     // DOM Elements (cached)
     elements: {},
@@ -47,28 +66,17 @@ const Game = {
      * Initialize the game
      */
     init() {
-        console.log('Initializing The Mellotron of Lost Voices...');
+        this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
 
-        // Cache DOM elements
         this.cacheElements();
-
-        // Setup event listeners
         this.setupEventListeners();
 
-        // Initialize subsystems
         Mellotron.init();
-        Audio.init();
+        AudioEngine.init();
 
-        // Create dust particles
         this.createDustParticles();
-
-        // Load saved state if exists
         this.loadState();
-
-        // Show title screen
         this.showScreen('title');
-
-        console.log('Game initialized');
     },
 
     /**
@@ -85,14 +93,17 @@ const Game = {
             // Buttons
             startButton: document.getElementById('start-button'),
             playAgainButton: document.getElementById('play-again'),
-            audioUnlock: document.getElementById('audio-unlock'),
-            unlockAudioBtn: document.getElementById('unlock-audio'),
+            returnStageButton: document.getElementById('return-stage'),
+            finalChord: document.getElementById('final-chord'),
 
             // UI Elements
             resonancePanel: document.getElementById('resonance-panel'),
             resonanceBars: document.getElementById('resonance-bars'),
             unlockedCount: document.getElementById('unlocked-count'),
             instructionsHint: document.getElementById('instructions-hint'),
+            hintLine: document.getElementById('hint-line'),
+            helpButton: document.getElementById('help-button'),
+            helpPopover: document.getElementById('help-popover'),
 
             // Philosopher slots
             philosopherLeft: document.getElementById('philosopher-left'),
@@ -104,8 +115,8 @@ const Game = {
             dialogueBox: document.getElementById('dialogue-box'),
             speakerName: document.getElementById('speaker-name'),
             dialogueText: document.getElementById('dialogue-text'),
-            dialogueChoices: document.getElementById('dialogue-choices'),
             dialogueContinue: document.getElementById('dialogue-continue'),
+            beatProgress: document.getElementById('beat-progress'),
 
             // Codex
             codexButton: document.getElementById('codex-button'),
@@ -130,27 +141,71 @@ const Game = {
      * Setup event listeners
      */
     setupEventListeners() {
-        // Start button
         this.elements.startButton?.addEventListener('click', () => this.startGame());
-
-        // Play again
         this.elements.playAgainButton?.addEventListener('click', () => this.resetGame());
+        this.elements.returnStageButton?.addEventListener('click', () => this.showScreen('game'));
+        this.elements.finalChord?.addEventListener('click', () => this.triggerEnding());
 
-        // Audio unlock
-        this.elements.unlockAudioBtn?.addEventListener('click', () => {
-            Audio.resume();
-            this.elements.audioUnlock?.classList.add('hidden');
+        // Advance dialogue: button, click anywhere on the box, or keyboard
+        this.elements.dialogueContinue?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.advanceDialogue();
+        });
+        this.elements.dialogueBox?.addEventListener('click', () => this.advanceDialogue());
+
+        // Help popover
+        this.elements.helpButton?.addEventListener('click', () => {
+            this.elements.helpPopover?.classList.toggle('hidden');
         });
 
-        // Dialogue continue
-        this.elements.dialogueContinue?.addEventListener('click', () => this.advanceDialogue());
+        // Archive
+        document.getElementById('archive-button')?.addEventListener('click', () => this.openArchive());
+        document.getElementById('archive-close')?.addEventListener('click', () => this.closeArchive());
+        document.getElementById('archive-modal')?.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('archive-modal')) {
+                this.closeArchive();
+            }
+        });
 
-        // Codex button
+        // Liner notes (ending screen)
+        document.getElementById('liner-notes-button')?.addEventListener('click', () => {
+            document.getElementById('liner-notes')?.classList.toggle('hidden');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!this.elements.helpPopover?.classList.contains('hidden')) {
+                    this.elements.helpPopover.classList.add('hidden');
+                } else if (this.state.archiveOpen) {
+                    this.closeArchive();
+                } else if (this.state.codexOpen) {
+                    this.closeCodex();
+                } else if (Mellotron.pressedKeys?.size > 0) {
+                    Mellotron.releaseAll();
+                } else if (this.state.isDialogueActive) {
+                    this.hideDialogue();
+                } else if (window.parent !== window) {
+                    // Nothing open in-game: let the host page close its modal
+                    window.parent.postMessage('mellotron:close', '*');
+                }
+                return;
+            }
+            if (!this.state.isDialogueActive || this.state.codexOpen) return;
+            if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                this.advanceDialogue();
+            }
+        });
+
+        // Lift-all control in the chord strip
+        document.getElementById('lift-all-keys')?.addEventListener('click', () => {
+            Mellotron.releaseAll();
+        });
+
+        // Codex
         this.elements.codexButton?.addEventListener('click', () => this.openCodex());
         this.elements.codexClose?.addEventListener('click', () => this.closeCodex());
         this.elements.codexBack?.addEventListener('click', () => this.showCodexGrid());
-
-        // Close codex on background click
         this.elements.codexModal?.addEventListener('click', (e) => {
             if (e.target === this.elements.codexModal) {
                 this.closeCodex();
@@ -159,7 +214,7 @@ const Game = {
     },
 
     /**
-     * Create floating dust particles
+     * Create floating dust/haze particles
      */
     createDustParticles() {
         const container = this.elements.dustParticles;
@@ -179,12 +234,10 @@ const Game = {
      * Show a screen
      */
     showScreen(screenName) {
-        // Hide all screens
         document.querySelectorAll('.screen').forEach(screen => {
             screen.classList.remove('active');
         });
 
-        // Show requested screen
         const screen = document.getElementById(screenName + '-screen');
         if (screen) {
             screen.classList.add('active');
@@ -196,25 +249,157 @@ const Game = {
      * Start the game
      */
     startGame() {
-        Audio.resume();
+        AudioEngine.resume();
+        AudioEngine.startRoomTone?.();
         this.showScreen('game');
         this.state.hasStarted = true;
 
-        // Fade out instructions after first key press
-        setTimeout(() => {
-            this.elements.instructionsHint?.classList.add('faded');
-        }, 10000);
+        if (this.state.endingAvailable) {
+            this.elements.finalChord?.classList.remove('hidden');
+        }
+
+        this.refreshHint();
+        this.armIdleHaunt();
+    },
+
+    // ========================================
+    // THE MACHINE PLAYS ITSELF (idle haunting)
+    // ========================================
+
+    hauntWhispers: [
+        'the machine hums a chord no one has played...',
+        'two reels turn on their own, listening for each other',
+        'something in the tapes is rehearsing',
+        'a chord you have not found is finding itself',
+    ],
+
+    armIdleHaunt() {
+        if (this.state.hauntTimer) clearTimeout(this.state.hauntTimer);
+        const delay = this.state.hauntCount > 0 ? 65000 : 45000;
+        this.state.hauntTimer = setTimeout(() => this.idleHaunt(), delay);
+    },
+
+    idleHaunt() {
+        // Only haunt an idle, visible stage — and let onboarding breathe
+        if (this.state.screen !== 'game' || this.state.isDialogueActive ||
+            document.hidden || this.state.combinationsPlayed.size < 3) {
+            this.armIdleHaunt();
+            return;
+        }
+
+        const letters = this.pickHauntCombo();
+        if (letters) {
+            const midis = letters.map(l => 60 + (AudioEngine.noteValues[l] ?? 0));
+            AudioEngine.playGhostChord?.(midis);
+            if (typeof Mellotron !== 'undefined' && Mellotron.hauntLetters) {
+                Mellotron.hauntLetters(letters, 5500);
+            }
+            this.showWhisper(this.hauntWhispers[this.state.hauntCount % this.hauntWhispers.length]);
+            this.state.hauntCount += 1;
+        }
+        this.armIdleHaunt();
     },
 
     /**
-     * Reset and start new game
+     * Choose a chord the machine hums to itself: unplayed Arendt trios
+     * first (while she is hidden), then any undiscovered combination.
+     */
+    pickHauntCombo() {
+        const played = this.state.combinationsPlayed;
+        let candidates = [];
+
+        if (!this.state.philosophersUnlocked.has('arendt') && this.state.onboardingStage >= 3) {
+            candidates = GameData.arendtTriggers.threeNote
+                .filter(k => !played.has('trio_' + k))
+                .map(k => k.split('_'));
+        }
+
+        if (candidates.length === 0 && typeof Syntheses !== 'undefined') {
+            const pools = [
+                [Syntheses.twoNote, 'duo_'.length],
+                [Syntheses.threeNote, 'trio_'.length],
+                [Syntheses.fourNote, 'quartet_'.length],
+            ];
+            for (const [table, prefixLen] of pools) {
+                for (const key of Object.keys(table)) {
+                    if (!played.has(key)) candidates.push(key.slice(prefixLen).split('_'));
+                }
+                if (candidates.length > 0) break;
+            }
+        }
+
+        if (candidates.length === 0) return null;
+        return candidates[Math.floor(Math.random() * candidates.length)];
+    },
+
+    showWhisper(text) {
+        const el = document.getElementById('haunt-whisper');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.add('visible');
+        setTimeout(() => el.classList.remove('visible'), 6000);
+    },
+
+    /**
+     * Staged coach marks: the hint line advances as the player discovers
+     * singles, then duos, then deeper chords.
+     */
+    hintLines: [
+        'Press a key to commune with a philosopher...',
+        'Now hold a second key - two voices make a debate.',
+        'Keys stay held. Three and four voices go deeper... and the machine keeps a secret.',
+        null,
+    ],
+
+    setOnboardingStage(stage) {
+        if (stage <= this.state.onboardingStage) return;
+        this.state.onboardingStage = stage;
+        this.saveState();
+        this.refreshHint();
+    },
+
+    refreshHint() {
+        const hint = this.elements.instructionsHint;
+        const line = this.hintLines[Math.min(this.state.onboardingStage, this.hintLines.length - 1)];
+        if (!hint) return;
+
+        if (line === null || line === undefined) {
+            hint.classList.add('faded');
+            return;
+        }
+
+        if (this.elements.hintLine) {
+            this.elements.hintLine.textContent = line;
+        }
+        hint.classList.remove('faded');
+
+        if (this.state.hintFadeTimer) clearTimeout(this.state.hintFadeTimer);
+        this.state.hintFadeTimer = setTimeout(() => {
+            hint.classList.add('faded');
+        }, 12000);
+    },
+
+    /**
+     * Reset everything and return to the title screen
      */
     resetGame() {
         this.state.philosophersUnlocked = new Set();
-        this.state.harmonyBalance = 50;
-        this.state.currentNoteIndex = 0;
-        this.state.choices = [];
+        Object.keys(this.state.resonance).forEach(id => { this.state.resonance[id] = 0; });
+        this.state.combinationsPlayed = new Set();
+        this.state.endingAvailable = false;
+        this.state.onboardingStage = 0;
+        this.state.combosSinceArendt = 0;
+        this.state.arendtKeyPresses = 0;
+        this.state.hauntCount = 0;
+        Object.values(GameData.philosophers).forEach(p => { p.unlocked = false; });
+
         this.clearState();
+        this.hideDialogue();
+        this.hidePhilosophers();
+        if (typeof Mellotron !== 'undefined' && Mellotron.releaseAll) {
+            Mellotron.releaseAll();
+        }
+        this.elements.finalChord?.classList.add('hidden');
         this.updateUI();
         this.showScreen('title');
     },
@@ -223,37 +408,36 @@ const Game = {
      * Handle key press from Mellotron
      */
     onKeyPress(key) {
-        // Add to active keys
         this.state.activeKeys.push(key);
 
-        // Clear previous timeout
+        // Human hands quiet the haunting
+        this.armIdleHaunt();
+
+        // A new pressed key interrupts any running dialogue
+        this.interruptDialogue();
+
         if (this.state.keyPressTimeout) {
             clearTimeout(this.state.keyPressTimeout);
         }
-
-        // Wait for additional keys (chord detection)
         this.state.keyPressTimeout = setTimeout(() => {
             this.processKeyChord();
         }, this.config.chordDetectionTime);
-
-        // Fade instructions
-        this.elements.instructionsHint?.classList.add('faded');
     },
 
     /**
      * Handle key release from Mellotron
      */
     onKeyRelease(key) {
-        // Remove from active keys
         const index = this.state.activeKeys.findIndex(k => k.index === key.index);
         if (index > -1) {
             this.state.activeKeys.splice(index, 1);
         }
 
-        // Hide philosophers after all keys released
+        this.updateChordDisplay();
+
         if (this.state.activeKeys.length === 0 && !this.state.isDialogueActive) {
             setTimeout(() => {
-                if (this.state.activeKeys.length === 0) {
+                if (this.state.activeKeys.length === 0 && !this.state.isDialogueActive) {
                     this.hidePhilosophers();
                 }
             }, 500);
@@ -262,89 +446,169 @@ const Game = {
 
     /**
      * Process the chord/keys that were pressed together
-     * Now uses note-based lookup instead of concept-based
      */
     processKeyChord() {
         const keys = [...this.state.activeKeys];
-        const numKeys = keys.length;
+        if (keys.length === 0) return;
 
-        if (numKeys === 0) return;
-
-        // Filter to white keys only (they have philosopher mappings)
+        // Only white keys carry philosopher mappings
         const whiteKeys = keys.filter(k => !k.isBlack && k.noteLetter);
-
-        // Get unique note letters from pressed white keys
         const noteLetters = [...new Set(whiteKeys.map(k => k.noteLetter))].sort();
         const numNotes = noteLetters.length;
 
-        // Update chord display
-        this.updateChordDisplay(whiteKeys, noteLetters);
+        this.updateChordDisplay();
 
         if (numNotes === 0) {
-            // Only black keys pressed - just play sound, no dialogue
+            // Black keys alone are sound only — except the Eighth Key,
+            // once its owner has been found
+            if (keys.length === 1 && keys[0].midiNote === 75 &&
+                this.state.philosophersUnlocked.has('arendt')) {
+                this.showEighthKeyResponse();
+            }
             return;
+        } else if (numNotes === 7) {
+            this.showFullCouncil(noteLetters);
         } else if (numNotes === 1) {
-            // Single note - show quote based on octave
             this.showSingleNoteResponse(whiteKeys[0]);
         } else if (numNotes === 2) {
-            // Two notes - dialogue between two philosophers
             this.showTwoNoteDialogue(noteLetters);
         } else if (numNotes === 3) {
-            // Three notes - three-way synthesis (may trigger Arendt)
             this.showThreeNoteSynthesis(noteLetters);
         } else {
-            // Four+ notes - grand synthesis (may trigger Arendt)
             this.showFourNoteSynthesis(noteLetters.slice(0, 4));
         }
     },
 
+    // ========================================
+    // THE EIGHTH KEY
+    // After Arendt is found, the highest black key - the note between -
+    // becomes hers.
+    // ========================================
+
+    eighthKeyLines: [
+        "So you found the key between the keys. Of course this is where I live - my century was not given a note in the old octave either.",
+        "The others each have a key, a color, a position. I keep a question instead: when the sorting of people into orders is finished, where do the sorted-out go? I speak for the remainder.",
+        "Do not press this key for answers. Press it when the other seven agree too quickly.",
+    ],
+
+    showEighthKeyResponse() {
+        const beats = [];
+        if (this.state.arendtKeyPresses === 0) {
+            beats.push({ kind: 'stage', arendt: true, text: 'A key that was never tuned - and yet it sounds.' });
+            this.state.combinationsPlayed.add('eighth_key');
+            this.saveState();
+        }
+        const line = this.eighthKeyLines[this.state.arendtKeyPresses % this.eighthKeyLines.length];
+        this.state.arendtKeyPresses += 1;
+
+        beats.push({ kind: 'line', speaker: 'arendt', text: line });
+        this.addResonance('arendt', 2);
+        this.showPhilosopher('arendt', 'center');
+        this.startBeats(beats);
+    },
+
+    // ========================================
+    // THE FULL COUNCIL
+    // All seven white notes at once - the machine's hidden finale.
+    // ========================================
+
+    showFullCouncil(noteLetters) {
+        // The council will not sit without its witness
+        if (!this.state.philosophersUnlocked.has('arendt')) {
+            AudioEngine.playSFX('dissonance');
+            this.startBeats([{
+                kind: 'stage',
+                arendt: true,
+                text: 'Seven keys strain against one another... the machine trembles, and holds back. An eighth reel has not yet woken - and the council will not sit without its witness.',
+            }]);
+            return;
+        }
+
+        const entry = (typeof Syntheses !== 'undefined') ? Syntheses.council : null;
+        if (!entry) {
+            this.startBeats([{ kind: 'stage', text: 'The tape hisses... this session is lost to time.' }]);
+            return;
+        }
+
+        Object.keys(GameData.notePhilosophers).forEach(n =>
+            this.unlockPhilosopher(GameData.notePhilosophers[n]));
+
+        if (!this.state.isReplay) {
+            Object.keys(this.state.resonance).forEach(id => this.addResonance(id, 5));
+            this.state.combinationsPlayed.add('council');
+            this.saveState();
+        }
+
+        const beats = [{ kind: 'title', title: entry.title, subtitle: entry.preamble }];
+        entry.exchanges.forEach(ex => {
+            beats.push({ kind: 'line', speaker: ex.speaker, text: ex.text, spotlight: true });
+        });
+        if (entry.arendtEntry) {
+            beats.push({ kind: 'stage', arendt: true, text: entry.arendtEntry.intro });
+            beats.push({ kind: 'line', speaker: 'arendt', text: entry.arendtEntry.line });
+        }
+        beats.push({ kind: 'stage', text: entry.finale });
+        beats.push({ kind: 'concord', text: entry.resolution, noteLetters });
+
+        this.startBeats(beats);
+    },
+
     /**
-     * Update the chord display UI
+     * Update the latched-keys chip strip from what's actually held
      */
-    updateChordDisplay(keys, noteLetters) {
+    updateChordDisplay() {
         const display = document.getElementById('chord-display');
         if (!display) return;
 
-        if (noteLetters.length === 0) {
+        const pressed = (typeof Mellotron !== 'undefined' && Mellotron.getPressedKeys)
+            ? Mellotron.getPressedKeys()
+            : [];
+        const whiteKeys = pressed.filter(k => !k.isBlack && k.noteLetter);
+        const noteLetters = [...new Set(whiteKeys.map(k => k.noteLetter))].sort();
+
+        if (pressed.length === 0) {
             display.classList.remove('visible');
             return;
         }
 
-        // Get chord info
-        const chordInfo = typeof ChordDetection !== 'undefined'
-            ? ChordDetection.getChordDisplay(noteLetters)
-            : { notes: noteLetters.join(' + '), chordName: '', fullChordName: '' };
-
-        // Get philosopher names
-        const philosophers = noteLetters.map(note => {
-            const philId = GameData.notePhilosophers[note];
-            return philId ? GameData.philosophers[philId].name.split(' ').pop() : note;
-        });
-
-        // Update display
-        const notesEl = display.querySelector('.chord-notes');
+        const chipsEl = display.querySelector('.chord-chips');
         const chordNameEl = display.querySelector('.chord-name');
-        const philosophersEl = display.querySelector('.chord-philosophers');
 
-        if (notesEl) notesEl.textContent = '♪ ' + noteLetters.join(' + ');
-        if (chordNameEl && noteLetters.length >= 3) {
-            chordNameEl.textContent = chordInfo.chordName + ' (' + chordInfo.fullChordName + ')';
-            chordNameEl.style.display = 'block';
-        } else if (chordNameEl) {
-            chordNameEl.style.display = 'none';
+        if (chipsEl) {
+            let html = '';
+            noteLetters.forEach(note => {
+                const philId = GameData.notePhilosophers[note];
+                const phil = philId && GameData.philosophers[philId];
+                const name = phil ? phil.name.split(' ').pop() : '';
+                const color = phil ? phil.color : '#D4A574';
+                html += `<span class="note-chip" style="--chip-color: ${color}">` +
+                        `<span class="note-chip-dot"></span>${note}${name ? ' · ' + name : ''}</span>`;
+            });
+            const blackCount = pressed.filter(k => k.isBlack).length;
+            if (blackCount > 0) {
+                html += `<span class="note-chip note-chip--mute"><span class="note-chip-dot"></span>` +
+                        `${blackCount} accidental${blackCount > 1 ? 's' : ''}</span>`;
+            }
+            chipsEl.innerHTML = html;
         }
-        if (philosophersEl) philosophersEl.textContent = philosophers.join(' • ');
+
+        if (chordNameEl) {
+            if (noteLetters.length >= 2 && typeof ChordDetection !== 'undefined') {
+                const chordInfo = ChordDetection.getChordDisplay(noteLetters);
+                chordNameEl.textContent = '♪ ' + chordInfo.chordName +
+                    (chordInfo.fullChordName ? ' — ' + chordInfo.fullChordName : '');
+                chordNameEl.style.display = 'block';
+            } else {
+                chordNameEl.style.display = 'none';
+            }
+        }
 
         display.classList.add('visible');
     },
 
-    /**
-     * Show single key response (philosopher quote) - LEGACY, kept for backward compatibility
-     */
-    showSingleKeyResponse(key) {
-        // Redirect to note-based response
-        this.showSingleNoteResponse(key);
-    },
+    // ========================================
+    // CONTENT LOOKUP + BEAT CONSTRUCTION
+    // ========================================
 
     /**
      * Show single note response (philosopher quote based on octave)
@@ -352,16 +616,12 @@ const Game = {
     showSingleNoteResponse(key) {
         const noteLetter = key.noteLetter;
         const octaveLevel = key.octaveLevel || 'mid';
-
-        if (!noteLetter) return; // Black key
+        if (!noteLetter) return;
 
         const philosopherId = GameData.notePhilosophers[noteLetter];
-        if (!philosopherId) return;
-
-        const philosopher = GameData.philosophers[philosopherId];
+        const philosopher = philosopherId && GameData.philosophers[philosopherId];
         if (!philosopher) return;
 
-        // Try to get octave-based quote from Syntheses, fall back to legacy quotes
         let quote;
         if (typeof Syntheses !== 'undefined' && Syntheses.singleNotes) {
             const noteQuotes = Syntheses.singleNotes[philosopherId];
@@ -369,427 +629,509 @@ const Game = {
                 quote = noteQuotes[octaveLevel].text;
             }
         }
-
-        // Fall back to legacy quotes if no octave-specific quote
-        if (!quote && GameData.quotes && GameData.quotes[philosopherId]) {
-            const legacyQuotes = GameData.quotes[philosopherId];
-            quote = legacyQuotes.default || Object.values(legacyQuotes)[0];
-        }
-
         if (!quote) {
-            quote = `${philosopher.name} ponders silently...`;
+            quote = philosopher.name + ' ponders silently...';
         }
 
-        // Unlock philosopher if not already
         this.unlockPhilosopher(philosopherId);
-
-        // Add resonance for engaging with this philosopher
         this.addResonance(philosopherId, 3);
-
-        // Track this as a combination played
         this.state.combinationsPlayed.add(noteLetter);
+        this.saveState();
+        this.setOnboardingStage(1);
 
-        // Show philosopher
         this.showPhilosopher(philosopherId, 'center');
-
-        // Show dialogue
-        this.showDialogue(philosopher.name, quote);
+        this.startBeats([{ kind: 'line', speaker: philosopherId, text: quote }]);
     },
 
     /**
-     * Show two-key dialogue between philosophers - LEGACY
-     */
-    showTwoKeyDialogue(concepts) {
-        // Convert concepts to note letters if possible, otherwise use legacy
-        const noteLetters = concepts.map(c => {
-            // Try to find the note that maps to the philosopher for this concept
-            const philId = GameData.conceptPhilosophers[c];
-            for (const [note, id] of Object.entries(GameData.notePhilosophers)) {
-                if (id === philId) return note;
-            }
-            return null;
-        }).filter(Boolean);
-
-        if (noteLetters.length === 2) {
-            this.showTwoNoteDialogue(noteLetters);
-        } else {
-            // Fallback to legacy behavior
-            this.showLegacyTwoKeyDialogue(concepts);
-        }
-    },
-
-    /**
-     * Show two-note dialogue between philosophers (new note-based system)
+     * Show two-note dialogue between philosophers
      */
     showTwoNoteDialogue(noteLetters) {
-        // Get philosophers for each note
-        const phil1Id = GameData.notePhilosophers[noteLetters[0]];
-        const phil2Id = GameData.notePhilosophers[noteLetters[1]];
+        const sortedNotes = [...noteLetters].sort();
+        const phil1Id = GameData.notePhilosophers[sortedNotes[0]];
+        const phil2Id = GameData.notePhilosophers[sortedNotes[1]];
 
         if (!phil1Id || !phil2Id || phil1Id === phil2Id) {
-            // Same philosopher (same note repeated), just show quote
-            this.showSingleNoteResponse({ noteLetter: noteLetters[0], octaveLevel: 'mid' });
+            this.showSingleNoteResponse({ noteLetter: sortedNotes[0], octaveLevel: 'mid' });
             return;
         }
 
-        // Build dialogue key (sorted alphabetically)
-        const dialogueKey = 'duo_' + noteLetters.sort().join('_');
+        const dialogueKey = 'duo_' + sortedNotes.join('_');
+        const entry = (typeof Syntheses !== 'undefined' && Syntheses.twoNote)
+            ? Syntheses.twoNote[dialogueKey]
+            : null;
 
-        // Try to get from Syntheses module
-        let dialogue;
-        if (typeof Syntheses !== 'undefined' && Syntheses.twoNote && Syntheses.twoNote[dialogueKey]) {
-            dialogue = Syntheses.twoNote[dialogueKey];
-        }
-
-        // Fall back to legacy dialogues
-        if (!dialogue) {
-            const legacyKey = [phil1Id, phil2Id].sort().join('-');
-            dialogue = GameData.dialogues[legacyKey];
-        }
-
-        // If still no dialogue, create generic exchange
-        if (!dialogue) {
-            const phil1 = GameData.philosophers[phil1Id];
-            const phil2 = GameData.philosophers[phil2Id];
-            dialogue = {
-                philosophers: [phil1Id, phil2Id],
-                exchanges: [
-                    { speaker: phil1Id, text: phil1.name + " regards the other philosopher thoughtfully." },
-                    { speaker: phil2Id, text: phil2.name + " offers a counterpoint." }
-                ]
-            };
-        }
-
-        // Unlock philosophers
         this.unlockPhilosopher(phil1Id);
         this.unlockPhilosopher(phil2Id);
-
-        // Add resonance for engaging with these philosophers
         this.addResonance(phil1Id, 5);
         this.addResonance(phil2Id, 5);
-
-        // Track this combination
         this.state.combinationsPlayed.add(dialogueKey);
+        this.saveState();
+        this.setOnboardingStage(2);
 
-        // Show philosophers
         this.showPhilosopher(phil1Id, 'left');
         this.showPhilosopher(phil2Id, 'right');
 
-        // Start dialogue sequence
-        const exchanges = dialogue.synthesis ? [
-            { speaker: dialogue.synthesis.opening.speaker, text: dialogue.synthesis.opening.text },
-            { speaker: dialogue.synthesis.response.speaker, text: dialogue.synthesis.response.text }
-        ] : dialogue.exchanges;
-
-        this.startDialogueSequence(exchanges);
-    },
-
-    /**
-     * Legacy two-key dialogue (concept-based)
-     */
-    showLegacyTwoKeyDialogue(concepts) {
-        const phil1Id = GameData.conceptPhilosophers[concepts[0]];
-        const phil2Id = GameData.conceptPhilosophers[concepts[1]];
-
-        if (!phil1Id || !phil2Id || phil1Id === phil2Id) {
-            this.showSingleKeyResponse({ concept: concepts[0] });
+        if (!entry) {
+            this.startBeats([{ kind: 'stage', text: 'The tape hisses... this exchange is lost to time.' }]);
             return;
         }
 
-        const dialogueKey = [phil1Id, phil2Id].sort().join('-');
-        let dialogue = GameData.dialogues[dialogueKey];
-
-        if (!dialogue) {
-            const phil1 = GameData.philosophers[phil1Id];
-            const phil2 = GameData.philosophers[phil2Id];
-            const quote1 = GameData.quotes[phil1Id][concepts[0]] || GameData.quotes[phil1Id].default;
-            const quote2 = GameData.quotes[phil2Id][concepts[1]] || GameData.quotes[phil2Id].default;
-
-            dialogue = {
-                philosophers: [phil1Id, phil2Id],
-                exchanges: [
-                    { speaker: phil1Id, text: quote1 },
-                    { speaker: phil2Id, text: quote2 }
-                ]
-            };
-        }
-
-        this.unlockPhilosopher(phil1Id);
-        this.unlockPhilosopher(phil2Id);
-        this.showPhilosopher(dialogue.philosophers[0], 'left');
-        this.showPhilosopher(dialogue.philosophers[1], 'right');
-        this.startDialogueSequence(dialogue.exchanges);
+        this.startBeats(this.buildBeats('duo', entry, sortedNotes));
     },
 
     /**
-     * Show three-key resonance (debate with choices) - LEGACY
-     */
-    showResonance(concepts) {
-        // Convert to note letters if possible
-        const noteLetters = concepts.map(c => {
-            const philId = GameData.conceptPhilosophers[c];
-            for (const [note, id] of Object.entries(GameData.notePhilosophers)) {
-                if (id === philId) return note;
-            }
-            return null;
-        }).filter(Boolean);
-
-        if (noteLetters.length >= 3) {
-            this.showThreeNoteSynthesis([...new Set(noteLetters)].sort().slice(0, 3));
-        } else {
-            // Fallback to legacy
-            this.showLegacyResonance(concepts);
-        }
-    },
-
-    /**
-     * Show three-note synthesis (new note-based system)
+     * Show three-note synthesis (may summon Arendt)
      */
     showThreeNoteSynthesis(noteLetters) {
-        const sortedNotes = noteLetters.sort();
+        const sortedNotes = [...noteLetters].sort();
         const synthesisKey = 'trio_' + sortedNotes.join('_');
-
-        // Get philosophers
-        const philosophers = sortedNotes.map(note => GameData.notePhilosophers[note]).filter(Boolean);
+        const philosophers = sortedNotes.map(n => GameData.notePhilosophers[n]).filter(Boolean);
 
         if (philosophers.length < 3) {
             this.showTwoNoteDialogue(sortedNotes.slice(0, 2));
             return;
         }
 
-        // Check if Arendt should appear
-        const arendtKey = sortedNotes.join('_');
-        const arendtAppears = GameData.arendtTriggers.threeNote.includes(arendtKey);
+        const entry = (typeof Syntheses !== 'undefined' && Syntheses.threeNote)
+            ? Syntheses.threeNote[synthesisKey]
+            : null;
+        const arendtAppears = !!(entry && entry.arendtAppears);
 
-        // Try to get synthesis from Syntheses module
-        let synthesis;
-        if (typeof Syntheses !== 'undefined' && Syntheses.threeNote && Syntheses.threeNote[synthesisKey]) {
-            synthesis = Syntheses.threeNote[synthesisKey];
-        }
-
-        // Unlock all philosophers
         philosophers.forEach(id => this.unlockPhilosopher(id));
-        if (arendtAppears) {
-            this.unlockPhilosopher('arendt');
-        }
-
-        // Add resonance for engaging with these philosophers
         philosophers.forEach(id => this.addResonance(id, 8));
         if (arendtAppears) {
-            this.addResonance('arendt', 15); // Arendt gets extra for rare appearance
+            this.unlockPhilosopher('arendt');
+            this.addResonance('arendt', 15);
         }
-
-        // Track this combination
         this.state.combinationsPlayed.add(synthesisKey);
+        this.saveState();
+        this.setOnboardingStage(3);
+        this.trackArendt(arendtAppears);
 
-        // Show philosophers
         const slots = ['left', 'center', 'right'];
-        philosophers.forEach((id, i) => {
-            this.showPhilosopher(id, slots[i]);
-        });
+        philosophers.forEach((id, i) => this.showPhilosopher(id, slots[i]));
 
-        // Play chord chime
-        Audio.playSFX('harmony-chime');
-
-        // Build exchanges
-        let exchanges = [];
-        let title = 'Philosophical Triad';
-
-        if (synthesis) {
-            title = synthesis.title || title;
-            if (synthesis.synthesis && synthesis.synthesis.exchanges) {
-                exchanges = synthesis.synthesis.exchanges.map(ex => ({
-                    speaker: ex.speaker,
-                    text: ex.text
-                }));
-            }
-            // Add Arendt entry if she appears
-            if (arendtAppears && synthesis.synthesis && synthesis.synthesis.arendtEntry) {
-                exchanges.push({
-                    speaker: 'arendt',
-                    text: synthesis.synthesis.arendtEntry.text + '\n\n' + synthesis.synthesis.arendtEntry.line
-                });
-            }
-        } else {
-            // Generate basic exchanges from philosopher quotes
-            exchanges = philosophers.map(philId => {
-                const phil = GameData.philosophers[philId];
-                const quotes = GameData.quotes[philId];
-                return {
-                    speaker: philId,
-                    text: quotes ? (quotes.default || Object.values(quotes)[0]) : phil.name + ' contemplates the matter.'
-                };
-            });
-
-            if (arendtAppears) {
-                exchanges.push({
-                    speaker: 'arendt',
-                    text: 'A new voice emerges from the discourse. Hannah Arendt speaks: "The danger lies not in any single position, but in the closure of political space itself."'
-                });
-            }
+        if (!entry) {
+            this.startBeats([{ kind: 'stage', text: 'The tape hisses... this exchange is lost to time.' }]);
+            return;
         }
 
-        // Start with title, then auto-advance to first exchange
-        this.showDialogue('~ ' + title + ' ~', 'Three philosophers engage in debate...');
-
-        // Queue the exchanges
-        this.state.dialogueQueue = exchanges;
-        this.state.isDialogueActive = true;
-
-        // If we have exchanges, show the continue button
-        if (exchanges.length > 0) {
-            this.elements.dialogueContinue.classList.remove('hidden');
-        }
+        this.startBeats(this.withArendtNudge(this.buildBeats('trio', entry, sortedNotes), arendtAppears));
     },
 
     /**
-     * Show four-note grand synthesis
+     * Show four-note grand synthesis (may summon Arendt)
      */
     showFourNoteSynthesis(noteLetters) {
-        const sortedNotes = noteLetters.sort().slice(0, 4);
+        const sortedNotes = [...noteLetters].sort().slice(0, 4);
         const synthesisKey = 'quartet_' + sortedNotes.join('_');
-
-        // Get philosophers
-        const philosophers = sortedNotes.map(note => GameData.notePhilosophers[note]).filter(Boolean);
+        const philosophers = sortedNotes.map(n => GameData.notePhilosophers[n]).filter(Boolean);
 
         if (philosophers.length < 4) {
             this.showThreeNoteSynthesis(sortedNotes.slice(0, 3));
             return;
         }
 
-        // Check if Arendt should appear
-        const arendtKey = sortedNotes.join('_');
-        const arendtAppears = GameData.arendtTriggers.fourNote.includes(arendtKey);
+        const entry = (typeof Syntheses !== 'undefined' && Syntheses.fourNote)
+            ? Syntheses.fourNote[synthesisKey]
+            : null;
+        const arendtAppears = !!(entry && entry.arendtAppears);
 
-        // Try to get synthesis from Syntheses module
-        let synthesis;
-        if (typeof Syntheses !== 'undefined' && Syntheses.fourNote && Syntheses.fourNote[synthesisKey]) {
-            synthesis = Syntheses.fourNote[synthesisKey];
-        }
-
-        // Unlock all philosophers
         philosophers.forEach(id => this.unlockPhilosopher(id));
-        if (arendtAppears) {
-            this.unlockPhilosopher('arendt');
-        }
-
-        // Add resonance for engaging with these philosophers
         philosophers.forEach(id => this.addResonance(id, 10));
         if (arendtAppears) {
-            this.addResonance('arendt', 15); // Arendt gets extra for rare appearance
+            this.unlockPhilosopher('arendt');
+            this.addResonance('arendt', 15);
         }
-
-        // Track this combination
         this.state.combinationsPlayed.add(synthesisKey);
+        this.saveState();
+        this.setOnboardingStage(3);
+        this.trackArendt(arendtAppears);
 
-        // Show first three philosophers (we only have 3 slots)
+        // Only 3 slots; the fourth voice speaks from the dark
         const slots = ['left', 'center', 'right'];
-        philosophers.slice(0, 3).forEach((id, i) => {
-            this.showPhilosopher(id, slots[i]);
-        });
+        philosophers.slice(0, 3).forEach((id, i) => this.showPhilosopher(id, slots[i]));
 
-        // Play grand chord chime
-        Audio.playSFX('harmony-chime');
-
-        // Build exchanges
-        let exchanges = [];
-        let title = 'Grand Philosophical Quartet';
-
-        if (synthesis) {
-            title = synthesis.title || title;
-            // Collect all movement exchanges
-            if (synthesis.synthesis) {
-                ['movement1', 'movement2', 'movement3'].forEach(mov => {
-                    if (synthesis.synthesis[mov] && synthesis.synthesis[mov].exchanges) {
-                        exchanges = exchanges.concat(synthesis.synthesis[mov].exchanges.map(ex => ({
-                            speaker: ex.speaker,
-                            text: ex.text
-                        })));
-                    }
-                });
-            }
-            // Add Arendt entry if she appears
-            if (arendtAppears && synthesis.synthesis && synthesis.synthesis.arendtEntry) {
-                exchanges.push({
-                    speaker: 'arendt',
-                    text: synthesis.synthesis.arendtEntry.intro + '\n\n' + synthesis.synthesis.arendtEntry.text
-                });
-            }
-        } else {
-            // Generate basic exchanges
-            exchanges = philosophers.map(philId => {
-                const phil = GameData.philosophers[philId];
-                const quotes = GameData.quotes[philId];
-                return {
-                    speaker: philId,
-                    text: quotes ? (quotes.default || Object.values(quotes)[0]) : phil.name + ' joins the grand debate.'
-                };
-            });
-
-            if (arendtAppears) {
-                exchanges.push({
-                    speaker: 'arendt',
-                    text: 'Hannah Arendt appears, drawn by the convergence of voices. "When so many speak at once, we must ask: is this dialogue, or merely noise? True political action requires both speech and listening."'
-                });
-            }
+        if (!entry) {
+            this.startBeats([{ kind: 'stage', text: 'The tape hisses... this exchange is lost to time.' }]);
+            return;
         }
 
-        // Start with title, then allow advancing to exchanges
-        this.showDialogue('~ ' + title + ' ~', 'Four philosophers converge in grand debate...');
+        this.startBeats(this.withArendtNudge(this.buildBeats('quartet', entry, sortedNotes), arendtAppears));
+    },
 
-        // Queue the exchanges
-        this.state.dialogueQueue = exchanges;
-        this.state.isDialogueActive = true;
-
-        // If we have exchanges, show the continue button
-        if (exchanges.length > 0) {
-            this.elements.dialogueContinue.classList.remove('hidden');
+    /**
+     * Track deep chords played without finding the eighth voice
+     */
+    trackArendt(arendtAppears) {
+        if (arendtAppears) {
+            this.state.combosSinceArendt = 0;
+        } else if (!this.state.philosophersUnlocked.has('arendt')) {
+            this.state.combosSinceArendt += 1;
         }
     },
 
     /**
-     * Legacy resonance (concept-based) - kept for backward compatibility
+     * Every fifth deep chord without her, the machine hints at the
+     * eighth reel — inserted as a stage beat just before the concord.
      */
-    showLegacyResonance(concepts) {
-        const conceptKey = concepts.sort().join('-');
-        let resonance = GameData.resonances[conceptKey];
+    withArendtNudge(beats, arendtAppears) {
+        if (arendtAppears) return beats;
+        if (this.state.philosophersUnlocked.has('arendt')) return beats;
+        if (this.state.combosSinceArendt === 0 || this.state.combosSinceArendt % 5 !== 0) return beats;
 
-        if (!resonance) {
-            const phils = concepts.map(c => GameData.conceptPhilosophers[c]).filter(Boolean);
-            const uniquePhils = [...new Set(phils)].slice(0, 3);
+        const nudge = {
+            kind: 'stage',
+            arendt: true,
+            text: 'Somewhere in the machine, an eighth reel stirs... it listens for the chords where power talks too loudly among itself.',
+        };
+        beats.splice(beats.length - 1, 0, nudge);
+        return beats;
+    },
 
-            if (uniquePhils.length < 2) {
-                this.showSingleKeyResponse({ concept: concepts[0] });
-                return;
-            }
+    /**
+     * Build the typed beat sequence for an entry.
+     * Beats: title -> lines -> stage (tension/climax/finale/Arendt intro)
+     *        -> concord (the resolution payoff).
+     */
+    buildBeats(tier, entry, noteLetters) {
+        const beats = [];
+        const names = (entry.philosophers || [])
+            .map(id => GameData.philosophers[id]?.name)
+            .filter(Boolean);
 
-            this.showTwoKeyDialogue(concepts.slice(0, 2));
+        beats.push({
+            kind: 'title',
+            title: entry.title,
+            subtitle: entry.preamble || names.join('  ·  '),
+        });
+
+        const pushExchanges = (exchanges) => {
+            (exchanges || []).forEach(ex => {
+                beats.push({ kind: 'line', speaker: ex.speaker, text: ex.text });
+            });
+        };
+
+        if (tier === 'quartet') {
+            (entry.movements || []).forEach((mov, i) => {
+                if (mov.theme && (entry.movements.length > 1 || i > 0)) {
+                    beats.push({ kind: 'movement', text: mov.theme, index: i + 1 });
+                }
+                pushExchanges(mov.exchanges);
+            });
+        } else {
+            pushExchanges(entry.exchanges);
+        }
+
+        if (entry.arendtAppears && entry.arendtEntry) {
+            beats.push({ kind: 'stage', text: entry.arendtEntry.intro, arendt: true });
+            beats.push({ kind: 'line', speaker: 'arendt', text: entry.arendtEntry.line });
+        }
+
+        const tensionText = tier === 'duo' ? entry.tension
+            : tier === 'trio' ? entry.climax
+            : entry.finale;
+        if (tensionText) {
+            beats.push({ kind: 'stage', text: tensionText });
+        }
+
+        beats.push({ kind: 'concord', text: entry.resolution, noteLetters });
+
+        return beats;
+    },
+
+    // ========================================
+    // BEAT-DRIVEN DIALOGUE RENDERING
+    // ========================================
+
+    /**
+     * Begin a beat sequence
+     */
+    startBeats(beats) {
+        if (!beats || beats.length === 0) return;
+
+        this.stopTyping();
+        this.exitConcord();
+
+        this.state.beatQueue = [...beats];
+        this.state.beatTotal = beats.length;
+        this.state.beatIndex = 0;
+        this.state.isDialogueActive = true;
+        this.state.inputLockUntil = 0;
+
+        this.elements.dialogueContainer.classList.remove('hidden', 'interrupted');
+        this.renderBeatDots();
+        this.nextBeat();
+    },
+
+    /**
+     * Advance: complete typing first, then move to the next beat
+     */
+    advanceDialogue() {
+        if (!this.state.isDialogueActive) return;
+        if (Date.now() < this.state.inputLockUntil) return;
+
+        if (this.state.typing) {
+            this.completeTyping();
             return;
         }
 
-        resonance.philosophers.forEach(id => this.unlockPhilosopher(id));
+        if (this.state.beatQueue.length === 0) {
+            this.hideDialogue();
+            return;
+        }
 
-        const slots = ['left', 'center', 'right'];
-        resonance.philosophers.forEach((id, i) => {
-            if (slots[i]) {
-                this.showPhilosopher(id, slots[i]);
-            }
-        });
-
-        Audio.playSFX('harmony-chime');
-
-        const exchanges = resonance.positions.map(pos => ({
-            speaker: pos.philosopher,
-            text: pos.argument,
-            outcome: pos.outcome
-        }));
-
-        this.showDialogue('~ ' + resonance.title + ' ~', resonance.description, false);
-
-        this.state.dialogueQueue = exchanges;
-        this.state.isDialogueActive = true;
-        this.state.currentResonance = resonance;
+        this.nextBeat();
     },
+
+    /**
+     * Render the next beat in the queue
+     */
+    nextBeat() {
+        const beat = this.state.beatQueue.shift();
+        if (!beat) {
+            this.hideDialogue();
+            return;
+        }
+
+        this.state.currentBeat = beat;
+        this.state.beatIndex += 1;
+        this.updateBeatDots();
+
+        if (beat.kind !== 'line') {
+            this.setSpeaking(null);
+        }
+
+        const box = this.elements.dialogueBox;
+        box.classList.toggle('beat-title', beat.kind === 'title');
+        box.classList.toggle('beat-stage', beat.kind === 'stage' || beat.kind === 'movement');
+        box.classList.toggle('beat-arendt-intro', !!beat.arendt);
+
+        switch (beat.kind) {
+            case 'title': {
+                this.elements.speakerName.textContent = beat.title;
+                this.elements.speakerName.style.removeProperty('--speaker-color');
+                this.typeText(beat.subtitle || '');
+                break;
+            }
+            case 'movement': {
+                this.elements.speakerName.textContent = 'Movement ' + this.romanize(beat.index);
+                this.elements.speakerName.style.removeProperty('--speaker-color');
+                this.typeText(beat.text);
+                break;
+            }
+            case 'stage': {
+                this.elements.speakerName.textContent = '';
+                this.elements.speakerName.style.removeProperty('--speaker-color');
+                this.typeText(beat.text);
+                break;
+            }
+            case 'line': {
+                const philosopher = GameData.philosophers[beat.speaker];
+                this.elements.speakerName.textContent = philosopher ? philosopher.name : '';
+                if (philosopher) {
+                    this.elements.speakerName.style.setProperty('--speaker-color', philosopher.color);
+                }
+                if (beat.speaker === 'arendt' && !this.state.philosophersUnlocked.has('arendt')) {
+                    this.unlockPhilosopher('arendt');
+                }
+                if (beat.speaker === 'arendt' || beat.spotlight) {
+                    this.showPhilosopher(beat.speaker, 'center');
+                }
+                this.setSpeaking(beat.speaker);
+                AudioEngine.playMotif?.(beat.speaker);
+                this.typeText(beat.text);
+                break;
+            }
+            case 'concord': {
+                this.enterConcord(beat);
+                break;
+            }
+        }
+
+        this.updateContinueLabel(beat);
+    },
+
+    /**
+     * The payoff: dissonance resolves, the argument lands in concord
+     */
+    enterConcord(beat) {
+        const box = this.elements.dialogueBox;
+        box.classList.add('concord');
+        this.elements.gameScreen.classList.add('concord');
+
+        // Hairline ignites with the involved philosophers' ghost colors
+        const colors = (beat.noteLetters || [])
+            .map(n => GameData.philosophers[GameData.notePhilosophers[n]]?.color)
+            .filter(Boolean);
+        if (colors.length > 0) {
+            const gradient = 'linear-gradient(to right, transparent, ' + colors.join(', ') + ', transparent)';
+            box.style.setProperty('--concord-gradient', gradient);
+        }
+
+        this.elements.speakerName.textContent = '♮ Concord';
+        this.elements.speakerName.style.removeProperty('--speaker-color');
+
+        this.playConcordAudio(beat.noteLetters || []);
+        this.state.inputLockUntil = Date.now() + this.config.concordLockMs;
+
+        this.typeText(beat.text);
+    },
+
+    /**
+     * Concord audio: the held chord comes into tune
+     * (upgraded by the audio engine's resolveConcord when available)
+     */
+    playConcordAudio(noteLetters) {
+        const held = (typeof Mellotron !== 'undefined' && Mellotron.getPressedKeys)
+            ? Mellotron.getPressedKeys().map(k => k.midiNote)
+            : [];
+        if (AudioEngine.resolveConcord) {
+            AudioEngine.resolveConcord(held, noteLetters);
+        } else {
+            AudioEngine.playSFX('harmony-chime');
+        }
+    },
+
+    /**
+     * Remove concord staging from the scene
+     */
+    exitConcord() {
+        this.elements.dialogueBox?.classList.remove('concord');
+        this.elements.gameScreen?.classList.remove('concord');
+    },
+
+    /**
+     * Update the continue button's label for the current beat
+     */
+    updateContinueLabel(beat) {
+        const btn = this.elements.dialogueContinue;
+        if (!btn) return;
+
+        const next = this.state.beatQueue[0];
+        let label = 'Continue';
+        if (beat.kind === 'concord') {
+            label = 'Let it ring';
+        } else if (next && next.kind === 'concord') {
+            label = 'Resolve';
+        } else if (beat.kind === 'title') {
+            label = 'Listen';
+        }
+        btn.textContent = label;
+        btn.classList.remove('hidden');
+    },
+
+    /**
+     * Beat progress dots
+     */
+    renderBeatDots() {
+        const el = this.elements.beatProgress;
+        if (!el) return;
+        if (this.state.beatTotal <= 1) {
+            el.innerHTML = '';
+            return;
+        }
+        let html = '';
+        for (let i = 0; i < this.state.beatTotal; i++) {
+            html += '<span class="beat-dot"></span>';
+        }
+        el.innerHTML = html;
+    },
+
+    updateBeatDots() {
+        const el = this.elements.beatProgress;
+        if (!el) return;
+        const dots = el.querySelectorAll('.beat-dot');
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('done', i < this.state.beatIndex);
+        });
+    },
+
+    /**
+     * Typewriter reveal
+     */
+    typeText(text) {
+        this.stopTyping();
+        const el = this.elements.dialogueText;
+        this.state.typingFull = text;
+
+        if (this.reducedMotion || !text) {
+            el.textContent = text;
+            return;
+        }
+
+        el.textContent = '';
+        this.state.typing = true;
+        let i = 0;
+        // Slightly faster for long passages so quartets don't drag
+        const speed = text.length > 240 ? Math.max(7, this.config.dialogueTypingSpeed - 5)
+            : this.config.dialogueTypingSpeed;
+        this.state.typingTimer = setInterval(() => {
+            i += 1;
+            el.textContent = text.slice(0, i);
+            if (i >= text.length) {
+                this.stopTyping();
+            }
+        }, speed);
+    },
+
+    completeTyping() {
+        this.stopTyping();
+        this.elements.dialogueText.textContent = this.state.typingFull;
+    },
+
+    stopTyping() {
+        if (this.state.typingTimer) {
+            clearInterval(this.state.typingTimer);
+            this.state.typingTimer = null;
+        }
+        this.state.typing = false;
+    },
+
+    /**
+     * New key presses fade out a running dialogue instead of clobbering it
+     */
+    interruptDialogue() {
+        if (!this.state.isDialogueActive) return;
+
+        this.stopTyping();
+        this.state.beatQueue = [];
+        this.exitConcord();
+
+        const container = this.elements.dialogueContainer;
+        container.classList.add('interrupted');
+        setTimeout(() => {
+            if (container.classList.contains('interrupted')) {
+                container.classList.add('hidden');
+                container.classList.remove('interrupted');
+            }
+        }, 220);
+        this.state.isDialogueActive = false;
+    },
+
+    /**
+     * Hide dialogue box
+     */
+    hideDialogue() {
+        this.stopTyping();
+        this.exitConcord();
+        this.setSpeaking(null);
+        this.elements.dialogueContainer.classList.add('hidden');
+        this.elements.dialogueContainer.classList.remove('interrupted');
+        this.state.isDialogueActive = false;
+        this.state.beatQueue = [];
+        this.state.currentBeat = null;
+        this.state.isReplay = false;
+
+        if (this.state.activeKeys.length === 0) {
+            this.hidePhilosophers();
+        }
+    },
+
+    // ========================================
+    // PHILOSOPHER PRESENCE
+    // ========================================
 
     /**
      * Show a philosopher portrait
@@ -801,25 +1143,22 @@ const Game = {
         const slot = this.elements['philosopher' + position.charAt(0).toUpperCase() + position.slice(1)];
         if (!slot) return;
 
-        // Create portrait element
         slot.innerHTML = '';
         const portrait = document.createElement('div');
         portrait.className = `philosopher-portrait ${philosopherId}`;
-        portrait.style.backgroundColor = philosopher.color;
-        portrait.style.opacity = '0.8';
-        portrait.style.borderRadius = '50%';
-        portrait.style.boxShadow = `0 0 30px ${philosopher.color}`;
-
-        // If we have an actual image, use it
-        if (philosopher.portrait) {
-            portrait.style.backgroundImage = `url(${philosopher.portrait})`;
+        if (typeof Portraits !== 'undefined' && Portraits.render) {
+            portrait.innerHTML = Portraits.render(philosopherId);
+        } else {
+            portrait.style.backgroundColor = philosopher.color;
+            portrait.style.opacity = '0.8';
+            portrait.style.borderRadius = '50%';
+            portrait.style.boxShadow = `0 0 30px ${philosopher.color}`;
         }
 
         slot.appendChild(portrait);
         slot.classList.add('visible');
 
-        // Play appear sound
-        Audio.playSFX('ghost-appear');
+        AudioEngine.playSFX('ghost-appear');
     },
 
     /**
@@ -829,145 +1168,27 @@ const Game = {
         ['Left', 'Center', 'Right'].forEach(pos => {
             const slot = this.elements['philosopher' + pos];
             if (slot) {
-                slot.classList.remove('visible');
+                slot.classList.remove('visible', 'speaking');
             }
         });
     },
 
     /**
-     * Show dialogue box
+     * Spotlight whichever ghost is currently speaking
      */
-    showDialogue(speaker, text, canContinue = true) {
-        this.state.isDialogueActive = true;
-
-        // Update content
-        this.elements.speakerName.textContent = speaker;
-        this.elements.dialogueText.textContent = text;
-
-        // Show/hide continue button
-        this.elements.dialogueContinue.classList.toggle('hidden', !canContinue);
-        this.elements.dialogueChoices.classList.add('hidden');
-
-        // Show container
-        this.elements.dialogueContainer.classList.remove('hidden');
-    },
-
-    /**
-     * Show dialogue with choices
-     */
-    showDialogueWithChoices(choices) {
-        this.elements.dialogueContinue.classList.add('hidden');
-        this.elements.dialogueChoices.classList.remove('hidden');
-        this.elements.dialogueChoices.innerHTML = '';
-
-        choices.forEach((choice, index) => {
-            const button = document.createElement('button');
-            button.className = 'dialogue-choice';
-            button.textContent = choice.text;
-            button.addEventListener('click', () => this.selectChoice(choice, index));
-            this.elements.dialogueChoices.appendChild(button);
+    setSpeaking(philosopherId) {
+        ['Left', 'Center', 'Right'].forEach(pos => {
+            const slot = this.elements['philosopher' + pos];
+            if (!slot) return;
+            const speaking = philosopherId &&
+                slot.querySelector('.philosopher-portrait.' + philosopherId) !== null;
+            slot.classList.toggle('speaking', !!speaking);
         });
     },
 
-    /**
-     * Start a dialogue sequence
-     */
-    startDialogueSequence(exchanges) {
-        this.state.dialogueQueue = [...exchanges];
-        this.state.currentExchange = 0;
-        this.state.isDialogueActive = true;
-        this.advanceDialogue();
-    },
-
-    /**
-     * Advance to next dialogue in sequence
-     */
-    advanceDialogue() {
-        if (this.state.dialogueQueue.length === 0) {
-            // Check if this is a resonance with choices
-            if (this.state.currentResonance) {
-                this.showResonanceChoices();
-                return;
-            }
-
-            // End dialogue
-            this.hideDialogue();
-            return;
-        }
-
-        const exchange = this.state.dialogueQueue.shift();
-        const philosopher = GameData.philosophers[exchange.speaker];
-
-        if (philosopher) {
-            this.showDialogue(philosopher.name, exchange.text);
-
-            // Store outcome if present
-            if (exchange.outcome) {
-                exchange._outcome = exchange.outcome;
-            }
-        }
-    },
-
-    /**
-     * Show resonance choice buttons
-     */
-    showResonanceChoices() {
-        const resonance = this.state.currentResonance;
-        if (!resonance) return;
-
-        this.elements.speakerName.textContent = 'Choose Your Position';
-        this.elements.dialogueText.textContent = 'Whose argument resonates with you?';
-
-        const choices = resonance.positions.map(pos => {
-            const philosopher = GameData.philosophers[pos.philosopher];
-            return {
-                text: `Side with ${philosopher.name}`,
-                philosopher: pos.philosopher,
-                outcome: pos.outcome
-            };
-        });
-
-        this.showDialogueWithChoices(choices);
-    },
-
-    /**
-     * Handle choice selection
-     */
-    selectChoice(choice, index) {
-        // Record choice
-        this.state.choices.push({
-            resonance: this.state.currentResonance?.title,
-            choice: choice.philosopher,
-            outcome: choice.outcome
-        });
-
-        // Apply outcome to harmony balance
-        if (choice.outcome) {
-            const shift = (choice.outcome.freedom || 0) * 5 - (choice.outcome.order || 0) * 5;
-            this.adjustHarmony(shift);
-        }
-
-        // Play feedback sound
-        Audio.playSFX('harmony-chime');
-
-        // Clear resonance state
-        this.state.currentResonance = null;
-
-        // Hide dialogue
-        this.hideDialogue();
-
-        // Check for game end
-        this.checkGameEnd();
-    },
-
-    /**
-     * Hide dialogue box
-     */
-    hideDialogue() {
-        this.elements.dialogueContainer.classList.add('hidden');
-        this.state.isDialogueActive = false;
-        this.state.dialogueQueue = [];
-    },
+    // ========================================
+    // RESONANCE + PROGRESSION
+    // ========================================
 
     /**
      * Unlock a philosopher
@@ -976,6 +1197,9 @@ const Game = {
         if (!this.state.philosophersUnlocked.has(philosopherId)) {
             this.state.philosophersUnlocked.add(philosopherId);
             GameData.philosophers[philosopherId].unlocked = true;
+            if (philosopherId === 'arendt' && typeof Mellotron !== 'undefined') {
+                Mellotron.render(); // the Eighth Key begins to glow
+            }
             this.updateUI();
             this.saveState();
         }
@@ -983,19 +1207,14 @@ const Game = {
 
     /**
      * Add resonance to a philosopher
-     * This is the core mechanic - every engagement increases resonance
      */
     addResonance(philosopherId, amount) {
         if (!this.state.resonance.hasOwnProperty(philosopherId)) return;
 
-        // Increase resonance (max 100)
         this.state.resonance[philosopherId] = Math.min(100, this.state.resonance[philosopherId] + amount);
 
-        // Update the UI
         this.updateResonanceDisplay();
         this.saveState();
-
-        // Check for ending conditions
         this.checkGameEnd();
     },
 
@@ -1003,11 +1222,10 @@ const Game = {
      * Get the top resonating philosophers
      */
     getTopResonances(count = 3) {
-        const sorted = Object.entries(this.state.resonance)
+        return Object.entries(this.state.resonance)
             .filter(([id, val]) => val > 0)
             .sort((a, b) => b[1] - a[1])
             .slice(0, count);
-        return sorted;
     },
 
     /**
@@ -1031,10 +1249,11 @@ const Game = {
 
             const percentage = Math.min(100, value);
             const color = philosopher.color || '#D4A574';
+            const shortName = philosopher.name.split(' ').pop();
 
             html += `
                 <div class="resonance-bar-container">
-                    <div class="resonance-bar-label">${philosopher.name}</div>
+                    <div class="resonance-bar-label">${shortName}</div>
                     <div class="resonance-bar-track">
                         <div class="resonance-bar-fill" style="width: ${percentage}%; background: ${color};"></div>
                     </div>
@@ -1050,66 +1269,54 @@ const Game = {
      * Update UI elements
      */
     updateUI() {
-        // Update unlocked count
         if (this.elements.unlockedCount) {
             this.elements.unlockedCount.textContent = this.state.philosophersUnlocked.size;
         }
-
-        // Update resonance display
         this.updateResonanceDisplay();
     },
 
     /**
-     * Check if game should end
+     * When the thresholds are met, the ending is invited — never forced.
      */
     checkGameEnd() {
-        // Count philosophers with meaningful resonance (> 30)
+        if (this.state.endingAvailable) return;
+
         const meaningfulConnections = Object.values(this.state.resonance)
             .filter(val => val >= 30).length;
 
-        // End when at least 3 meaningful connections and 15+ unique combinations played
         if (meaningfulConnections >= 3 && this.state.combinationsPlayed.size >= 15) {
-            setTimeout(() => this.triggerEnding(), 1000);
+            this.state.endingAvailable = true;
+            this.saveState();
+            this.elements.finalChord?.classList.remove('hidden');
         }
     },
 
     /**
-     * Trigger the ending sequence
+     * Trigger the ending sequence (via the Final Chord button)
      */
     triggerEnding() {
-        // Find the philosopher(s) with highest resonance
         const topResonances = this.getTopResonances(3);
+        if (topResonances.length === 0) return;
 
-        if (topResonances.length === 0) {
-            return; // Shouldn't happen, but safety check
-        }
+        const [topPhilId] = topResonances[0];
 
-        const [topPhilId, topValue] = topResonances[0];
-        const topPhilosopher = GameData.philosophers[topPhilId];
-
-        // Determine ending type based on dominant philosopher
         let endingType;
         if (topPhilId === 'hobbes' || topPhilId === 'marx') {
             endingType = 'order';
         } else if (topPhilId === 'locke' || topPhilId === 'mill' || topPhilId === 'voltaire') {
             endingType = 'freedom';
         } else if (topPhilId === 'arendt') {
-            endingType = 'witness'; // Special Arendt ending
+            endingType = 'witness';
         } else {
             endingType = 'balance';
         }
 
-        // Get base ending, with fallback
-        let ending = GameData.endings[endingType] || GameData.endings['balance'];
-
-        // Create personalized ending text
+        const ending = GameData.endings[endingType] || GameData.endings['balance'];
         const topNames = topResonances.map(([id]) => GameData.philosophers[id]?.name || id).join(', ');
 
-        // Update ending screen
         this.elements.endingTitle.textContent = ending.title;
         this.elements.endingText.textContent = ending.text;
 
-        // Add resonance summary
         let summaryHtml = `<em>${ending.philosophyQuote}</em>`;
         summaryHtml += `<div class="ending-resonance">`;
         summaryHtml += `<p>Your strongest connections: <strong>${topNames}</strong></p>`;
@@ -1117,46 +1324,153 @@ const Game = {
         summaryHtml += `</div>`;
         this.elements.endingPhilosophy.innerHTML = summaryHtml;
 
-        // Show ending
+        this.hideDialogue();
         this.hidePhilosophers();
-        Audio.stopAll();
-        Audio.playSFX('harmony-chime');
+        if (typeof Mellotron !== 'undefined' && Mellotron.releaseAll) {
+            Mellotron.releaseAll();
+        }
+        AudioEngine.stopAll();
+        AudioEngine.stopRoomTone?.();
+        AudioEngine.playSFX('harmony-chime');
         this.showScreen('ending');
+    },
 
-        // Clear saved state
-        this.clearState();
+    // ========================================
+    // CODEX
+    // ========================================
+
+    // ========================================
+    // THE TAPE ARCHIVE
+    // Every debate you complete is recorded to a reel. Replay any of them.
+    // ========================================
+
+    openArchive() {
+        AudioEngine.playSFX('page-turn');
+        this.state.archiveOpen = true;
+        this.renderArchive();
+        document.getElementById('archive-modal')?.classList.remove('hidden');
+    },
+
+    closeArchive() {
+        this.state.archiveOpen = false;
+        document.getElementById('archive-modal')?.classList.add('hidden');
+    },
+
+    renderArchive() {
+        const sections = document.getElementById('archive-sections');
+        const countEl = document.getElementById('archive-count');
+        if (!sections || typeof Syntheses === 'undefined') return;
+
+        const played = this.state.combinationsPlayed;
+        const tiers = [
+            ['Duets', Syntheses.twoNote, 'duo_'.length],
+            ['Trios', Syntheses.threeNote, 'trio_'.length],
+            ['Quartets', Syntheses.fourNote, 'quartet_'.length],
+        ];
+
+        let discovered = 0, total = 0;
+        let html = '';
+
+        for (const [label, table, prefixLen] of tiers) {
+            const keys = Object.keys(table);
+            const found = keys.filter(k => played.has(k)).length;
+            discovered += found;
+            total += keys.length;
+
+            html += `<div class="archive-tier"><h3>${label} <span>${found} / ${keys.length}</span></h3><div class="reel-grid">`;
+            for (const key of keys) {
+                const entry = table[key];
+                const letters = key.slice(prefixLen).split('_');
+                if (played.has(key)) {
+                    const chord = typeof ChordDetection !== 'undefined'
+                        ? ChordDetection.getChordDisplay(letters).fullChordName : '';
+                    html += `
+                        <div class="reel-card discovered" data-key="${key}" title="Play this tape">
+                            <div class="reel-disc"></div>
+                            <div class="reel-title">${entry.title}</div>
+                            <div class="reel-notes">${letters.join(' · ')}${chord ? ' — ' + chord : ''}</div>
+                        </div>`;
+                } else {
+                    html += `
+                        <div class="reel-card blank">
+                            <div class="reel-disc"></div>
+                            <div class="reel-title">unlabeled</div>
+                            <div class="reel-notes">${letters.length} voices</div>
+                        </div>`;
+                }
+            }
+            html += '</div></div>';
+        }
+
+        // The council reel, if the machine has sat in session
+        if (played.has('council') && Syntheses.council) {
+            html += `<div class="archive-tier"><h3>Session Master <span>1 / 1</span></h3><div class="reel-grid">
+                <div class="reel-card discovered reel-card--council" data-key="council" title="Play this tape">
+                    <div class="reel-disc"></div>
+                    <div class="reel-title">${Syntheses.council.title}</div>
+                    <div class="reel-notes">C · D · E · F · G · A · B</div>
+                </div></div></div>`;
+        }
+
+        sections.innerHTML = html;
+        if (countEl) {
+            countEl.textContent = `${discovered} of ${total} reels labeled`;
+        }
+
+        sections.querySelectorAll('.reel-card.discovered').forEach(card => {
+            card.addEventListener('click', () => this.replayCombo(card.dataset.key));
+        });
     },
 
     /**
-     * Open the Philosopher Codex
+     * Replay a recorded debate from the archive (no resonance, no unlocks)
      */
+    replayCombo(key) {
+        this.closeArchive();
+        this.state.isReplay = true;
+
+        if (key === 'council') {
+            this.showFullCouncil(['C', 'D', 'E', 'F', 'G', 'A', 'B']);
+            return;
+        }
+
+        let tier, table, prefixLen;
+        if (key.startsWith('duo_')) { tier = 'duo'; table = Syntheses.twoNote; prefixLen = 4; }
+        else if (key.startsWith('trio_')) { tier = 'trio'; table = Syntheses.threeNote; prefixLen = 5; }
+        else { tier = 'quartet'; table = Syntheses.fourNote; prefixLen = 8; }
+
+        const entry = table[key];
+        if (!entry) return;
+
+        const letters = key.slice(prefixLen).split('_');
+        const philosophers = letters.map(l => GameData.notePhilosophers[l]).filter(Boolean);
+        const slots = ['left', 'center', 'right'];
+        philosophers.slice(0, 3).forEach((id, i) => this.showPhilosopher(id, slots[i]));
+
+        // The tape starts: a soft arpeggio of the chord it holds
+        AudioEngine.playChime?.(AudioEngine.chimeFreqsFromLetters(letters), 0.1);
+
+        this.startBeats(this.buildBeats(tier, entry, letters));
+    },
+
     openCodex() {
-        Audio.playSFX('page-turn');
+        AudioEngine.playSFX('page-turn');
         this.state.codexOpen = true;
         this.renderCodexGrid();
         this.elements.codexModal.classList.remove('hidden');
         this.elements.codexDetail.classList.add('hidden');
     },
 
-    /**
-     * Close the Codex
-     */
     closeCodex() {
         this.state.codexOpen = false;
         this.elements.codexModal.classList.add('hidden');
     },
 
-    /**
-     * Show the Codex grid (from detail view)
-     */
     showCodexGrid() {
         this.elements.codexDetail.classList.add('hidden');
         this.elements.codexGrid.classList.remove('hidden');
     },
 
-    /**
-     * Render the Codex grid of philosopher cards
-     */
     renderCodexGrid() {
         const grid = this.elements.codexGrid;
         if (!grid) return;
@@ -1172,18 +1486,26 @@ const Game = {
             const resonance = this.state.resonance[id] || 0;
             const color = philosopher.color || '#D4A574';
 
+            const portrait = (isUnlocked && typeof Portraits !== 'undefined' && Portraits.render)
+                ? Portraits.render(id)
+                : (isUnlocked ? philosopher.name.charAt(0) : (id === 'arendt' ? '♮' : '?'));
+
+            // The locked eighth card is a riddle, not a blank
+            const lockedName = id === 'arendt' ? 'The Eighth Reel' : 'Unknown';
+            const lockedHint = id === 'arendt'
+                ? 'She listens when power talks too loudly among itself.'
+                : 'Play to discover';
+
             html += `
                 <div class="codex-card ${isUnlocked ? 'unlocked' : 'locked'}"
                      data-philosopher="${id}"
                      style="--phil-color: ${color}">
-                    <div class="codex-card-portrait">
-                        ${isUnlocked ? philosopher.name.charAt(0) : '?'}
-                    </div>
+                    <div class="codex-card-portrait">${portrait}</div>
                     <div class="codex-card-name">
-                        ${isUnlocked ? philosopher.name : 'Unknown'}
+                        ${isUnlocked ? philosopher.name : lockedName}
                     </div>
                     <div class="codex-card-resonance">
-                        ${isUnlocked ? `Resonance: ${Math.round(resonance)}` : 'Play to discover'}
+                        ${isUnlocked ? `Resonance: ${Math.round(resonance)}` : lockedHint}
                     </div>
                 </div>
             `;
@@ -1191,7 +1513,6 @@ const Game = {
 
         grid.innerHTML = html;
 
-        // Add click handlers
         grid.querySelectorAll('.codex-card.unlocked').forEach(card => {
             card.addEventListener('click', () => {
                 this.showCodexDetail(card.dataset.philosopher);
@@ -1199,9 +1520,6 @@ const Game = {
         });
     },
 
-    /**
-     * Show detailed view for a philosopher
-     */
     showCodexDetail(philosopherId) {
         const philosopher = GameData.philosophers[philosopherId];
         if (!philosopher) return;
@@ -1209,7 +1527,6 @@ const Game = {
         const resonance = this.state.resonance[philosopherId] || 0;
         const color = philosopher.color || '#D4A574';
 
-        // Get note key for this philosopher
         let noteKey = '';
         for (const [note, id] of Object.entries(GameData.notePhilosophers)) {
             if (id === philosopherId) {
@@ -1218,20 +1535,22 @@ const Game = {
             }
         }
 
-        // Build detail content
+        const portrait = (typeof Portraits !== 'undefined' && Portraits.render)
+            ? Portraits.render(philosopherId)
+            : philosopher.name.charAt(0);
+
         let html = `
             <div class="codex-detail-header" style="--phil-color: ${color}">
-                <div class="codex-detail-portrait">${philosopher.name.charAt(0)}</div>
+                <div class="codex-detail-portrait">${portrait}</div>
                 <div class="codex-detail-info">
                     <h3>${philosopher.name}</h3>
-                    <p class="codex-detail-key">Key: ${noteKey}</p>
+                    <p class="codex-detail-key">${noteKey ? 'Key: ' + noteKey : 'The hidden eighth voice'}</p>
                     <p class="codex-detail-resonance">Resonance: ${Math.round(resonance)}</p>
                 </div>
             </div>
             <div class="codex-detail-body">
         `;
 
-        // Basic info (always shown)
         const codexEntry = GameData.philosopherCodex?.[philosopherId];
         if (codexEntry) {
             html += `<div class="codex-section">
@@ -1239,7 +1558,6 @@ const Game = {
                 <p>${codexEntry.basic}</p>
             </div>`;
 
-            // Insights (shown at resonance > 25)
             if (resonance >= 25 && codexEntry.insight) {
                 html += `<div class="codex-section">
                     <h4>Insight</h4>
@@ -1247,7 +1565,6 @@ const Game = {
                 </div>`;
             }
 
-            // Deep knowledge (shown at resonance > 50)
             if (resonance >= 50 && codexEntry.deep) {
                 html += `<div class="codex-section">
                     <h4>Deep Connection</h4>
@@ -1255,7 +1572,6 @@ const Game = {
                 </div>`;
             }
 
-            // Hint about combinations
             if (codexEntry.hint) {
                 html += `<div class="codex-section codex-hint">
                     <h4>Synthesis Hint</h4>
@@ -1263,7 +1579,6 @@ const Game = {
                 </div>`;
             }
         } else {
-            // Fallback if no codex entry
             html += `<div class="codex-section">
                 <p>A philosopher whose voice echoes through history...</p>
                 <p>Continue playing to discover more.</p>
@@ -1277,34 +1592,39 @@ const Game = {
         this.elements.codexDetail.classList.remove('hidden');
     },
 
-    /**
-     * Save game state to localStorage
-     */
+    // ========================================
+    // PERSISTENCE
+    // ========================================
+
     saveState() {
         const saveData = {
             philosophersUnlocked: Array.from(this.state.philosophersUnlocked),
             resonance: this.state.resonance,
             combinationsPlayed: Array.from(this.state.combinationsPlayed),
-            currentNoteIndex: this.state.currentNoteIndex,
-            choices: this.state.choices,
+            endingAvailable: this.state.endingAvailable,
+            onboardingStage: this.state.onboardingStage,
+            combosSinceArendt: this.state.combosSinceArendt,
+            arendtKeyPresses: this.state.arendtKeyPresses,
         };
-        localStorage.setItem('mellotronSave', JSON.stringify(saveData));
+        try {
+            localStorage.setItem('mellotronSave', JSON.stringify(saveData));
+        } catch (e) {
+            // Storage unavailable (private mode, iframe restrictions) — play on
+        }
     },
 
-    /**
-     * Load game state from localStorage
-     */
     loadState() {
         try {
             const saveData = JSON.parse(localStorage.getItem('mellotronSave'));
             if (saveData) {
                 this.state.philosophersUnlocked = new Set(saveData.philosophersUnlocked || []);
-                this.state.resonance = saveData.resonance || this.state.resonance;
+                this.state.resonance = Object.assign(this.state.resonance, saveData.resonance || {});
                 this.state.combinationsPlayed = new Set(saveData.combinationsPlayed || []);
-                this.state.currentNoteIndex = saveData.currentNoteIndex ?? 0;
-                this.state.choices = saveData.choices || [];
+                this.state.endingAvailable = !!saveData.endingAvailable;
+                this.state.onboardingStage = saveData.onboardingStage || 0;
+                this.state.combosSinceArendt = saveData.combosSinceArendt || 0;
+                this.state.arendtKeyPresses = saveData.arendtKeyPresses || 0;
 
-                // Update GameData with unlocked state
                 this.state.philosophersUnlocked.forEach(id => {
                     if (GameData.philosophers[id]) {
                         GameData.philosophers[id].unlocked = true;
@@ -1314,15 +1634,21 @@ const Game = {
                 this.updateUI();
             }
         } catch (e) {
-            console.log('No saved state found');
+            // No saved state
         }
     },
 
-    /**
-     * Clear saved state
-     */
     clearState() {
-        localStorage.removeItem('mellotronSave');
+        try {
+            localStorage.removeItem('mellotronSave');
+        } catch (e) { /* ignore */ }
+    },
+
+    /**
+     * Small roman numeral helper for movement markers
+     */
+    romanize(n) {
+        return ['', 'I', 'II', 'III', 'IV'][n] || String(n);
     }
 };
 

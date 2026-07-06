@@ -10,6 +10,17 @@ const Mellotron = {
     pressedKeys: new Set(),
     hoverKey: null,
 
+    // Animation state (reels spin + tape lamps pulse while keys are held)
+    animating: false,
+    reelAngle: 0,
+    lampPhase: 0,
+    lastFrameTime: 0,
+    reducedMotion: false,
+
+    // Keys the machine is haunting (idle self-play highlights)
+    hauntedKeys: new Set(),
+    hauntTimeout: null,
+
     // Mellotron dimensions - sized to fit 30 keys (18 white + 12 black)
     config: {
         width: 600,
@@ -23,12 +34,12 @@ const Mellotron = {
         startNote: 48, // C3 in MIDI
     },
 
-    // Wood and aesthetic colors
+    // Wood and aesthetic colors — deeper shadows for the dark stage
     colors: {
-        woodDark: '#4A3728',
-        woodMid: '#6B5344',
-        woodLight: '#8B7355',
-        woodHighlight: '#A08060',
+        woodDark: '#3E2D20',
+        woodMid: '#5E4836',
+        woodLight: '#7E644A',
+        woodHighlight: '#96785C',
         cream: '#F5F0E1',
         ivory: '#FFFFF0',
         ivoryPressed: '#E8E0C8',
@@ -36,7 +47,8 @@ const Mellotron = {
         ebonyPressed: '#333333',
         gold: '#D4A574',
         goldDark: '#B8864A',
-        shadow: '#2C2C2C',
+        shadow: '#241A12',
+        rimLight: 'rgba(248, 244, 235, 0.18)',
         glow: 'rgba(212, 165, 116, 0.6)',
     },
 
@@ -51,12 +63,59 @@ const Mellotron = {
         }
 
         this.ctx = this.canvas.getContext('2d');
+        this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
         this.setupCanvas();
         this.generateKeys();
         this.setupEventListeners();
         this.render();
+    },
 
-        console.log('Mellotron initialized with', this.keys.length, 'keys');
+    /**
+     * Run the reel/lamp animation only while keys are held
+     */
+    startAnimation() {
+        if (this.animating || this.reducedMotion) return;
+        this.animating = true;
+        this.lastFrameTime = 0;
+        requestAnimationFrame(ts => this.animate(ts));
+    },
+
+    stopAnimation() {
+        this.animating = false;
+        this.render();
+    },
+
+    animate(ts) {
+        if (!this.animating) return;
+        const dt = this.lastFrameTime ? Math.min(0.05, (ts - this.lastFrameTime) / 1000) : 0;
+        this.lastFrameTime = ts;
+        this.reelAngle += dt * 1.6;
+        this.lampPhase += dt * 4.5;
+        this.render();
+        requestAnimationFrame(t => this.animate(t));
+    },
+
+    /**
+     * The machine plays itself: shimmer the mid-octave keys of a chord
+     * nobody has discovered yet
+     */
+    hauntLetters(letters, duration) {
+        this.hauntedKeys = new Set(
+            this.keys
+                .filter(k => !k.isBlack && k.octaveLevel === 'mid' && letters.includes(k.noteLetter))
+                .map(k => k.index)
+        );
+        this.startAnimation();
+        this.render();
+
+        if (this.hauntTimeout) clearTimeout(this.hauntTimeout);
+        this.hauntTimeout = setTimeout(() => {
+            this.hauntedKeys.clear();
+            if (this.pressedKeys.size === 0) {
+                this.stopAnimation();
+            }
+            this.render();
+        }, duration);
     },
 
     /**
@@ -132,7 +191,6 @@ const Mellotron = {
                 width: width,
                 height: height,
                 pressed: false,
-                concept: this.getConceptForKey(i),
             });
         }
 
@@ -175,22 +233,15 @@ const Mellotron = {
     },
 
     /**
-     * Get philosophical concept for a key
+     * Which Mellotron voice a key speaks with — each philosopher has
+     * their own instrument; black keys sing as strings.
      */
-    getConceptForKey(index) {
-        // Map keys to philosophical concepts
-        const concepts = [
-            // Lower register - Human Nature (C3-B3)
-            'nature', 'fear', 'reason', 'passion', 'virtue', 'vice',
-            'self', 'other', 'society', 'individual', 'freedom', 'constraint',
-            // Middle register - Government & Society (C4-B4)
-            'state', 'anarchy', 'democracy', 'monarchy', 'republic', 'tyranny',
-            'law', 'justice', 'power', 'authority', 'consent', 'force',
-            // Upper register - Rights & Values (C5-F5)
-            'property', 'liberty', 'equality', 'security', 'expression', 'assembly'
-        ];
-
-        return concepts[index] || 'unknown';
+    getInstrumentForKey(key) {
+        const philosopherId = this.getPhilosopherForKey(key);
+        if (philosopherId && typeof GameData !== 'undefined') {
+            return GameData.philosophers[philosopherId]?.instrument || 'strings';
+        }
+        return 'strings';
     },
 
     /**
@@ -243,9 +294,9 @@ const Mellotron = {
         this.canvas.addEventListener('touchend', (e) => this.handleTouchEnd(e));
         this.canvas.addEventListener('touchmove', (e) => this.handleTouchMove(e), { passive: false });
 
-        // Keyboard events (computer keyboard to mellotron mapping)
+        // Keyboard events (computer keyboard to mellotron mapping).
+        // Keys latch on keydown, same as clicking — press again to lift.
         document.addEventListener('keydown', (e) => this.handleKeyDown(e));
-        document.addEventListener('keyup', (e) => this.handleKeyUp(e));
     },
 
     /**
@@ -388,28 +439,13 @@ const Mellotron = {
         const keyIndex = keyMap[e.key.toLowerCase()];
         if (keyIndex !== undefined && keyIndex < this.keys.length) {
             const key = this.keys.find(k => k.index === keyIndex);
-            if (key && !this.pressedKeys.has(key.index)) {
-                this.pressKey(key);
-            }
-        }
-    },
-
-    /**
-     * Handle keyboard key up
-     */
-    handleKeyUp(e) {
-        const keyMap = {
-            'z': 0, 'x': 2, 'c': 4, 'v': 5, 'b': 7, 'n': 9, 'm': 11, ',': 12,
-            's': 1, 'd': 3, 'g': 6, 'h': 8, 'j': 10, 'l': 13,
-            'q': 12, 'w': 14, 'e': 16, 'r': 17, 't': 19, 'y': 21, 'u': 23, 'i': 24,
-            '2': 13, '3': 15, '5': 18, '6': 20, '7': 22, '9': 25
-        };
-
-        const keyIndex = keyMap[e.key.toLowerCase()];
-        if (keyIndex !== undefined) {
-            const key = this.keys.find(k => k.index === keyIndex);
             if (key) {
-                this.releaseKey(key);
+                // Toggle-latch, same as mouse/touch
+                if (key.pressed) {
+                    this.releaseKey(key);
+                } else {
+                    this.pressKey(key);
+                }
             }
         }
     },
@@ -425,16 +461,17 @@ const Mellotron = {
         this.render();
 
         // Trigger audio and game logic
-        if (typeof Audio !== 'undefined' && Audio.playNote) {
-            Audio.playNote(key.midiNote, key.concept);
+        if (typeof AudioEngine !== 'undefined' && AudioEngine.playNote) {
+            AudioEngine.playNote(key.midiNote, this.getInstrumentForKey(key));
         }
 
         if (typeof Game !== 'undefined' && Game.onKeyPress) {
             Game.onKeyPress(key);
         }
 
-        // Add glow to container
+        // Add glow to container; wake the reels
         document.getElementById('mellotron-container')?.classList.add('active');
+        this.startAnimation();
     },
 
     /**
@@ -448,18 +485,26 @@ const Mellotron = {
         this.render();
 
         // Stop audio
-        if (typeof Audio !== 'undefined' && Audio.stopNote) {
-            Audio.stopNote(key.midiNote);
+        if (typeof AudioEngine !== 'undefined' && AudioEngine.stopNote) {
+            AudioEngine.stopNote(key.midiNote);
         }
 
         if (typeof Game !== 'undefined' && Game.onKeyRelease) {
             Game.onKeyRelease(key);
         }
 
-        // Remove glow if no keys pressed
+        // Remove glow if no keys pressed; let the reels rest
         if (this.pressedKeys.size === 0) {
             document.getElementById('mellotron-container')?.classList.remove('active');
+            this.stopAnimation();
         }
+    },
+
+    /**
+     * Release every latched key
+     */
+    releaseAll() {
+        this.getPressedKeys().forEach(key => this.releaseKey(key));
     },
 
     /**
@@ -509,6 +554,14 @@ const Mellotron = {
         ctx.beginPath();
         ctx.roundRect(10, 10, width - 20, height - 20, 15);
         ctx.fill();
+
+        // Rim light: the stage light catching the top edge of the case
+        ctx.strokeStyle = this.colors.rimLight;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(26, 11);
+        ctx.lineTo(width - 26, 11);
+        ctx.stroke();
 
         // Top panel (where tape mechanisms would be)
         const topGradient = ctx.createLinearGradient(0, 20, 0, 160);
@@ -638,6 +691,36 @@ const Mellotron = {
             }
         }
 
+        // Haunted shimmer: the machine hinting at an unplayed chord
+        if (!key.pressed && this.hauntedKeys.has(key.index)) {
+            const hauntColor = philosopherColor || this.colors.gold;
+            const alpha = this.reducedMotion
+                ? 0.2
+                : Math.max(0.06, 0.15 + 0.12 * Math.sin(this.lampPhase * 0.8 + key.index));
+            ctx.save();
+            ctx.shadowColor = hauntColor;
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = this.hexToRgba(hauntColor, alpha);
+            ctx.beginPath();
+            ctx.roundRect(key.x, key.y, key.width - 1, key.height, [0, 0, 4, 4]);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // The Eighth Key: once Arendt is found, the highest black key is hers
+        if (key.midiNote === 75 && !key.pressed &&
+            typeof GameData !== 'undefined' && GameData.philosophers.arendt?.unlocked) {
+            const glow = this.reducedMotion ? 0.5 : 0.35 + 0.25 * Math.sin(this.lampPhase * 0.6);
+            ctx.save();
+            ctx.shadowColor = '#E8E8F0';
+            ctx.shadowBlur = 9;
+            ctx.fillStyle = `rgba(232, 232, 240, ${Math.max(0.15, glow)})`;
+            ctx.beginPath();
+            ctx.arc(key.x + key.width / 2, key.y - 6, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
         // Pressed glow effect (use philosopher color if available)
         if (key.pressed) {
             const glowColor = philosopherColor || this.colors.glow;
@@ -647,6 +730,21 @@ const Mellotron = {
             ctx.fillStyle = philosopherColor ? this.hexToRgba(philosopherColor, 0.35) : 'rgba(212, 165, 116, 0.3)';
             ctx.beginPath();
             ctx.roundRect(key.x - 2, key.y - 2, key.width + 4, key.height + 4, 4);
+            ctx.fill();
+            ctx.restore();
+
+            // Tape lamp: a pulsing indicator above the latched key so
+            // "this key is still held" is always visible
+            const lampColor = philosopherColor || this.colors.gold;
+            const pulse = this.reducedMotion ? 0.85 : 0.65 + 0.35 * Math.sin(this.lampPhase + key.index);
+            const lampX = key.x + key.width / 2;
+            const lampY = key.y - 7;
+            ctx.save();
+            ctx.shadowColor = lampColor;
+            ctx.shadowBlur = 10 * pulse;
+            ctx.fillStyle = this.hexToRgba(lampColor, Math.min(1, 0.55 + 0.45 * pulse));
+            ctx.beginPath();
+            ctx.arc(lampX, lampY, 2.8, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
         }
@@ -669,11 +767,18 @@ const Mellotron = {
         const ctx = this.ctx;
         const { width, height } = this.config;
 
+        // Key-bed shadow: the case overhang darkens the tops of the keys
+        const bedShadow = ctx.createLinearGradient(0, this.config.keyboardY, 0, this.config.keyboardY + 14);
+        bedShadow.addColorStop(0, 'rgba(0, 0, 0, 0.4)');
+        bedShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = bedShadow;
+        ctx.fillRect(28, this.config.keyboardY, width - 56, 14);
+
         // Tape reel indicators (decorative circles)
         const reelY = 70;
         const reelRadius = 25;
 
-        [width * 0.25, width * 0.75].forEach(reelX => {
+        [width * 0.25, width * 0.75].forEach((reelX, r) => {
             // Outer ring
             ctx.beginPath();
             ctx.arc(reelX, reelY, reelRadius, 0, Math.PI * 2);
@@ -689,6 +794,20 @@ const Mellotron = {
             ctx.strokeStyle = this.colors.goldDark;
             ctx.lineWidth = 1;
             ctx.stroke();
+
+            // Spokes — they turn while the tapes play
+            const spin = this.reelAngle * (r === 0 ? 1 : 1.18);
+            ctx.save();
+            ctx.strokeStyle = this.hexToRgba(this.colors.goldDark, 0.85);
+            ctx.lineWidth = 1.5;
+            for (let s = 0; s < 3; s++) {
+                const angle = spin + (s * Math.PI * 2) / 3;
+                ctx.beginPath();
+                ctx.moveTo(reelX + Math.cos(angle) * 4, reelY + Math.sin(angle) * 4);
+                ctx.lineTo(reelX + Math.cos(angle) * (reelRadius - 9), reelY + Math.sin(angle) * (reelRadius - 9));
+                ctx.stroke();
+            }
+            ctx.restore();
 
             // Center hub
             ctx.beginPath();

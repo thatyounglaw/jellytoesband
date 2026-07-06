@@ -1,10 +1,11 @@
 /**
- * AUDIO SYSTEM
- * Handles Mellotron-style audio synthesis using Web Audio API
- * Can be extended to use real samples when available
+ * AUDIO ENGINE
+ * Mellotron-style synthesis via the Web Audio API. Each held note gets
+ * tape character (wobble LFO + slight random detune) that the concord
+ * moment can still and retune — the held chord audibly resolves.
  */
 
-const Audio = {
+const AudioEngine = {
     context: null,
     masterGain: null,
     reverbNode: null,
@@ -22,6 +23,8 @@ const Audio = {
         tapeWobble: true,
         wobbleDepth: 0.003,
         wobbleSpeed: 4,
+        tapeDetuneCents: 7,   // each note starts this far off true (tape drift)
+        concordRampTime: 1.2, // seconds for the chord to come into tune
     },
 
     // Instrument presets that mimic Mellotron sounds
@@ -70,19 +73,145 @@ const Audio = {
         }
     },
 
-    // Map concepts to instruments
-    conceptInstruments: {
-        // Human Nature - Strings
-        nature: 'strings', fear: 'brass', reason: 'flute', passion: 'strings',
-        virtue: 'choir', vice: 'brass', self: 'strings', other: 'choir',
-        society: 'choir', individual: 'strings', freedom: 'flute', constraint: 'brass',
-        // Government - Brass/Organ
-        state: 'organ', anarchy: 'brass', democracy: 'choir', monarchy: 'brass',
-        republic: 'organ', tyranny: 'brass', law: 'organ', justice: 'strings',
-        power: 'brass', authority: 'organ', consent: 'choir', force: 'brass',
-        // Rights - Choir/Flute
-        property: 'organ', liberty: 'flute', equality: 'choir', security: 'brass',
-        expression: 'flute', assembly: 'choir',
+    // Note letter -> semitone value (for chord-tuned chimes)
+    noteValues: { 'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11 },
+
+    // Each philosopher's melodic signature — a short phrase in their own
+    // instrument, rooted on their own note, played softly under their
+    // spoken lines. Steps are semitones above the root.
+    motifs: {
+        hobbes:    { root: 'C', octave: 3, steps: [0, 0, 3, 0],    dur: 0.24, gap: 0.09, gain: 0.055 }, // a fist on the table
+        locke:     { root: 'D', octave: 4, steps: [0, 2, 4, 7],    dur: 0.20, gap: 0.06, gain: 0.05 },  // reason, ascending politely
+        rousseau:  { root: 'E', octave: 4, steps: [4, 2, 0, 2, 4], dur: 0.18, gap: 0.04, gain: 0.05 },  // a pastoral turn
+        voltaire:  { root: 'F', octave: 5, steps: [7, 9, 7, 12],   dur: 0.09, gap: 0.03, gain: 0.045 }, // quicksilver
+        mill:      { root: 'G', octave: 4, steps: [0, 4, 5, 4],    dur: 0.22, gap: 0.07, gain: 0.05 },  // weighing both pans
+        marx:      { root: 'A', octave: 3, steps: [0, 3, 5, 7],    dur: 0.19, gap: 0.04, gain: 0.055 }, // the march upward
+        nietzsche: { root: 'B', octave: 4, steps: [0, 6, 12, 11],  dur: 0.16, gap: 0.05, gain: 0.05 },  // a leap across the tritone
+        arendt:    { root: 'D', octave: 4, steps: [0, 7, 12],      dur: 0.42, gap: 0.14, gain: 0.05 },  // open fifths, very still
+    },
+
+    // Which instrument voices each motif (mirrors GameData but kept local
+    // so the audio engine has no data dependency)
+    motifInstruments: {
+        hobbes: 'brass', locke: 'strings', rousseau: 'choir', voltaire: 'flute',
+        mill: 'strings', marx: 'brass', nietzsche: 'organ', arendt: 'choir',
+    },
+
+    /**
+     * Play a philosopher's signature phrase quietly (under their dialogue)
+     */
+    playMotif(philosopherId) {
+        if (!this.initialized) return;
+        const motif = this.motifs[philosopherId];
+        if (!motif) return;
+
+        const instrument = this.instruments[this.motifInstruments[philosopherId]] || this.instruments.strings;
+        const rootMidi = 12 * (motif.octave + 1) + this.noteValues[motif.root];
+        let t = this.context.currentTime + 0.15;
+
+        motif.steps.forEach(step => {
+            const osc = this.context.createOscillator();
+            const gain = this.context.createGain();
+            const filter = this.context.createBiquadFilter();
+
+            osc.type = instrument.type;
+            osc.frequency.value = this.midiToFreq(rootMidi + step);
+            filter.type = 'lowpass';
+            filter.frequency.value = Math.min(instrument.filterFreq, 2400);
+            filter.Q.value = 0.7;
+
+            gain.gain.setValueAtTime(0, t);
+            gain.gain.linearRampToValueAtTime(motif.gain, t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + motif.dur + 0.25);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.reverbNode);
+
+            osc.start(t);
+            osc.stop(t + motif.dur + 0.4);
+            t += motif.dur + motif.gap;
+        });
+    },
+
+    // ----- Room tone: the tape machine's quiet hiss ------------------
+
+    hissSource: null,
+    hissGain: null,
+
+    startRoomTone() {
+        if (!this.initialized || this.hissSource) return;
+
+        const seconds = 3;
+        const buffer = this.context.createBuffer(1, this.context.sampleRate * seconds, this.context.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+            data[i] = (Math.random() * 2 - 1);
+        }
+
+        const source = this.context.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = this.context.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 6000;
+        filter.Q.value = 0.4;
+
+        const gain = this.context.createGain();
+        gain.gain.value = 0;
+        gain.gain.setTargetAtTime(0.006, this.context.currentTime, 2);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+        source.start();
+
+        this.hissSource = source;
+        this.hissGain = gain;
+    },
+
+    stopRoomTone() {
+        if (!this.hissSource) return;
+        const src = this.hissSource;
+        this.hissGain.gain.setTargetAtTime(0, this.context.currentTime, 0.5);
+        setTimeout(() => { try { src.stop(); src.disconnect(); } catch (e) { /* gone */ } }, 2000);
+        this.hissSource = null;
+        this.hissGain = null;
+    },
+
+    /**
+     * The ghost chord: the machine playing itself while no one touches it.
+     * Soft, slow, arpeggiated — never enters activeNotes.
+     */
+    playGhostChord(midiNotes) {
+        if (!this.initialized) return;
+        let t = this.context.currentTime + 0.1;
+
+        midiNotes.forEach(midi => {
+            const osc = this.context.createOscillator();
+            const gain = this.context.createGain();
+            const filter = this.context.createBiquadFilter();
+
+            osc.type = 'sine';
+            osc.frequency.value = this.midiToFreq(midi);
+            osc.detune.value = (Math.random() * 2 - 1) * 10; // dustier than a played note
+            filter.type = 'lowpass';
+            filter.frequency.value = 1200;
+
+            gain.gain.setValueAtTime(0, t);
+            gain.gain.linearRampToValueAtTime(0.05, t + 0.8);
+            gain.gain.setValueAtTime(0.05, t + 2.2);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 4.5);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.reverbNode);
+
+            osc.start(t);
+            osc.stop(t + 5);
+            t += 0.55;
+        });
     },
 
     /**
@@ -163,25 +292,31 @@ const Audio = {
     },
 
     /**
-     * Play a note
+     * Play a note with the given instrument preset
      */
-    playNote(midiNote, concept = 'strings') {
+    playNote(midiNote, instrumentName = 'strings') {
         if (!this.initialized) {
-            this.init().then(() => this.playNote(midiNote, concept));
+            this.init().then(() => this.playNote(midiNote, instrumentName));
             return;
         }
 
         this.resume();
+
+        // Any new press wakes the tapes back up after a concord stilled them
+        this.restoreWobble();
 
         // Stop if already playing
         if (this.activeNotes.has(midiNote)) {
             this.stopNote(midiNote);
         }
 
-        const instrumentName = this.conceptInstruments[concept] || 'strings';
-        const instrument = this.instruments[instrumentName];
+        const instrument = this.instruments[instrumentName] || this.instruments.strings;
         const freq = this.midiToFreq(midiNote);
         const now = this.context.currentTime;
+
+        // Tape drift: every note starts slightly off true pitch. The concord
+        // moment glides this back to zero — the chord literally comes into tune.
+        const detune = (Math.random() * 2 - 1) * this.config.tapeDetuneCents;
 
         // Create oscillator(s)
         const oscillators = [];
@@ -191,6 +326,7 @@ const Audio = {
         const osc = this.context.createOscillator();
         osc.type = instrument.type;
         osc.frequency.value = freq;
+        osc.detune.value = detune;
         oscillators.push(osc);
 
         // Add harmonics if defined
@@ -200,6 +336,7 @@ const Audio = {
                 const harmOsc = this.context.createOscillator();
                 harmOsc.type = instrument.type;
                 harmOsc.frequency.value = freq * (i + 1);
+                harmOsc.detune.value = detune;
                 const harmGain = this.context.createGain();
                 harmGain.gain.value = gain * instrument.gain;
                 harmOsc.connect(harmGain);
@@ -226,17 +363,19 @@ const Audio = {
             now + this.config.attackTime + this.config.decayTime
         );
 
-        // Track LFO separately (it starts immediately)
+        // Tape wobble / vibrato LFO (kept addressable for the concord ramp)
         let lfo = null;
+        let lfoGain = null;
+        let baseWobble = 0;
 
-        // Add vibrato/tape wobble
         if (instrument.vibrato > 0 || this.config.tapeWobble) {
             lfo = this.context.createOscillator();
-            const lfoGain = this.context.createGain();
+            lfoGain = this.context.createGain();
 
             lfo.type = 'sine';
             lfo.frequency.value = instrument.vibratoSpeed || this.config.wobbleSpeed;
-            lfoGain.gain.value = freq * (instrument.vibrato + (this.config.tapeWobble ? this.config.wobbleDepth : 0));
+            baseWobble = freq * (instrument.vibrato + (this.config.tapeWobble ? this.config.wobbleDepth : 0));
+            lfoGain.gain.value = baseWobble;
 
             lfo.connect(lfoGain);
             lfoGain.connect(osc.frequency);
@@ -261,11 +400,88 @@ const Audio = {
         // Store reference
         this.activeNotes.set(midiNote, {
             oscillators,
+            toneOscillators: oscillators.filter(o => o !== lfo),
             envelope,
             filter,
             gainNodes,
+            lfoGain,
+            baseWobble,
+            baseFilterFreq: instrument.filterFreq,
             startTime: now,
         });
+    },
+
+    /**
+     * THE CONCORD — the held chord audibly resolves.
+     * Wobble stills, the filter opens, and every note's tape-drift detune
+     * glides to zero over ~1.2s, then a chime tuned to the chord itself.
+     */
+    resolveConcord(heldMidiNotes = [], noteLetters = []) {
+        if (!this.initialized) return;
+        this.resume();
+
+        const now = this.context.currentTime;
+        const rampEnd = now + this.config.concordRampTime;
+
+        this.activeNotes.forEach((note) => {
+            // Still the tape
+            if (note.lfoGain) {
+                note.lfoGain.gain.cancelScheduledValues(now);
+                note.lfoGain.gain.setValueAtTime(note.lfoGain.gain.value, now);
+                note.lfoGain.gain.linearRampToValueAtTime(0, rampEnd);
+            }
+            // Come into tune
+            (note.toneOscillators || []).forEach(osc => {
+                osc.detune.cancelScheduledValues(now);
+                osc.detune.setValueAtTime(osc.detune.value, now);
+                osc.detune.linearRampToValueAtTime(0, rampEnd);
+            });
+            // The voice opens
+            if (note.filter) {
+                const target = Math.min(note.baseFilterFreq * 1.8, 9000);
+                note.filter.frequency.cancelScheduledValues(now);
+                note.filter.frequency.setValueAtTime(note.filter.frequency.value, now);
+                note.filter.frequency.exponentialRampToValueAtTime(target, rampEnd);
+            }
+        });
+
+        // A chime built from the chord that was actually played
+        const freqs = this.chimeFreqsFromLetters(noteLetters);
+        this.playChime(freqs, this.config.concordRampTime * 0.7);
+    },
+
+    /**
+     * After a concord stills the tapes, the next press wakes them again
+     */
+    restoreWobble() {
+        if (!this.initialized) return;
+        const now = this.context.currentTime;
+        this.activeNotes.forEach((note) => {
+            if (note.lfoGain && note.baseWobble > 0) {
+                note.lfoGain.gain.cancelScheduledValues(now);
+                note.lfoGain.gain.setValueAtTime(note.lfoGain.gain.value, now);
+                note.lfoGain.gain.linearRampToValueAtTime(note.baseWobble, now + 0.4);
+            }
+            if (note.filter && note.baseFilterFreq) {
+                note.filter.frequency.cancelScheduledValues(now);
+                note.filter.frequency.setValueAtTime(note.filter.frequency.value, now);
+                note.filter.frequency.exponentialRampToValueAtTime(note.baseFilterFreq, now + 0.4);
+            }
+        });
+    },
+
+    /**
+     * Build chime frequencies from note letters (voiced around C5)
+     */
+    chimeFreqsFromLetters(noteLetters) {
+        const letters = (noteLetters || []).filter(l => this.noteValues[l] !== undefined);
+        if (letters.length === 0) {
+            return [523.25, 659.25, 783.99, 1046.50]; // C major fallback
+        }
+        const midis = letters.map(l => 72 + this.noteValues[l]);
+        // Crown the chord with the root an octave up
+        midis.push(midis[0] + 12);
+        return midis.map(m => this.midiToFreq(m));
     },
 
     /**
@@ -292,6 +508,7 @@ const Audio = {
                     // Already stopped
                 }
             });
+            try { note.lfoGain?.disconnect(); } catch (e) { /* already gone */ }
             note.envelope.disconnect();
             note.filter.disconnect();
         }, this.config.releaseTime * 1000 + 100);
@@ -379,28 +596,37 @@ const Audio = {
     },
 
     /**
-     * Harmony chime - pleasant resolution
+     * Harmony chime - pleasant resolution (C major default)
      */
     playHarmonyChime() {
-        const now = this.context.currentTime;
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        this.playChime([523.25, 659.25, 783.99, 1046.50]);
+    },
 
-        notes.forEach((freq, i) => {
+    /**
+     * Arpeggiated chime from arbitrary frequencies
+     * @param {number[]} freqs - frequencies low to high
+     * @param {number} delay - seconds from now before the chime begins
+     */
+    playChime(freqs, delay = 0) {
+        if (!this.initialized) return;
+        const start = this.context.currentTime + Math.max(0, delay);
+
+        freqs.forEach((freq, i) => {
             const osc = this.context.createOscillator();
             const gain = this.context.createGain();
 
             osc.type = 'sine';
             osc.frequency.value = freq;
 
-            gain.gain.setValueAtTime(0, now + i * 0.05);
-            gain.gain.linearRampToValueAtTime(0.15, now + i * 0.05 + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + 1.5);
+            gain.gain.setValueAtTime(0, start + i * 0.07);
+            gain.gain.linearRampToValueAtTime(0.13, start + i * 0.07 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.01, start + 1.8);
 
             osc.connect(gain);
             gain.connect(this.reverbNode);
 
-            osc.start(now + i * 0.05);
-            osc.stop(now + 2);
+            osc.start(start + i * 0.07);
+            osc.stop(start + 2.2);
         });
     },
 
