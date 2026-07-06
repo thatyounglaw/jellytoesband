@@ -509,80 +509,87 @@ const Syntheses = {
 
         'trio_D_E_F': {
             philosophers: ["locke", "rousseau", "voltaire"],
-            title: "The Enlightenment Debate",
+            title: "What Was Enlightenment?",
             arendtAppears: false,
-            preamble: "Three voices of the Age of Reason - who agreed on almost nothing.",
+            preamble: "Three lamps of one century, hung too close together - the Age of Reason argues over what it was for.",
             exchanges: [
-                { speaker: "voltaire", text: "Reason and progress! We advance from darkness to light!" },
-                { speaker: "rousseau", text: "Your 'progress' is merely corruption with better manners. We advance from innocence to misery!" },
-                { speaker: "locke", text: "Gentlemen, perhaps the question is not progress or regress, but how to preserve what is good in both nature and society." }
+                { speaker: "voltaire", text: "*raising a glass* To the Enlightenment, gentlemen - we made superstition ridiculous and reading dangerous. John, your gentle treatises began it; I merely added the jokes that got them past the customs houses." },
+                { speaker: "rousseau", text: "You toast an age that polished men like silverware, Voltaire - brighter every year, and colder. Your progress taught us to shine for one another and to rot alone. I wrote against your party, not against the human race." },
+                { speaker: "locke", text: "You quarrel like heirs over an estate neither has inventoried. Jean-Jacques, the understanding enters the world a white paper - if men are corrupt, ask what was written on them, and by whom. That is not despair; that is a curriculum." },
+                { speaker: "voltaire", text: "There he is - the tutor of Europe, assigning homework at the apocalypse. Very well: John supplies the paper, Jean-Jacques the tears, and I the ink. What a book we might have been, had we ever agreed on the title." }
             ],
-            climax: "Three Enlightenment thinkers who disagree on what enlightenment means.",
-            resolution: "Perhaps the Enlightenment was never one thing, but an argument - and the argument continues."
+            climax: "Three adjacent notes, one crowded century: the Enlightenment discovers it was never a movement, only a quarrel with excellent lighting.",
+            resolution: "No chord - three neighbors on the scale, too close to harmonize, too close to part. The Enlightenment was never a doctrine. It was this: the argument itself, kept loud enough to read by."
         },
 
         'trio_D_E_G': {
             philosophers: ["locke", "rousseau", "mill"],
-            title: "The Liberty Lineage",
+            title: "The Inheritance of Liberty",
             arendtAppears: false,
-            preamble: "Three centuries of freedom's philosophy in conversation.",
+            preamble: "Grandfather, wayward son, and careful heir read the will together. The estate is freedom itself.",
             exchanges: [
-                { speaker: "locke", text: "I planted the seed: natural liberty, limited government, consent of the governed." },
-                { speaker: "rousseau", text: "I watered it with paradox: to be truly free, we must sometimes be forced to be free. The general will liberates." },
-                { speaker: "mill", text: "I pruned your overgrowth, Jean-Jacques. Liberty requires only one limit: no harm to others. The rest is tyranny, however well-intentioned." }
+                { speaker: "locke", text: "The bequest, plainly: men are born free and equal, government is their servant on good behavior, and rebellion is the appeal to heaven when it forgets. Handle the doctrine gently, gentlemen. It was expensive." },
+                { speaker: "rousseau", text: "Gently! John, your freedom is a property deed with a garden attached. Mine is the general will - yes, I wrote that a man may be forced to be free. You flinch. But what are your own laws, if not the majority forcing the outvoted to keep a promise?" },
+                { speaker: "mill", text: "Forgive me, Jean-Jacques - I hesitate to correct my favorite paradox - but 'forced to be free' is how every inquisitor has introduced himself. I ask one boundary only: over himself, over his own body and mind, the individual is sovereign." },
+                { speaker: "rousseau", text: "And I have seen your sovereign individuals, John Stuart - each free, each alone, each comparing himself to death in the mirror of the others. You fence a man off from tyranny and call the paddock liberty." },
+                { speaker: "mill", text: "Better a paddock with a gate he may open than a chorus he may not leave. Though I grant you this much, and it costs me: liberty says nothing about what he should sing." }
             ],
-            climax: "Freedom's tree has grown strange branches. Which shall we prune?",
-            resolution: "From natural rights to general will to harm principle - liberty evolves, each generation correcting the last."
+            climax: "Three liberties, one lineage: the deed, the chorus, and the fence - each calling the other two captivity.",
+            resolution: "No chord binds the heirs - liberty was never one note. It descends the way estates do: quarreled over, subdivided, and worth more to each inheritor because the others still press their claim."
         },
 
         'trio_D_F_G': {
             philosophers: ["locke", "voltaire", "mill"],
             title: "The Public Sphere",
             arendtAppears: true,
-            preamble: "Three champions of free expression and public debate.",
+            preamble: "Three architects of free speech convene - and a witness asks what all the talking was for.",
             exchanges: [
-                { speaker: "locke", text: "Rights of expression must be protected by law - they are natural endowments of every rational being." },
-                { speaker: "voltaire", text: "And exercised vigorously! Mock the powerful, challenge the orthodox, let no sacred cow go unkicked!" },
-                { speaker: "mill", text: "But protected even for the unpopular - especially for the unpopular. Truth emerges from collision of opinions, not suppression." }
+                { speaker: "locke", text: "Let us proceed in order. Expression is the traffic of the understanding, and government has no more business in it than in a man's prayers. I made that case for toleration once. I see no reason to widen the exceptions." },
+                { speaker: "voltaire", text: "Order? John, speech is not traffic, it is fencing! I swore to defend to the death a man's right to say what I despise - and posthumously I find the offer much easier to honor. A free tongue exists to draw blood from thrones." },
+                { speaker: "mill", text: "And - forgive me, sir, you will dislike this - from your own positions too. If all mankind minus one were of one opinion, silencing that one would rob the race. The heretic is not truth's enemy, gentlemen. He is its supply line." },
+                { speaker: "voltaire", text: "*applauding softly* The Englishman defends my hecklers. I have never felt so protected and so insulted at once." }
             ],
             arendtEntry: {
-                intro: "A voice that has theorized the public realm joins them.",
-                line: "You speak of speech, but what of action? The public sphere is not merely where we talk, but where we appear to each other as who we are - where we act together to create something new."
+                intro: "The house lights rise a little, as if the room remembered it was a theater - and that theaters require an audience. A woman steps out of the wings.",
+                line: "You have perfected the right to speak, gentlemen, and said nothing of the place to stand. I watched a country full of private opinions fall in perfect silence - every citizen free to think, none able to appear. Speech without a public realm is a letter with no address."
             },
-            climax: "Expression defended - then expanded to include political action itself.",
-            resolution: "The public sphere is not just protection from power, but the space where power is created anew."
+            climax: "The right to speak stands defended on every side - then the floor beneath it is asked to show its permit.",
+            resolution: "No chord, and no chorus either - that is the point. A public is not agreement. It is the space where speakers stay visible to one another, and the arguing is what keeps it open."
         },
 
         'trio_E_F_G': {
             philosophers: ["rousseau", "voltaire", "mill"],
-            title: "Democratic Voice",
+            title: "The Sound of the People",
             arendtAppears: true,
-            preamble: "What gives the people voice? Three theories of democratic expression.",
+            preamble: "One voice, a thousand voices, or the one voice the thousand hate - what does 'the people' actually sound like?",
             exchanges: [
-                { speaker: "rousseau", text: "The general will must speak as one - not the will of all, that selfish arithmetic, but the common good itself!" },
-                { speaker: "voltaire", text: "One voice? Tyranny by another name! Let a thousand voices contend - truth emerges from the clash." },
-                { speaker: "mill", text: "Both liberty to speak AND protection for the minority voice. Democracy dies when dissent is silenced." }
+                { speaker: "rousseau", text: "When a people deliberates rightly, gentlemen, it speaks as one - not the will of all, that selfish arithmetic, but the general will itself. A true republic sounds like a single sustained chord." },
+                { speaker: "voltaire", text: "A single chord held forever, Jean-Jacques, is what musicians call a drone and prisoners call a sentence. I have visited unanimous nations. The unanimity was purchased, and the receipts were written in ash." },
+                { speaker: "mill", text: "I side with the noise - apologetically, as always. A democracy is not the people's voice, Jean-Jacques; it is the people's hearing. And it goes deaf from the inside, beginning with the voice it likes least." },
+                { speaker: "rousseau", text: "You both mistake me with suspicious ease! I never said silence the many - I said the many must ask the right question. 'What is best for us all' - is that tyranny, John Stuart? Or the one sentence your marketplace of chatter never gets around to?" }
             ],
             arendtEntry: {
-                intro: "A voice that has seen democracies fail adds perspective.",
-                line: "Democracy is not merely voting or speaking. It is the capacity to begin - to act in concert, to create something that did not exist before. When that capacity dies, elections become mere rituals."
+                intro: "Somewhere offstage a ballot box closes with the sound of a lid. In the quiet afterward, an eighth voice is standing in the aisle.",
+                line: "I have watched elections conducted in perfect order over a perfect void. Voting is not the miracle, gentlemen. The miracle is natality - that people can gather and begin something no counting of wills could have predicted. A democracy dies not when the voice fails, but when the beginning does."
             },
-            climax: "Voice, vote, and action - what truly makes democracy live?",
-            resolution: "Perhaps democratic voice is not just expression but creation - the capacity to begin anew together."
+            climax: "Voice, noise, and question collapse into a harder demand: not who may speak, but whether anything new can still begin.",
+            resolution: "No chord resolves - a crowd never was one note. Democracy is not the people's voice perfected; it is the standing invitation to begin again together, kept open at any volume."
         },
 
         'trio_A_B_G': {
             philosophers: ["marx", "nietzsche", "mill"],
             title: "The Individual and the Mass",
             arendtAppears: false,
-            preamble: "Three radically different visions of human flourishing collide.",
+            preamble: "The class, the herd, the citizen: three men count humanity and arrive at three different sums.",
             exchanges: [
-                { speaker: "marx", text: "The individual is a bourgeois fiction! True human development requires species-being - collective consciousness!" },
-                { speaker: "nietzsche", text: "Collective consciousness? Herd mentality! The mass drags down the exceptional. Only the individual creates value!" },
-                { speaker: "mill", text: "You're both half-right and entirely wrong. Individuals flourish within society - neither absorbed by it nor against it." }
+                { speaker: "marx", text: "Gentlemen, I present the mass you both dread: it has hands, it has lungs, it built every chair either of you ever theorized in. Twelve to a room by the mill wall - your 'individual' is what the owning class calls itself on Sundays." },
+                { speaker: "nietzsche", text: "And 'the masses' is what mediocrity calls itself on Mondays, Karl! I do not fear your workers - I fear what you promise them: everyone equal, everyone comfortable, everyone alike. The last man, unionized. He blinks." },
+                { speaker: "mill", text: "I agree with each of you in the worst possible way, so permit me the correction: the danger is neither class nor herd but custom. The mass need not seize a man - it only needs him never to have chosen. Genius breathes in an atmosphere of freedom, and the air is thinning." },
+                { speaker: "marx", text: "Thinning for whom, John? Your atmosphere is piped upstairs! Give the weaver the day, the bread, and the schoolroom, then measure your geniuses per acre. Individuality is not the seed of my revolution - it is the harvest." },
+                { speaker: "nietzsche", text: "*half-laughing* Hear him, Mill - the materialist promises orchids from a level field. And perhaps, it maddens me, a few. But greatness grows on cliffs, Karl. Flatten the ground and you have abolished the view." }
             ],
-            climax: "The self: dissolved in collective, exalted above herd, or balanced between?",
-            resolution: "Perhaps the individual and collective are not enemies but dance partners, each making the other possible."
+            climax: "Three whole steps, no triad: mass, herd, and citizen crowd one another on the scale, each claiming the human future.",
+            resolution: "A cluster of neighbors - no chord, no surrender. Yet each keeps the others honest: no mass without persons, no greatness without bread, no individual without the crowd he insists he isn't."
         },
 
         'trio_A_B_D': {
