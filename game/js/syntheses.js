@@ -1209,7 +1209,7 @@ const Syntheses = {
                 grandSynthesis: "The shadow of totalitarianism falls across every theory that imagines power can solve all problems."
             }
         },
-        'quartet_D_E_G_A': {
+        'quartet_A_D_E_G': {
             philosophers: ['locke', 'rousseau', 'mill', 'marx'],
             title: "The Equality Dilemma",
             arendtAppears: false,
