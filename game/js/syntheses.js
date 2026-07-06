@@ -142,55 +142,65 @@ const Syntheses = {
             philosophers: ["marx", "hobbes"],
             title: "Order and Revolution",
             exchanges: [
-                { speaker: "hobbes", text: "Your revolution, Karl, will merely replace one sovereign with another. The state cannot wither - it is the condition of peace itself!" },
-                { speaker: "marx", text: "Your Leviathan is the instrument of class oppression, Thomas! When classes dissolve, the state loses its function. It does not wither - it becomes unnecessary." }
+                { speaker: "hobbes", text: "Your revolution, Karl, will merely replace one sovereign with another. Men do not shed the need for the sword by changing whose hand holds it." },
+                { speaker: "marx", text: "Your Leviathan is a guard dog with one master, Thomas - the owning class. When classes dissolve, the state does not fall to a new sovereign. It withers, like a muscle nobody uses." },
+                { speaker: "hobbes", text: "Nothing in nature withers while it still eats, and no state has ever stopped eating. Show me one sovereign, anywhere in history, who dissolved himself." },
+                { speaker: "marx", text: "Show me one who proved eternal! Your own book is my evidence, Thomas: if the state was made by men in history, history can unmake it. You built the Leviathan a cradle - do not be astonished that I have measured its grave." }
             ],
-            tension: "Both see the state as essential - one to prevent chaos, the other to enforce class rule.",
-            resolution: "They agree on power's reality. They disagree on whether it can ever be transcended."
+            tension: "Both take power seriously enough to fear it; only one believes it can end.",
+            resolution: "A minor third - the darker consonance. They share one iron premise: whoever forgets the reality of power becomes its next meal. On that, grimly, they harmonize."
         },
 
         'duo_A_D': {
             philosophers: ["marx", "locke"],
             title: "Property and Theft",
             exchanges: [
-                { speaker: "marx", text: "Property is theft, John! Your labor theory of value - I've taken it to its logical conclusion, and it indicts your entire system!" },
-                { speaker: "locke", text: "You've twisted it, Karl. I said labor creates property - not that wage labor means theft! The worker consents to exchange." }
+                { speaker: "marx", text: "Property is theft, John! I took your own labor theory of value to its conclusion, and it indicts your entire system. You handed me the evidence yourself!" },
+                { speaker: "locke", text: "You've twisted it, Karl. I said labor creates property - not that wage labor is theft. The worker consents to the exchange." },
+                { speaker: "marx", text: "Consents! The 'free' laborer consents as a drowning man consents to the price of the rope. He mixes his labor with nature all day, John - and it is your class that pockets the mixture." },
+                { speaker: "locke", text: "Then indict the corruption, not the principle. Strip a man of what his hands have made and you have not freed labor - you have appointed a new taker. Even your commune must answer: who keeps the harvest?" }
             ],
-            tension: "The same principle, weaponized differently: labor mixing with nature, or labor alienated from its product.",
-            resolution: "Both agree labor is sacred. They disagree violently on what follows."
+            tension: "One principle, two blades: labor as the root of ownership, or ownership as the theft of labor.",
+            resolution: "A perfect fourth - stable, but only just. Labor is sacred to both; the quarrel is who may collect its interest. The chord holds as long as no one mentions the mill."
         },
 
         'duo_A_E': {
             philosophers: ["marx", "rousseau"],
             title: "Two Critics of Property",
             exchanges: [
-                { speaker: "rousseau", text: "Karl, we both see how property corrupts. But you want to abolish it through industry - the very engine of corruption!" },
-                { speaker: "marx", text: "And you, Jean-Jacques, would have us return to some pastoral fantasy! We cannot go back. We must go through capitalism to what lies beyond." }
+                { speaker: "rousseau", text: "Karl, we both watched property corrupt everything it touched. But you would cure it with industry - the very engine of the disease!" },
+                { speaker: "marx", text: "And you would cure it with homesickness, Jean-Jacques! There is no road back. We go through capitalism to what lies beyond it, or we do not go at all." },
+                { speaker: "rousseau", text: "Through! Always 'through' with you moderns - through the furnace, through the ledger, through the misery of the present toward a future that never quite arrives. I ask only that we remember what we were before the first fence." },
+                { speaker: "marx", text: "Read your own second Discourse! You found the crime - the first man who enclosed a field and called it his. I merely traced the culprit's address. Your nostalgia mourns the theft, Jean-Jacques. My history returns the goods." }
             ],
-            tension: "Two paths from the same diagnosis: backward to nature, or forward through revolution.",
-            resolution: "Perhaps the corruption lies neither in property nor industry, but in human nature itself - or its absence."
+            tension: "The same wound, two dressings: the memory of Eden, or the road out the far side of the fall.",
+            resolution: "A perfect fifth - the widest agreement two notes can hold. Property broke something human; each built his life's work on that shared certainty, one room apart."
         },
 
         'duo_A_F': {
             philosophers: ["marx", "voltaire"],
             title: "Enlightenment and Revolution",
             exchanges: [
-                { speaker: "voltaire", text: "My dear Karl, I fought superstition with wit - you fight capital with manifestos. Which of us truly changed the world?" },
-                { speaker: "marx", text: "You mocked the priests while dining with kings! Your enlightenment was for the bourgeoisie. Mine is for those who actually labor." }
+                { speaker: "voltaire", text: "My dear Karl, I fought superstition with wit; you fight capital with manifestos. Mine could be read aloud at dinner. Tell me, which of us was banned in more countries? I ask purely as a connoisseur." },
+                { speaker: "marx", text: "You mocked the priests while dining with their kings! Your enlightenment was a salon entertainment, Voltaire - candlelight for the bourgeoisie while the kitchen stayed dark." },
+                { speaker: "voltaire", text: "One learns the menu before one burns the kitchen. My little pamphlets opened more prison doors than your barricades, monsieur - and at a fraction of the funerals." },
+                { speaker: "marx", text: "Your pamphlets sharpened a guillotine you were spared the sight of. Critique is the beginning - I said so myself! But the philosophers have only interpreted the world. The point is to change it." }
             ],
-            tension: "Enlightenment from above versus revolution from below.",
-            resolution: "Perhaps change requires both the pen and the picket line."
+            tension: "The smirk and the manifesto, each certain the other stopped halfway.",
+            resolution: "A minor sixth - elegant and faintly tragic. Wit laid the fire and theory fed it; neither man can mark the line where irony ends and insurrection begins."
         },
 
         'duo_A_G': {
             philosophers: ["marx", "mill"],
             title: "The Greatest Good",
             exchanges: [
-                { speaker: "mill", text: "Karl, we both want human flourishing! But your collective obliterates the very individuals who must flourish!" },
-                { speaker: "marx", text: "Your 'individuals' are already obliterated - alienated from their labor, their species-being, each other! I would restore them!" }
+                { speaker: "mill", text: "Karl, we want the same thing - human flourishing! But your collective would obliterate the very individuals who are supposed to do the flourishing." },
+                { speaker: "marx", text: "Your 'individuals' are obliterated already, John - alienated from their labor, from each other, from themselves! You defend a freedom they have never once been free to use. I would hand it to them whole." },
+                { speaker: "mill", text: "Hand it to them - by decree? I have watched what majorities do with unchecked power, and your class is simply the largest majority ever assembled. What shelters the one worker who dissents?" },
+                { speaker: "marx", text: "The same thing that shelters him now: nothing. At least my nothing is honest! Your dissenter's liberty is a Sunday liberty, John - he may say what he pleases, provided he returns the loom on Monday." }
             ],
-            tension: "Utility for the many versus liberation of the class. Both claim to serve humanity.",
-            resolution: "Perhaps they speak of different humanities - one that counts heads, one that counts hands."
+            tension: "Flourishing counted one by one, or restored class by class - each hears the other subtracting someone.",
+            resolution: "A minor seventh - the interval that asks for one more chord. Both serve humanity: one counts heads, the other counts hands, and the full accounting is still owed."
         },
 
         'duo_B_C': {
