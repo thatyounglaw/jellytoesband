@@ -1364,84 +1364,120 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "voltaire", "mill"],
             title: "Freedom's Voices",
             arendtAppears: false,
-            preamble: "Four champions of freedom - with irreconcilable definitions.",
+            preamble: "Four liberators unpack the word 'freedom' and find four different tools wrapped in the same flag.",
             movements: [
                 {
-                    theme: "What Is Freedom?",
+                    theme: "Free From What?",
                     exchanges: [
-                        { speaker: "voltaire", text: "Freedom to think, speak, and mock! Let reason destroy superstition." },
-                        { speaker: "mill", text: "Freedom to live as one chooses, harming no others. Experiments in living!" },
-                        { speaker: "marx", text: "Freedom from exploitation! Your abstract liberty means nothing to the starving." },
-                        { speaker: "nietzsche", text: "Freedom to create values! Your 'freedom' is just permission to be mediocre." }
+                        { speaker: "voltaire", text: "From the lie, first - the miracle that licenses the dungeon. A man free to doubt aloud is already half escaped; I tunneled out of two centuries with a goose quill. Everything else is furniture." },
+                        { speaker: "mill", text: "From the neighbors, next, Monsieur - I say it with affection for neighbors. The law stopped racking heretics and society took up the tongs: custom, opinion, the polite siege of the different. My harm principle is a fence against the well-meaning." },
+                        { speaker: "marx", text: "Fences, quills - freedom from want, gentlemen, or your liberties are a menu nailed outside a locked kitchen. The freedom of the propertyless is the freedom to choose an employer or starve, twice daily. Doubt and eccentricity digest poorly on an empty stomach." },
+                        { speaker: "nietzsche", text: "Free FROM, free FROM - beggars' grammar! Any slave can list his chains. Free FOR WHAT, gentlemen? Voltaire, free to mock - and then? John, free to differ - toward what? Karl, fed - for what afterward? A freedom that cannot answer 'for what' is a door banging in the wind." }
+                    ]
+                },
+                {
+                    theme: "Free For What?",
+                    exchanges: [
+                        { speaker: "mill", text: "For the experiments, Friedrich - I can answer. Free so that a thousand ways of living may be tried and compared, most failing, a few remaking the species. I cannot know in advance which oddity is the next Socrates. That ignorance is the whole argument." },
+                        { speaker: "voltaire", text: "For the pleasure of it, may I add - a freedom used only solemnly is a cathedral with no wine cellar. I cultivated my garden AND my enemies. Both bore fruit." },
+                        { speaker: "marx", text: "For the first act of human history, gentlemen - everything so far has been rehearsal in costume. Beyond necessity's kingdom lies freedom's: labor become life's own want - to hunt in the morning, criticize after dinner, and never be filed under either." },
+                        { speaker: "nietzsche", text: "*softly, for once* And for self-overcoming - the freedom to legislate one's own table of values and be crushed by it honestly. Look at us: the joke, the experiment, the abundance, the summit. Four freedoms, no treaty. Good. A treaty would have been a new prison." }
                     ]
                 }
             ],
-            finale: "Freedom of thought, freedom of action, freedom from want, freedom to create.",
-            resolution: "Perhaps complete freedom requires all four - and they support rather than contradict each other."
+            finale: "Four keys on one ring, and no lock in sight that takes them all.",
+            resolution: "No chord contains these four - the cluster is the finding. Freedom has no tonic: it is doubt, difference, bread, and becoming, each keeping the others from ruling. In tune only while quarreling."
         },
 
         'quartet_A_C_D_E': {
             philosophers: ["marx", "hobbes", "locke", "rousseau"],
             title: "The Social Contract Wars",
             arendtAppears: true,
-            preamble: "Three architects of social contract theory meet their most radical critic.",
+            preamble: "Three drafts of the founding bargain lie on the table - and an auditor asks whether anyone was free to decline.",
             movements: [
                 {
-                    theme: "Why Government?",
+                    theme: "The Terms",
                     exchanges: [
-                        { speaker: "hobbes", text: "To escape the war of all against all! Without sovereign power, chaos!" },
-                        { speaker: "locke", text: "To protect our natural rights! Government is a trust, revocable if violated." },
-                        { speaker: "rousseau", text: "To realize the general will! True freedom through collective self-rule." },
-                        { speaker: "marx", text: "Government is class rule masquerading as social contract! The state serves capital." }
+                        { speaker: "hobbes", text: "The terms are brutally simple, gentlemen: each man lays down his right of war, provided all others do, and the sword collects the signatures. Not affection - covenant. I watched the alternative empty villages." },
+                        { speaker: "locke", text: "Simpler still, Thomas, and less bloody: we contract to secure what nature already gave - life, liberty, estate. The sovereign is a party to the agreement, not its owner. Break trust, and the contract reverts to its makers." },
+                        { speaker: "rousseau", text: "You have both drafted surrenders, not contracts! Each gives himself to ALL, and so to no one - and receives himself back, a citizen. The clause you keep omitting, John, is equality: a compact between rich and poor is a treaty between the wolf and the pantry." },
+                        { speaker: "marx", text: "Gentlemen, produce the document. No one has ever seen it - because the actual contract is signed daily, at the factory gate, between a man with capital and a man with hunger, both free as air. Your states of nature are the market, projected backward and called eternal." }
+                    ]
+                },
+                {
+                    theme: "The Signatures",
+                    exchanges: [
+                        { speaker: "locke", text: "Tacit consent, Karl - the man who travels the king's highway and keeps his purse under the king's peace has signed with his feet. Though I grant the doctrine has been stretched further than I would walk it." },
+                        { speaker: "hobbes", text: "And consent under fear is still consent, John - I insist on the clause; it is the only kind history stocks. The conquered who submits, the frightened who covenant: the contract's beauty is that it does not require good weather." },
+                        { speaker: "rousseau", text: "Then hear what you have both confessed! A signature extracted by hunger or the sword obligates no one - it binds like a highwayman's receipt. The contract must be re-signed by every generation, or it is not consent. It is inheritance of chains." },
+                        { speaker: "marx", text: "And when a generation declines to re-sign, Jean-Jacques? I will tell you the procedure: property calls its lawyers, the lawyers call the state, and the state - John's trustee, Thomas's peacekeeper - reveals which party drafted it. The war in these contract wars was never metaphorical." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has seen contracts broken speaks.",
-                line: "You argue about why government exists. But I have seen governments do the unthinkable. The question is not 'why government?' but 'what spaces must remain beyond its reach?'"
+                intro: "A draft of cold air, as if a door had opened onto the century where the contracts burned. A woman enters carrying no papers at all.",
+                line: "I watched states void every contract at once, and what fell out was not your war of all against all, Thomas. It was people left with nothing to promise and no one obliged to hear them. Your theories never imagined the stateless - the man no contract will have. From them I learned the first right: the right to have rights. No signature secures it. Only other people do."
             },
-            finale: "Protection, rights, general will, or class rule - the social contract wears many faces.",
-            resolution: "Perhaps every social contract contains both liberation and potential tyranny."
+            finale: "Three contracts and an audit await a signature that must arrive fresh in every generation.",
+            resolution: "Suspended - the fourth hanging over the third, consent forever pending. A founding is never finished: the contract holds exactly as long as the living keep choosing to sign. That pen never dries."
         },
 
         'quartet_A_C_D_F': {
             philosophers: ["marx", "hobbes", "locke", "voltaire"],
             title: "Foundations of Modernity",
             arendtAppears: false,
-            preamble: "Four thinkers who shaped the modern world - often by disagreeing with each other.",
+            preamble: "Four masons of the modern world tour the finished building - and quietly note which cracks they poured themselves.",
             movements: [
                 {
-                    theme: "What Made Us Modern?",
+                    theme: "What We Built",
                     exchanges: [
-                        { speaker: "hobbes", text: "The recognition that order must be constructed, not assumed. We made the state." },
-                        { speaker: "locke", text: "The discovery of natural rights that limit power. We made constitutionalism." },
-                        { speaker: "voltaire", text: "The courage to question everything. We made the Enlightenment." },
-                        { speaker: "marx", text: "The rise of capitalism - and its contradictions. We made history conscious of itself." }
+                        { speaker: "hobbes", text: "I laid the foundation stone, gentlemen, and it is not pretty: the discovery that order is MADE. No divine mortar, no natural hierarchy - an artificial man, built by frightened ones. Modernity begins when men stop finding the state and start constructing it." },
+                        { speaker: "locke", text: "And I fitted the load-bearing walls, Thomas - limits. Power held on conditions, toleration for the sects, property as the fence around a man's labor. The modern discovery is not only that we build the house, but that the builder may not lock every room." },
+                        { speaker: "voltaire", text: "I did the windows, gentlemen - and knocked several through walls you two had certified structural. Publicity! The lettre de cachet dies in daylight; so does the miracle. A modern state is one that can be laughed at, in print, by Tuesday." },
+                        { speaker: "marx", text: "And I surveyed the ground you all built on: capital. Be proud - your artificial man, your fenced labor, your daylight dissolved feudal Europe like acid; all that is solid melts into air. I admired it in print, gentlemen, in the Manifesto itself. Then I sent the bill." }
+                    ]
+                },
+                {
+                    theme: "The Cracks",
+                    exchanges: [
+                        { speaker: "voltaire", text: "The bill, yes. Let us itemize what we omit from the brochures. My daylight shines impartially on cathedrals and on stock frauds; I freed the mind, and the mind, at its first liberty, opened a casino." },
+                        { speaker: "locke", text: "My fence line has been surveyed... generously. I wrote a proviso - enough, and as good, left for others - and my heirs recite the ownership and skip the proviso. A limit no one enforces is a preface." },
+                        { speaker: "hobbes", text: "And my artificial man has grown organs I never drew - ministries, police, files. I designed an awe to end the war of all against all. I did not ask what happens when the awe is bored, and peaceful, and still hungry." },
+                        { speaker: "marx", text: "Keep your dismay, gentlemen - it does you credit and no good. The cracks are not flaws in the design; they ARE the design, bearing weight. A house built on accumulation settles toward its heaviest tenant. Admit only this: the building was never finished, and is not ours." }
                     ]
                 }
             ],
-            finale: "State-building, rights, critique, and economic analysis - the pillars of modern thought.",
-            resolution: "Modernity is not one thing but a conversation - still ongoing, still unresolved."
+            finale: "Four architects on the unfinished roof at dusk, admiring the view and testing, with one foot each, the joists.",
+            resolution: "D minor seventh - accomplishment in a minor key. They built the modern world, and it is magnificent, and none of them would certify it safe. Pride and misgiving resolve into one chord: it stands, so far."
         },
 
         'quartet_A_C_E_F': {
             philosophers: ["marx", "hobbes", "rousseau", "voltaire"],
             title: "Order and Its Enemies",
             arendtAppears: false,
-            preamble: "The defender of order meets three who challenged it - from different directions.",
+            preamble: "One man sells order; three arrive with complaints. By closing time, everyone has bought something.",
             movements: [
                 {
-                    theme: "Is Order Good?",
+                    theme: "The Complaints Department",
                     exchanges: [
-                        { speaker: "hobbes", text: "Order is the precondition of everything! Without the sovereign, only chaos." },
-                        { speaker: "voltaire", text: "Order that crushes thought is not worth having. Mock tyrants, question everything!" },
-                        { speaker: "rousseau", text: "Your 'order' is chains! Natural freedom was lost when we submitted to states." },
-                        { speaker: "marx", text: "Your order is class domination! It will be swept away by revolution." }
+                        { speaker: "hobbes", text: "State your grievances singly, gentlemen; the sovereign hears petitions in an orderly fashion. That orderliness, I note before we begin, is my entire product." },
+                        { speaker: "voltaire", text: "Then the service, Thomas, has declined. Your product jailed me twice, exiled me thrice, and burned better books than either of ours. I do not oppose order - I oppose order with a censor's stamp where its conscience should be." },
+                        { speaker: "rousseau", text: "My complaint is older, Monsieur. Order was founded crooked: the rich man, frightened for his stolen goods, invented 'law and order' and sold it to the poor as protection - the shrewdest confidence trick in history. I have the pamphlet with me. I wrote it." },
+                        { speaker: "marx", text: "And I file the modern edition, Thomas: your peace patrols the perimeter of property and calls the patrol neutrality. Strikes are 'disorder'; starvation wages are 'stability.' Your Leviathan keeps excellent order - in one direction." }
+                    ]
+                },
+                {
+                    theme: "The Counteroffer",
+                    exchanges: [
+                        { speaker: "hobbes", text: "Noted, all three - now the counteroffer. Monsieur, your press requires a peace to print in. Jean-Jacques, your tender compact requires someone to disarm the man who mocks it. Karl, your revolution's first act, by your own account, is to seize - what was the word - ORDER. I stock the one good none of you can boycott." },
+                        { speaker: "voltaire", text: "*laughing despite himself* He has us at the ledger, gentlemen. I did prefer my tyrants strong enough to ignore me - one cannot satirize a riot." },
+                        { speaker: "rousseau", text: "I concede it through clenched teeth: even the general will needs a quiet room to deliberate in. But the room's quiet is not the room's PURPOSE, Thomas - forget that, and the meeting never starts." },
+                        { speaker: "marx", text: "Order as scaffolding, then - never as monument. I will sign that, dated, with a review clause every generation. You will find, Thomas, that I read contracts closely." }
                     ]
                 }
             ],
-            finale: "Order defended against wit, nostalgia, and revolution - and perhaps strengthened by the attack.",
-            resolution: "Perhaps order survives only by incorporating its critics - or by crushing them."
+            finale: "The shop closes with every complaint upheld and the merchandise sold anyway - order, on revised terms.",
+            resolution: "F major seventh: true accord with one note sweetly refusing to settle. Order they all need; the unresolved seventh keeps asking order for whom - and the chord is finer for never quite answering."
         },
 
         'quartet_A_C_E_G': {
