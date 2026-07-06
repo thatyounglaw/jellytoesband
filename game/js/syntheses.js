@@ -675,70 +675,76 @@ const Syntheses = {
             philosophers: ["marx", "locke", "rousseau"],
             title: "Property and Its Discontents",
             arendtAppears: false,
-            preamble: "Three thinkers who wrestled with property - its origins, its justice, its future.",
+            preamble: "Three men stand at a fence: one built it, one mourns it, one is measuring it for demolition.",
             exchanges: [
-                { speaker: "locke", text: "Property arises from labor mixing with nature. It is a natural right, predating any government!" },
-                { speaker: "rousseau", text: "The first person who fenced land and called it 'mine' was the true founder of inequality and misery." },
-                { speaker: "marx", text: "You're both right! Property did arise from labor - but now capital expropriates that labor. The expropriators must be expropriated!" }
+                { speaker: "locke", text: "The principle is simple enough for honest men: mix your labor with the earth and the result is yours - provided, mark my proviso, there is enough and as good left for others. Property is not the enemy of the common. It is the common, improved." },
+                { speaker: "rousseau", text: "Your proviso, John! The most expensive footnote in history - cited by every landlord, honored by none. The first man who fenced a plot and said 'this is mine' found a species simple enough to believe him. Your treatise arrived a century later, to notarize the theft." },
+                { speaker: "marx", text: "And I arrived to serve the eviction notice. You are both right, which is what makes the case beautiful: labor DOES found property, John - and there is the indictment, Jean-Jacques, for the laborer owns nothing and the owner labors not. The expropriators will be expropriated." },
+                { speaker: "locke", text: "So history holds the deed in escrow. Very well, Karl - but escrow wants a trustee. When your revolution gathers the harvest, the old question will knock at the new barn: whose hands, whose bread?" }
             ],
-            climax: "Natural right, original sin, or theft to be reclaimed?",
-            resolution: "Property is all of these - its meaning depends on who holds it and how it was gained."
+            climax: "The fence stands; the title is contested three ways - labor's claim, memory's grief, history's writ - and no clerk will close the case.",
+            resolution: "A suspended fourth, held over the fence line, refusing to settle. Property has no cadence: every generation reopens the deed - and the reopening is the only clear title anyone has ever held."
         },
 
         'trio_A_D_F': {
             philosophers: ["marx", "locke", "voltaire"],
-            title: "Enlightenment and Revolution",
+            title: "The Unlit Rooms",
             arendtAppears: false,
-            preamble: "Two Enlightenment thinkers meet their radical heir.",
+            preamble: "Two men lit the eighteenth century. A third arrives holding the gas bill.",
             exchanges: [
-                { speaker: "locke", text: "Reason shows us natural rights exist. Government must be limited to protect them." },
-                { speaker: "voltaire", text: "Reason shows us superstition is absurd! Free the mind and society will follow." },
-                { speaker: "marx", text: "Your reason freed the bourgeoisie - not humanity! Real enlightenment requires material transformation, not just ideas." }
+                { speaker: "voltaire", text: "We did glorious work, John, admit it. When we began, men were broken on the wheel for a psalm sung off-key; when we finished, they merely lost their pensions. That is what progress looks like from inside - smaller funerals." },
+                { speaker: "locke", text: "Sound work, if unfinished. We established that the mind is born free of rubble - no innate chains, no hereditary sin of the intellect. What gets written on the white paper afterward, I grant, remains a question of who holds the pen." },
+                { speaker: "marx", text: "And there it is, gentlemen: who holds the pen. Your reason stormed heaven and then took a position at a bank. Liberty, property, the freedom of the press you could afford to own - you emancipated man in the abstract and hired him in the concrete." },
+                { speaker: "voltaire", text: "*for once, no smile* He is not wrong, John. I mocked the priests and flattered the brokers - Ferney ran on good rents. We lit the house, Karl. We never asked who would be made to carry the lamps." }
             ],
-            climax: "Did the Enlightenment complete itself, or did it stop halfway?",
-            resolution: "Perhaps every enlightenment creates new shadows it cannot see."
+            climax: "The Enlightenment's inventory is read aloud: minds freed, thrones trimmed, and one omission that grew a century tall.",
+            resolution: "D minor - accord in a falling light. All three sign the finding: the light was real, and it stopped at the property line. The heirs of reason still owe the unlit rooms."
         },
 
         'trio_A_D_G': {
             philosophers: ["marx", "locke", "mill"],
             title: "Liberty and Equality",
             arendtAppears: false,
-            preamble: "The great tension of modern politics: can we have both freedom and equality?",
+            preamble: "Freedom and equality claim the same address. Three surveyors attempt the boundary; it moves as they draw it.",
             exchanges: [
-                { speaker: "locke", text: "Liberty comes first! Secure property rights and natural freedom - equality follows from equal rights." },
-                { speaker: "mill", text: "Liberty must be protected even from majority tyranny. But we can soften inequality through reform." },
-                { speaker: "marx", text: "Your 'liberty' protects the freedom of capital to exploit! True liberty requires equality of condition, not just formal rights." }
+                { speaker: "locke", text: "Equality I granted at the foundation, gentlemen: no man born saddled, none born booted and spurred. Equal in rights - thereafter industry differs, and so must estates. Level the outcomes and you must first confiscate the liberty that produced them." },
+                { speaker: "mill", text: "And yet, sir - I say this as your grateful heir, which makes it worse - a right one cannot afford to exercise is a portrait of a right. I ended by calling myself a socialist of a qualified sort. It cost me several friendships and clarified the remainder." },
+                { speaker: "marx", text: "Of a qualified sort! John Stuart wades to the ankles and files the hesitation as swimming. The liberty to sell yourself to whichever master bids - your freedom and your equality quarrel, gentlemen, because both are owned. Abolish the owning and the quarrel closes." },
+                { speaker: "locke", text: "Closes - or passes to your commissars with the fences repainted, Karl? I have watched power change hands many times. I have never once watched it change appetite." }
             ],
-            climax: "Three visions of how freedom and equality relate.",
-            resolution: "Perhaps the question is not which comes first, but how to hold both in productive tension."
+            climax: "Liberty priced, equality armed - and the survey suspended with the boundary markers still in dispute.",
+            resolution: "A suspended fourth: freedom and equality lean into each other, and neither resolves. Perhaps they never do - every just arrangement is the same suspension, held longer and tuned finer."
         },
 
         'trio_A_E_F': {
             philosophers: ["marx", "rousseau", "voltaire"],
-            title: "The Enlightenment's Children",
+            title: "The Revolution's Parents",
             arendtAppears: false,
-            preamble: "Two who embodied the Enlightenment and one who sought to transcend it.",
+            preamble: "Two quarreling godfathers of 1789 - and the man who audited what their revolution actually delivered.",
             exchanges: [
-                { speaker: "voltaire", text: "Progress through reason! We advance from darkness to light, from superstition to science!" },
-                { speaker: "rousseau", text: "Your 'progress' makes us miserable! The savage was happier than your philosophe." },
-                { speaker: "marx", text: "You both remain in the realm of ideas. Real progress requires transforming the material conditions of life!" }
+                { speaker: "voltaire", text: "They carried me to the Panthéon through weeping crowds, Jean-Jacques - then carried you in across the aisle, spoiling the acoustics. Our century lit the fuse of reason. We may be pardoned for not guessing how much of the explosion would be in prose." },
+                { speaker: "rousseau", text: "They read you in the salons, Voltaire. They read me in the streets. When the Bastille fell it was not your epigrams they shouted - it was the sovereign people, the general will, my wounded heart made civic. The Revolution was my book with the pages on fire." },
+                { speaker: "marx", text: "And what a bonfire - I studied the ashes professionally. Your revolution beheaded the landlord and crowned the creditor: liberty, equality, fraternity, followed by the invoice. Men make their own history, but not as they please - 1789 wore Roman costume over a merchant checking his watch." },
+                { speaker: "rousseau", text: "*flaring* Then blame the merchants, not the dream! Or will your own revolution arrive without borrowed clothes, Karl?" },
+                { speaker: "marx", text: "Mine has a tailor, Jean-Jacques: history. But your book stays on my shelf. An arsonist must honor the man who invented the match." }
             ],
-            climax: "Progress, regress, or dialectical transformation?",
-            resolution: "Perhaps the Enlightenment planted seeds it could not harvest."
+            climax: "Three parents examine the child of revolution: it has Voltaire's tongue, Rousseau's heart, and, unmistakably, a merchant's hands.",
+            resolution: "No chord - revolutions never inherit cleanly. The wit, the wound, and the ledger each disowns the outcome and claims the intention. The child keeps both birthdays and neither promise."
         },
 
         'trio_A_E_G': {
             philosophers: ["marx", "rousseau", "mill"],
             title: "The Social Question",
             arendtAppears: false,
-            preamble: "Three visions of how society should be organized for human flourishing.",
+            preamble: "'Society must be reorganized.' Three men agree on the sentence, then go to war over subject, verb, and object.",
             exchanges: [
-                { speaker: "rousseau", text: "The general will must guide society! Not the selfish will of all, but what is truly best for everyone." },
-                { speaker: "mill", text: "Society must protect individual liberty above all. The general will can become tyranny of the majority." },
-                { speaker: "marx", text: "You argue about political forms while ignoring economic reality! Who owns the means of production determines everything." }
+                { speaker: "rousseau", text: "Begin where I began, gentlemen: society is a contract forged backwards - drafted by the rich, ratified by the frightened, and titled justice. Reorganize? Refound! Each of us under the supreme direction of the general will - a union as total as it is free." },
+                { speaker: "mill", text: "Total and free, Jean-Jacques - I have spent a career watching those two words circle each other with knives. I would reorganize more modestly: protect the experiment. Let a hundred ways of living compete, and society improves as knowledge does - by contradiction, not command." },
+                { speaker: "marx", text: "Experiments! John, the workhouse was an experiment, and the ten-hour day was 'contradicted' for fifty years by men who owned the journals of contradiction. And Jean-Jacques - a general will voted between shifts belongs to whoever owns the mill. Neither of you asks the vulgar question: who eats first?" },
+                { speaker: "mill", text: "It is not vulgar, Karl - it is the question, and I concede it without reservation. My reservation is smaller and permanent: when your class eats first, someone must still be free to report the menu." }
             ],
-            climax: "General will, individual liberty, or class power?",
-            resolution: "Each fears a different tyranny - of the individual, of the majority, of capital."
+            climax: "Refound it, reform it, seize it - while beneath the debate the older question sets the table: who eats, who serves, who says grace.",
+            resolution: "No chord - the social question has never once been sung in tune. But the lines braid: bread without liberty is a barracks, liberty without bread is a joke, and both without each other are someone else's banquet."
         },
 
         'trio_A_F_G': {
