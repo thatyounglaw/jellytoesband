@@ -1716,80 +1716,116 @@ const Syntheses = {
             philosophers: ["nietzsche", "hobbes", "rousseau", "mill"],
             title: "Order, Nature, Freedom, Happiness",
             arendtAppears: false,
-            preamble: "Four ultimate values in conflict - or perhaps in conversation.",
+            preamble: "Four men each guard one door of the good life - and discover the doors all open into the same house.",
             movements: [
                 {
-                    theme: "What Matters Most?",
+                    theme: "Four Doors",
                     exchanges: [
-                        { speaker: "hobbes", text: "Order! Without it, no rights, no freedom, no happiness - only chaos." },
-                        { speaker: "rousseau", text: "Nature! We were happy before civilization poisoned us with comparison and vanity." },
-                        { speaker: "mill", text: "Freedom! The right to pursue happiness in our own way, harming no others." },
-                        { speaker: "nietzsche", text: "Greatness! What do I care for your happiness? I want excellence, tragedy, heights!" }
+                        { speaker: "hobbes", text: "I keep the outer door, gentlemen: order. Not because it is noble - because everything noble is indoors. Your natures, freedoms, and felicities are house-guests of the peace; I merely ask that the guests stop insulting the walls." },
+                        { speaker: "rousseau", text: "And I keep the garden door, Thomas - the one your masons bricked over. Nature: the body that walks, the heart that pities before it calculates. A house sealed against its garden is not a dwelling. It is a specimen jar with rent." },
+                        { speaker: "mill", text: "The inner doors are mine, gentlemen - all of them, unlocked. Freedom: each resident to arrange his own room, read his own books, make his own instructive mistakes. A house is judged by whether one may shut a door from the inside and open it again from the same side." },
+                        { speaker: "nietzsche", text: "And I keep the staircase to the roof. Order, garden, unlocked rooms - excellent, a fine house for CONVALESCENTS. But some resident will always climb past the last banister, to build in the weather. Lock the roof, gentlemen, and your good house becomes a good kennel." }
+                    ]
+                },
+                {
+                    theme: "The House Tour",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Let us test each other's doors, then. Thomas, I have seen your outer door from the wrong side - the poor man's side, where 'order' reads 'keep out.' A peace that only property enjoys is a garden wall, not a wall against the wolf." },
+                        { speaker: "hobbes", text: "And I have watched your garden door swing in a civil war, Jean-Jacques - it opens onto the meadow right up until the harvest fails, and then onto my chapter thirteen. But I grant the wall wants windows, or the tenants hang themselves indoors. Peace unenjoyed is unrentable." },
+                        { speaker: "mill", text: "Then note what is happening, gentlemen: each door, defended alone, becomes a wall; opened to the others, a passage. My unlocked rooms need Thomas's gate, Jean-Jacques's garden air, and - I say this with some astonishment - Friedrich's roof access. Eccentricity requires a height to be eccentric toward." },
+                        { speaker: "nietzsche", text: "And the roof, I confess between us, requires the house - I have tried building in pure weather; one gets aphorisms and pneumonia. Very well, John Stuart: a guarded gate, a wild garden, no interior locks, an open roof. I would not live there forever. I would recommend it to everyone I love." }
                     ]
                 }
             ],
-            finale: "Order, nature, freedom, greatness - perhaps we need all, in different proportions.",
-            resolution: "The good life may require elements each philosopher feared to include."
+            finale: "Four doorkeepers stand in one hallway, keys exchanged - the house, briefly, at peace with its own architecture.",
+            resolution: "C major seventh: real accord, one sweet tone left ringing. The good life needs all four doors - and the seventh is the roof door, ajar, through which somebody is always climbing toward more than the house can hold."
         },
 
         'quartet_B_C_F_G': {
             philosophers: ["nietzsche", "hobbes", "voltaire", "mill"],
             title: "Authority and Its Critics",
             arendtAppears: false,
-            preamble: "The defender of absolute authority meets three very different critics.",
+            preamble: "Authority takes questions from the floor: the satirist, the liberal, the immoralist - and its own counsel, billing by the hour.",
             movements: [
                 {
-                    theme: "Is Authority Necessary?",
+                    theme: "Questions from the Floor",
                     exchanges: [
-                        { speaker: "hobbes", text: "Absolute authority is the only alternative to absolute chaos!" },
-                        { speaker: "voltaire", text: "Authority that cannot withstand mockery deserves none. Let us laugh!" },
-                        { speaker: "mill", text: "Limited authority only - enough to prevent harm, no more." },
-                        { speaker: "nietzsche", text: "The strong need no authority over them. Only the herd requires shepherds." }
+                        { speaker: "hobbes", text: "I will represent authority, since none of you will and someone must. Its case is one sentence long: covenants without the sword are but words. Everything you three do for a living - mocking, dissenting, transvaluing - is done inside a peace someone armed. Questions." },
+                        { speaker: "voltaire", text: "One, from the back row of the Bastille, where I researched. If authority exists to keep the peace, why does it keep, in my experience, mostly its own secrets? An institution that cannot survive a pamphlet was never load-bearing, Thomas. It was scenery with a garrison." },
+                        { speaker: "mill", text: "A supplementary, if I may. Grant the sword, Thomas - grant every word of your chapter seventeen. My question is narrower and, forgive me, sharper: by what right does the peace extend past my neighbor's safety into my neighbor's OPINIONS? Authority that answers 'habit' has stopped being government and become weather." },
+                        { speaker: "nietzsche", text: "And my question is for the questioners! You bargain with authority like tenants disputing rent - cap it, audit it, publish the accounts. I ask where the LANDLORD came from. All authority is congealed obedience: someone once commanded because he could, and the habit calcified into a right. I merely propose we check, occasionally, whether anyone is still upstairs." }
+                    ]
+                },
+                {
+                    theme: "Authority Replies",
+                    exchanges: [
+                        { speaker: "hobbes", text: "Authority thanks the gentlemen and replies in order. To the satirist: scenery with a garrison has kept more men alive than sincerity without one. To the economist of harm: the line you draw around opinion is drawn in ink my sword supplies. To the German: someone is always upstairs, sir. When you cannot name him, he is merely quieter." },
+                        { speaker: "voltaire", text: "Then let us keep him audible! That is my entire politics: authority endures mockery or it deserves none. I have buried two kings rhetorically and note that France ran on regardless - the office survived the joke. Whatever survives the joke may stay." },
+                        { speaker: "mill", text: "And whatever survives contradiction, Monsieur - my amendment stands. Authority is a means, tested daily against the one question it cannot answer for itself: what are you FOR this morning? The moment it answers 'for being obeyed,' the court adjourns to the streets." },
+                        { speaker: "nietzsche", text: "So the terms emerge, and how comically modest: authority may remain, PROVISIONALLY - mocked by Voltaire, audited by Mill, garrisoned by Hobbes, and inspected in the attic by me. An eternal probation! Gentlemen, we have not abolished the master. We have condemned him to interviews." }
                     ]
                 }
             ],
-            finale: "Authority defended, mocked, limited, and transcended - the eternal debate.",
-            resolution: "Perhaps different people need different relationships to authority."
+            finale: "Authority remains standing - hat in hand, contract unsigned, probation renewed until further notice.",
+            resolution: "Suspended: obedience withheld from resolution. Authority's tenure is never granted, only extended - and the extension hearings, noisy and perpetual, are what a free people sounds like."
         },
 
         'quartet_B_D_E_F': {
             philosophers: ["nietzsche", "locke", "rousseau", "voltaire"],
             title: "The Self and Its Masks",
             arendtAppears: false,
-            preamble: "Four views on authenticity - whether the 'true self' exists and how to find it.",
+            preamble: "Four philosophers go looking for the true self. The masks come off, one by one - onto other masks.",
             movements: [
                 {
-                    theme: "Who Are We Really?",
+                    theme: "The Unmasking",
                     exchanges: [
-                        { speaker: "locke", text: "We are continuous consciousness - memory and reason define the self." },
-                        { speaker: "rousseau", text: "The true self lies beneath social masks. Strip away artifice and find nature." },
-                        { speaker: "voltaire", text: "The self is what it does and says. Judge by actions, not hidden essences." },
-                        { speaker: "nietzsche", text: "There is no 'true self' to find - only one to CREATE. Become who you are!" }
+                        { speaker: "locke", text: "Let us proceed carefully - identity is my subject, and it is slipperier than it looks. The self is not the body, gentlemen, nor the soul-substance: it is consciousness stitched to memory. I am whoever can remember being me. The prince waking in the cobbler is the prince still." },
+                        { speaker: "rousseau", text: "Cold, John, cold - a filing system with a pulse! I know the self another way: from within, as feeling. Beneath the wig, the salon smile, the OPINIONS - a warmth that says I. I spent twelve books confessing mine, every shameful ounce, precisely because no other witness can reach it." },
+                        { speaker: "voltaire", text: "Twelve books, Jean-Jacques - such modest packaging. I distrust interiors on principle: I have watched too many men discover, within, exactly the self their audience was buying. Show me what a man DOES - whom he feeds, what he signs, when he flinches. The rest is novelization." },
+                        { speaker: "nietzsche", text: "And now watch them vanish, gentlemen! John's rememberer - who is it that DOES the remembering? Jean-Jacques's warm little I - a parliament of drives wearing one name for convenience. Monsieur's public record - masks judging masks. There is no doer behind the deed. Peel the onion honestly and weep at what you do not find." }
+                    ]
+                },
+                {
+                    theme: "What Wears the Masks?",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then what wept, Friedrich, when I set down in the Confessions the children I gave away? A 'parliament of drives'? Something in me has never stopped paying that page. Call it fiction and you have not found the truth about the self - you have found an anesthetic. I decline it." },
+                        { speaker: "locke", text: "And I decline the vertigo, on procedural grounds. Friedrich, when you deny the doer, who signs the denial? Some continuity carried your argument from its first clause to its last - memory, gentlemen, mine again. The onion objection peels every theory and leaves the peeler standing." },
+                        { speaker: "voltaire", text: "Peace - an experiment instead. I have been Arouet, prisoner, courtier, exile, gardener, and 'Voltaire,' whom I invented outright. Yet SOMETHING kept the accounts across all six - laughed at the same cruelties, flinched at the same wheel. Perhaps the self is not behind the masks but in the style of their succession. The handwriting, gentlemen, not the signature." },
+                        { speaker: "nietzsche", text: "*softly, the organ barely breathing* Monsieur, you have said my sentence more elegantly than I do: one thing is needful - to give style to one's character. Very well: no doer behind the deed, but perhaps a dancer in it. Only do not ask the dance to hold still for its portrait. That is all four of our errors - and the floor, gentlemen, is still moving." }
                     ]
                 }
             ],
-            finale: "Remembered, uncovered, performed, created - the self wears many masks, including 'authenticity.'",
-            resolution: "Perhaps the question 'who am I really?' is less important than 'who will I become?'"
+            finale: "The last mask comes away in their hands - warm, still smiling, and facing both directions.",
+            resolution: "A diminished chord: every note leans on a neighbor, and there is no floor. The self finds no ground beneath its masks - only the style of their wearing. The dance holds; the dancer is the dance's rumor."
         },
 
         'quartet_B_D_E_G': {
             philosophers: ["nietzsche", "locke", "rousseau", "mill"],
             title: "Freedom: Four Dimensions",
             arendtAppears: false,
-            preamble: "Four visions of what it means to be free.",
+            preamble: "Freedom measured four ways - fenced, self-legislated, unsupervised, self-mastered - and none of the rulers agree.",
             movements: [
                 {
-                    theme: "What Is Freedom?",
+                    theme: "The Measurements",
                     exchanges: [
-                        { speaker: "locke", text: "Freedom is security in natural rights - life, liberty, property protected by law." },
-                        { speaker: "rousseau", text: "Freedom is obedience to laws we give ourselves - the general will liberates." },
-                        { speaker: "mill", text: "Freedom is space to live as we choose, experiment, and grow - the harm principle." },
-                        { speaker: "nietzsche", text: "Freedom is self-mastery and value-creation. External liberty means nothing without inner power." }
+                        { speaker: "locke", text: "Begin with the measurable, gentlemen: freedom is a boundary honored. My life, liberty, and estate under standing law - not license, LAW; where there is no law, there is no freedom. The fence does not diminish the field. The fence is why it is mine to plant." },
+                        { speaker: "rousseau", text: "Fenced freedom, John, is freedom for whatever the fence enclosed first! I measure otherwise: a man is free when he obeys no will but one he helped to make. Not the absence of law - the AUTHORSHIP of it. Your field-holder is free; the man who trims his hedges votes nowhere and obeys everything." },
+                        { speaker: "mill", text: "I would carry the survey past the statute book entirely. A man may be perfectly enfranchised, John's fences all in order, Jean-Jacques's assembly duly attended - and still unfree at his own dinner table, policed by the raised eyebrows of his relations. My measure is homelier: may he live as seems good to himself, without asking the room?" },
+                        { speaker: "nietzsche", text: "Three EXTERNAL rulers, gentlemen, laid against a door that opens inward. Fences, franchises, tolerant relations - and behind the well-measured door, a man who obeys his appetites like a valet and calls the service 'himself.' My measure: what can he COMMAND in his own house? Freedom is self-overcoming, or it is upholstery." }
+                    ]
+                },
+                {
+                    theme: "The Missing Dimension",
+                    exchanges: [
+                        { speaker: "rousseau", text: "Then hear the grief under my arithmetic, gentlemen: I measured citizen-freedom because I never once possessed the other kind. Suspicious, aching, dependent on patrons and applause - I wrote the Social Contract in other men's guest houses. The free republic was my prosthesis. Friedrich is not wrong about the inner house. I could not afford it." },
+                        { speaker: "locke", text: "An honest entry, Jean-Jacques, and it steadies my hand for one of my own: my fences have sheltered masters as readily as men. I wrote a proviso - enough, and as good, for others - and lived on investments I did not inspect closely. The boundary honored is only as clean as what it encloses. Law is freedom's grammar. Not, I concede, its poetry." },
+                        { speaker: "mill", text: "Then I will enter the third omission. My harm principle guards the door and says nothing of whether anyone knocks. Liberty gave me space; it was Harriet who made the space inhabited. A freedom of uninterrupted solitude, gentlemen, I have tried. It is called being left alone, and it is not the same thing." },
+                        { speaker: "nietzsche", text: "And mine, since we are settling accounts by lamplight: I preached self-mastery from rented rooms, mastered migraines, and commanded a household of one. The free spirit requires friends to be free AMONG - I wrote letters all my life to prove it, and posted them to the future. Four freedoms, each bought with the coin of the others. The ledger does not balance. It rhymes." }
                     ]
                 }
             ],
-            finale: "Security, self-legislation, non-interference, self-creation - four freedoms, four projects.",
-            resolution: "Perhaps complete freedom requires all four dimensions working together."
+            finale: "Four measures laid side by side in the lamplight - none sufficient, none retracted, all four signed.",
+            resolution: "E minor seventh - freedom in the wistful key. Fence, franchise, open door, mastered house: each man built the dimension he lacked most. The chord holds all four, tenderly, and resolves into none of them."
         },
 
         'quartet_B_D_F_G': {
