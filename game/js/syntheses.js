@@ -23,43 +23,43 @@ const Syntheses = {
     singleNotes: {
         hobbes: {
             low: {
-                text: "In the depths where civilization's foundations crumble, I hear the war of all against all. Down here, only the Leviathan's shadow offers shelter.",
+                text: "This low note is what the world sounds like without a sovereign: one long rumble, no melody anyone agreed on. I lived through England's civil war. I do not require an encore.",
                 mood: "grave"
             },
             mid: {
-                text: "Without a common power to keep them all in awe, men live in that condition called war - and such a war as is of every man against every man.",
+                text: "Without a common power to keep them all in awe, men live in a war of every man against every man. I have done the arithmetic of that condition: solitary, poor, nasty, brutish, short. Note the order - loneliness comes first.",
                 mood: "declarative"
             },
             high: {
-                text: "You who play in higher registers - do you not feel the chaos lurking below? Every liberty you cherish hangs by the thread of sovereign power!",
+                text: "How bright it is up here - and how thin. Every liberty you enjoy in the high registers is purchased by a power you despise in the low. Cut the bass and hear what your freedom sounds like alone.",
                 mood: "warning"
             }
         },
         locke: {
             low: {
-                text: "Even in nature's basement, reason whispers: you are born free. No darkness can extinguish the natural light of understanding.",
+                text: "Strange, to be kept on a tape - my whole self a continuity of memory, which is precisely what I argued a self is. Even down here in the dark, the thread holds. Consciousness, not substance. I confess I feel rather vindicated.",
                 mood: "reassuring"
             },
             mid: {
-                text: "The state of nature has a law of nature to govern it, which obliges everyone: reason, which is that law, teaches all mankind who will but consult it.",
+                text: "The state of nature has a law of nature to govern it: reason, which teaches all mankind who will but consult it. There, I admit, lies the whole difficulty of my philosophy. One must consult it.",
                 mood: "pedagogical"
             },
             high: {
-                text: "Rise! For government has no other end but the preservation of property and liberty. When it forgets this, the people may judge for themselves.",
+                text: "When a long train of abuses points all one way, rebellion is no crime - it is an appeal to heaven! Governments dissolve themselves by breaking trust; the people merely record the fact. I chose those words with care. Read them again.",
                 mood: "revolutionary"
             }
         },
         rousseau: {
             low: {
-                text: "*sighs from the depths* Here, before property, before 'mine' and 'thine,' we knew peace. The savage slept content beneath the stars.",
+                text: "*a sigh beneath the tape hiss* Before property there were no registers - no low men, no high. Then the first man fenced off an octave, said 'this is mine,' and found people simple enough to believe him. Everything since has been accompaniment.",
                 mood: "nostalgic"
             },
             mid: {
-                text: "Man is born free, and everywhere he is in chains. One thinks himself the master of others, and still remains a greater slave than they.",
+                text: "Man is born free, and everywhere he is in chains. Even here - a voice born free as breath, wound onto a spool, made to sing on command. One thinks himself master of the instrument, and remains more enslaved than his tapes.",
                 mood: "melancholic"
             },
             high: {
-                text: "The general will alone can direct the State! Not the will of all - that selfish arithmetic - but what is truly best for the whole!",
+                text: "Alone, my note is only a plea. But when all the voices sound together - not the will of all, that selfish arithmetic, but the general will itself - then the chord is freedom! And whoever refuses it shall be forced to be in tune!",
                 mood: "passionate"
             }
         },
@@ -79,43 +79,43 @@ const Syntheses = {
         },
         mill: {
             low: {
-                text: "Even the quietest note contributes to human flourishing. The worth of a state is the worth of the individuals composing it - every one.",
+                text: "It really is the greatest happiness I am after - but happiness, I learned young and painfully, arrives only sideways, while one is attending to something else. Ask yourself whether you are happy, and you cease to be so. So attend to the music.",
                 mood: "contemplative"
             },
             mid: {
-                text: "Over himself, over his own body and mind, the individual is sovereign. This is not selfishness - it is the foundation of all morality.",
+                text: "Over himself, over his own body and mind, the individual is sovereign. Forgive the bluntness - I know it is unlike me - but on this single point I am unable to soften the claim.",
                 mood: "principled"
             },
             high: {
-                text: "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others!",
+                text: "If all mankind minus one were of one opinion, silencing that one person would be no more justifiable than his silencing all mankind! Sound the dissenting note - truth keeps its vigor only in collision!",
                 mood: "emphatic"
             }
         },
         marx: {
             low: {
-                text: "Here in the basement of history, the workers toil. Capital accumulates above while misery multiplies below. But the foundation trembles...",
+                text: "Listen beneath the melody. Capital is dead labour that lives, vampire-like, by sucking the living - and what is this instrument, friends, but dead voices made to work the living keys? The foundation is already trembling.",
                 mood: "ominous"
             },
             mid: {
-                text: "The history of all hitherto existing society is the history of class struggles. Freeman and slave, lord and serf, bourgeois and proletarian.",
+                text: "The history of all hitherto existing society is the history of class struggles. Freeman and slave, lord and serf, bourgeois and proletarian - the same two-part invention, orchestrated anew in every epoch.",
                 mood: "analytical"
             },
             high: {
-                text: "Workers of the world, unite! You have nothing to lose but your chains! The expropriators shall be expropriated!",
+                text: "Workers of the world, unite - you have nothing to lose but your chains! The philosophers have only interpreted the world in various keys. The point, however, is to change it!",
                 mood: "revolutionary"
             }
         },
         nietzsche: {
             low: {
-                text: "*laughter echoes from the abyss* If you gaze long into an abyss, the abyss also gazes into you. But have you learned to laugh at it?",
+                text: "*laughter from the abyss* You press the lowest key expecting a monster. I told you: gaze long into an abyss, and the abyss gazes also into you. Go on - hold the note. We shall see who lets go first.",
                 mood: "cryptic"
             },
             mid: {
-                text: "God is dead. God remains dead. And we have killed him. How shall we comfort ourselves, the murderers of all murderers?",
+                text: "God is dead. God remains dead. And we have killed him. Is the greatness of this deed not too great for us? Must we not ourselves become gods to seem worthy of it - or at the very least, learn the organ?",
                 mood: "provocative"
             },
             high: {
-                text: "I teach you the Overman! Man is something that shall be overcome. What have you done to overcome him? What is great in man is that he is a bridge!",
+                text: "I teach you the Overman! Man is a rope stretched between beast and Overman - a rope over an abyss. What is great in man is that he is a bridge and not an end. Higher! Even this register is not yet high enough!",
                 mood: "exalted"
             }
         }
@@ -127,13 +127,15 @@ const Syntheses = {
     twoNote: {
         'duo_A_B': {
             philosophers: ["marx", "nietzsche"],
-            title: "Collective vs. Individual Will",
+            title: "Two Cures for Mediocrity",
             exchanges: [
-                { speaker: "marx", text: "Friedrich, your 'will to power' is bourgeois individualism dressed in philosophical robes! The only true power is collective action!" },
-                { speaker: "nietzsche", text: "And your collective is a herd of last men, Karl! You would level humanity to its lowest common denominator. The strong must not be sacrificed to the weak!" }
+                { speaker: "marx", text: "Friedrich, your 'will to power' is bourgeois individualism in Wagnerian orchestration! History is not made by lonely supermen on mountaintops - it is made by classes, in struggle, under conditions inherited from all the dead generations!" },
+                { speaker: "nietzsche", text: "And your class, Karl, is a herd that has learned bookkeeping! You would avenge the weak upon the strong and file the leveling under justice. I have seen your future: gray, equal, and bored beyond endurance - ressentiment with a ministry." },
+                { speaker: "marx", text: "Bored! Say that to the weaver coughing out her lungs so that gentlemen may suffer beautifully in the Alps! Your aristocratic radicalism is the leisure product of a professor's pension, Herr Nietzsche." },
+                { speaker: "nietzsche", text: "*laughing despite himself* A pension I spent on spectacles and stomach powders, Karl - while Engels' factories underwrote your abolition of factories. The mill hands financed us both! There: the one materialist analysis I will ever sign." }
             ],
-            tension: "Two revolutionary visions clash: one through class consciousness, the other through individual transcendence.",
-            resolution: "Perhaps both fear the same mediocrity - they merely disagree on the cure."
+            tension: "Two prophets of rupture, one whole step apart, each hearing the other as the mediocrity to come.",
+            resolution: "A major second - neighbors arguing through the wall. Both damned the world that fed them; both dread the same contented last man. One step apart is how they began, and how they part."
         },
 
         'duo_A_C': {
@@ -367,36 +369,37 @@ const Syntheses = {
             philosophers: ["marx", "nietzsche", "hobbes"],
             title: "Will to Total Power",
             arendtAppears: true,
-            preamble: "Three visions of power converge - and something darker emerges.",
+            preamble: "Obedience, revolution, will: three men who look power in the eye - and something behind them looks back.",
             exchanges: [
-                { speaker: "hobbes", text: "The Leviathan demands total obedience - but only to prevent total war!" },
-                { speaker: "marx", text: "The dictatorship of the proletariat demands total transformation - but only to end all dictatorship!" },
-                { speaker: "nietzsche", text: "You both speak of 'total' - but neither dares to embrace the will to power itself!" }
+                { speaker: "hobbes", text: "I do not worship power, gentlemen - I underwrite it. One sovereign, absolute and undivided, is the cheapest peace mankind can purchase. I examined the alternative closely; England was the invoice." },
+                { speaker: "marx", text: "Cheap for whom, Thomas? Your Leviathan keeps the peace of the marketplace - order above, extraction below. Power that guards property is not a referee; it is one class armed and the other billed." },
+                { speaker: "nietzsche", text: "*delighted* The underwriter and the auditor! You both handle power like a regrettable expense. Hypocrites - life ITSELF is will to power! Your sovereign and your revolution are merely its Sunday clothes." }
             ],
             arendtEntry: {
-                intro: "A new voice cuts through, cold with the weight of witness.",
-                line: "Gentlemen, I have seen where the will to totality leads. The camps were not aberrations but logical conclusions. When power becomes total, humanity itself becomes superfluous."
+                intro: "The reels slow of their own accord, and the air goes cold as an archive. A woman who catalogued the century's ruins is standing among them.",
+                line: "I met your will to power, gentlemen - organized, uniformed, entirely sincere. It did not want obedience, or justice, or greatness. It wanted human beings predictable, and then it wanted them superfluous. Total power is not power perfected. It is the end of anything beginning at all."
             },
-            climax: "Three paths to absolute power - and a witness who has seen where they lead.",
-            resolution: "Perhaps the warning is not against power, but against totality itself."
+            climax: "Three grammars of power meet the century that conjugated them fully - and the notes refuse to combine.",
+            resolution: "No chord: three powers that cannot share a root. And power hoarded, seized, or unleashed still needs the one thing it cannot manufacture - other people, unpredictable and plural."
         },
 
         'trio_A_C_E': {
             philosophers: ["marx", "hobbes", "rousseau"],
             title: "Origins of Oppression",
             arendtAppears: true,
-            preamble: "Where does oppression begin? Three answers from three centuries.",
+            preamble: "Where does the first chain come from? Three answers, each reaching further back than the last.",
             exchanges: [
-                { speaker: "hobbes", text: "Without the sovereign, men oppress each other naturally. The state is the cure, not the disease!" },
-                { speaker: "rousseau", text: "The state IS the disease! Oppression began the moment someone said 'this is mine' and found fools enough to believe him." },
-                { speaker: "marx", text: "You both miss the material base! Oppression arises from the relations of production - neither nature nor ideas, but economic reality." }
+                { speaker: "hobbes", text: "Oppression is no mystery, gentlemen. Remove the sovereign and every man oppresses his neighbor freehand. I offer one master to spare you ten thousand - the arithmetic has never been refuted." },
+                { speaker: "rousseau", text: "*quietly, dangerously* The first master came earlier, Thomas. He fenced a field, said 'this is mine,' and found neighbors simple enough to believe him. Your Leviathan does not prevent that crime - it patrols the fence." },
+                { speaker: "marx", text: "Jean-Jacques, you found the scene of the crime and stopped to weep over it! The fence is not a lie men believed - it is a relation men reproduce. Every epoch rebuilds it: land, then loom, then ledger." },
+                { speaker: "hobbes", text: "And every epoch, Herr Marx, rebuilds the graves of those who tore it down carelessly. I have attended the digging. Twice." }
             ],
             arendtEntry: {
-                intro: "A measured voice enters the debate.",
-                line: "You argue about origins as if oppression were a puzzle to be solved. I have seen its face. It needs no single origin - only isolation, terror, and the destruction of the space between us."
+                intro: "The lamps soften to something like candlelight. A survivor enters the old argument gently, the way one enters a house in mourning.",
+                line: "You hunt for the first oppression as if finding it would undo the last. I studied the newest kind. It needed no fence and no sovereign - only loneliness. People who belong to nothing will follow anything. The chain begins where the space between us dies."
             },
-            climax: "The question of origins meets the reality of consequences.",
-            resolution: "Perhaps asking 'where did oppression begin?' matters less than asking 'how do we end it now?'"
+            climax: "Three origins - fear, fence, factory - and a fourth that no one proposed: abandonment.",
+            resolution: "A minor - true accord at last, and mournful for it. On this much they agree: the first thing taken was each other. Whatever oppression is, its cure begins in company."
         },
 
         'trio_A_C_G': {
@@ -421,18 +424,19 @@ const Syntheses = {
             philosophers: ["nietzsche", "hobbes", "voltaire"],
             title: "Reason and Its Enemies",
             arendtAppears: true,
-            preamble: "What remains when reason confronts its limits and its critics?",
+            preamble: "Reason's champion, reason's accountant, and the man with the hammer walk into the dark.",
             exchanges: [
-                { speaker: "voltaire", text: "Reason is our only light! Trust it utterly - it dispels all superstition!" },
-                { speaker: "hobbes", text: "Reason without enforcement is mere wind. Men can reason their way to any conclusion that serves their appetite." },
-                { speaker: "nietzsche", text: "Your Reason is just another idol! I philosophize with a hammer - and your Enlightenment is next." }
+                { speaker: "voltaire", text: "*holding a candle aloft* Reason, gentlemen - the one flame that never burned anyone at the stake. I spent a lifetime carrying it into cathedrals and watching the bats scatter." },
+                { speaker: "hobbes", text: "A candle held by an ape, Monsieur. Reason is nothing but reckoning - addition and subtraction in the service of appetite. Men do not follow the light; they follow the sword that carries it." },
+                { speaker: "nietzsche", text: "*laughing* The Frenchman worships the candle, the Englishman sells candlesticks! Your 'Reason' is the last Christian, gentlemen - God's ghost gone respectable. I test idols with a hammer, and this one rings hollow." },
+                { speaker: "voltaire", text: "Hollow, Friedrich? Ask Jean Calas, broken on the wheel by men of perfect faith, what the hollow thing might have spared him. Mock my candle when you have sat in the Bastille without one." }
             ],
             arendtEntry: {
-                intro: "A voice that has seen reason's limits speaks.",
-                line: "Reason can be made to serve any master. I have seen bureaucracies of murder run with perfect rationality. The question is not whether to reason, but about what - and with whom."
+                intro: "The gaslight steadies into something colder - the fluorescent hum of an office where terrible arithmetic was once done neatly.",
+                line: "I attended the trial of a reasonable man. His files were in order, his syllogisms held, his conscience was clear. Reason computes whatever it is fed, gentlemen. What failed in him was smaller and older - the habit of thinking, of conversing with oneself. No hammer breaks that, and no candle replaces it."
             },
-            climax: "Reason defended, instrumentalized, and demolished - then reconsidered.",
-            resolution: "Perhaps reason needs not defense but direction - the question is always: reason toward what end?"
+            climax: "Reason praised, priced, and shattered - then handed its own employment record.",
+            resolution: "These notes agree on no key, and neither do these men - except here: reason is an instrument. Everything depends on who is playing, and for whom."
         },
 
         'trio_C_D_E': {
@@ -441,12 +445,13 @@ const Syntheses = {
             arendtAppears: false,
             preamble: "The three architects of social contract theory face each other across the centuries.",
             exchanges: [
-                { speaker: "hobbes", text: "We leave nature because it is INTOLERABLE! Solitary, poor, nasty, brutish, short - these were not metaphors but lived reality." },
-                { speaker: "locke", text: "Intolerable? Thomas, you project civilization's violence onto nature. In the state of nature, reason guided us to peace." },
-                { speaker: "rousseau", text: "*bitterly* You both begin too late! Your 'state of nature' already contains property, competition, comparison. The TRUE natural state was peaceful solitude. We should never have left." }
+                { speaker: "hobbes", text: "We leave nature because it is INTOLERABLE, gentlemen. Solitary, poor, nasty, brutish, short - I did not choose those words for their music. I chose them while England demonstrated each one." },
+                { speaker: "locke", text: "You describe a war, Thomas, and call it a birthplace. Men kept promises before there were kings to enforce them - the contract does not create our reason; it merely hires it a magistrate." },
+                { speaker: "rousseau", text: "*bitterly* You both begin too late! Your 'state of nature' already contains property, competition, comparison. The TRUE natural state was peaceful solitude. We should never have left." },
+                { speaker: "hobbes", text: "The woods are that way, Jean-Jacques. Send word how the peace holds - if anyone survives to carry the letter." }
             ],
             climax: "Three contracts, three motives: fear, reason, and the suspicion that no contract was ever needed.",
-            resolution: "Yet all three admit: once we've tasted society, there's no going back. The question becomes not 'why did we leave?' but 'how shall we live together now?'"
+            resolution: "No common key, but one common clause: there is no way back. Fear, reason, and regret all sign it - the argument is over the terms, and it never adjourns."
         },
 
         'trio_C_D_F': {
@@ -456,11 +461,12 @@ const Syntheses = {
             preamble: "The absolutist, the liberal, and the satirist walk into a salon...",
             exchanges: [
                 { speaker: "voltaire", text: "*sipping wine* Gentlemen, you both write such serious treatises! One demands a tyrant, the other justifies rebellion. I merely suggest we laugh at both." },
-                { speaker: "hobbes", text: "Laughter does not prevent civil war, Monsieur!" },
-                { speaker: "locke", text: "But ridicule can prevent tyranny without bloodshed. Perhaps Voltaire's pen is mightier than both our swords." }
+                { speaker: "hobbes", text: "Laughter has never stopped a pike, Monsieur. I have seen what fills a street when the jokes run out." },
+                { speaker: "locke", text: "And yet consider, Thomas: a magistrate men laugh at cannot claim divine right with a straight face. Monsieur Voltaire supplies the ridicule; I supply the footnotes. Between us, the throne shrinks to a chair." },
+                { speaker: "voltaire", text: "*refilling his glass* A chair! There is the whole revolution, John. A king is merely a man who has not yet been laughed at from sufficiently close range." }
             ],
-            climax: "Is wit a weapon or a white flag?",
-            resolution: "Power fears laughter more than arguments. The pen that mocks may accomplish what philosophical treatises cannot."
+            climax: "The sword keeps the peace, the law binds the sword, and the joke asks who is holding it.",
+            resolution: "No chord forms - fear, law, and laughter refuse one key. But tyranny requires an audience that keeps a straight face, and this trio never will."
         },
 
         'trio_D_E_F': {
@@ -923,24 +929,33 @@ const Syntheses = {
             philosophers: ["marx", "hobbes", "locke", "mill"],
             title: "The State Question",
             arendtAppears: true,
-            preamble: "Four thinkers, four visions of the state - its necessity, its limits, its future.",
+            preamble: "Savior, trustee, night-watchman, hired guard - four verdicts on the state, and a witness who saw one claim to be everything.",
             movements: [
                 {
-                    theme: "Why the State?",
+                    theme: "What Is It For?",
                     exchanges: [
-                        { speaker: "hobbes", text: "Without the state, war of all against all! The Leviathan is our salvation from ourselves." },
-                        { speaker: "locke", text: "The state protects our natural rights - life, liberty, property. Nothing more is needed, nothing more is justified." },
-                        { speaker: "mill", text: "The state prevents harm. Beyond that, it must leave individuals free to pursue their own good in their own way." },
-                        { speaker: "marx", text: "The state is the executive committee of the ruling class! It does not mediate - it dominates. And one day, it will wither away." }
+                        { speaker: "hobbes", text: "For peace, and nothing grander. I watched England butcher itself over who should hold the sword - eleven years, one king the shorter. The state exists so that question is never asked twice." },
+                        { speaker: "locke", text: "A trustee, Thomas, not an owner. We lend it power to guard life, liberty, and estate - and a trustee caught robbing the house may be dismissed by the household." },
+                        { speaker: "mill", text: "And even the faithful trustee may smother, John. A state that protects everything soon presumes to improve everyone. Its one warrant is preventing harm - past that, silence." },
+                        { speaker: "marx", text: "Gentlemen, you audit the night-watchman and never ask who hired him. Your state is the executive committee of the owning class - read the ledger, not the charter." }
+                    ]
+                },
+                {
+                    theme: "Who Guards the Guardian?",
+                    exchanges: [
+                        { speaker: "locke", text: "When the trustee turns thief, the people appeal to heaven - dissolve the government and found it anew. Revolution, soberly kept in reserve, is the lock on the strongbox." },
+                        { speaker: "hobbes", text: "A lock that blows up the house, John. Teach men they may judge the sovereign, and every tax becomes tyranny, every malcontent a one-man supreme court. I buried neighbors over that doctrine." },
+                        { speaker: "marx", text: "You are both wrong about the guardian: he cannot be watched, only retired. When class dissolves, the state does not fall - it withers, like an organ with nothing left to do." },
+                        { speaker: "mill", text: "Forgive me, Karl, but I fear the guardian nobody thinks to watch: the majority itself. A state can be perfectly popular and still press every soul in it into the same shape." }
                     ]
                 }
             ],
             arendtEntry: {
-                intro: "A voice that has seen states fail and become monstrous interjects.",
-                line: "You argue about what the state should do - but have you asked what happens when it claims to do everything? Totalitarianism is not the absence of the state but its perfection. The question is not more or less state, but what spaces remain outside it."
+                intro: "The air goes still. A woman who watched a state promise everything takes the empty chair.",
+                line: "You debate how much state is needed. I studied one that answered: all of it. Totalitarianism is not the state failing - it is the state perfected, filling every space where two people might speak freely. Judge your states by the rooms they cannot enter."
             },
-            finale: "Protection, rights, harm prevention, class domination, totalitarian threat - the state wears many faces.",
-            resolution: "Perhaps the question is not 'what is the state for?' but 'what must remain beyond its reach?'"
+            finale: "Four blueprints on the table - and a witness marking, on each of them, the rooms without doors.",
+            resolution: "The chord hangs suspended, and rightly: the state is a question each generation must reopen. The only state to fear is the one that considers itself answered."
         },
 
         'quartet_A_B_C_E': {
