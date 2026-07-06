@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Special+Elite&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="game-container">
@@ -96,14 +96,15 @@
             <!-- Dialogue Box -->
             <div id="dialogue-container" class="hidden">
                 <div id="dialogue-box">
+                    <div id="beat-progress"></div>
                     <div id="speaker-name"></div>
                     <div id="dialogue-text"></div>
-                    <div id="dialogue-choices" class="hidden">
-                        <!-- Choices will be inserted here -->
-                    </div>
                     <button id="dialogue-continue" class="vintage-button small">Continue</button>
                 </div>
             </div>
+
+            <!-- The Final Chord (appears when the ending is earned) -->
+            <button id="final-chord" class="hidden">♮ The Final Chord awaits</button>
 
 
             <!-- Instructions Hint -->
@@ -120,7 +121,10 @@
                 <h2 id="ending-title"></h2>
                 <div id="ending-text"></div>
                 <div id="ending-philosophy"></div>
-                <button id="play-again" class="vintage-button">Play Again</button>
+                <div class="ending-actions">
+                    <button id="return-stage" class="vintage-button">Return to the Stage</button>
+                    <button id="play-again" class="vintage-button small">Begin Anew</button>
+                </div>
                 <a href="https://jellytoesband.com" class="band-link">Visit Jellytoes</a>
             </div>
         </div>
@@ -132,11 +136,6 @@
                 <p>Rewinding the tapes...</p>
             </div>
         </div>
-    </div>
-
-    <!-- Audio Context Unlock Button (for browsers that require user interaction) -->
-    <div id="audio-unlock" class="hidden">
-        <button id="unlock-audio" class="vintage-button">Click to Enable Sound</button>
     </div>
 
     <!-- Scripts -->

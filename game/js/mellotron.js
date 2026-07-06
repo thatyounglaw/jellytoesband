@@ -463,6 +463,13 @@ const Mellotron = {
     },
 
     /**
+     * Release every latched key
+     */
+    releaseAll() {
+        this.getPressedKeys().forEach(key => this.releaseKey(key));
+    },
+
+    /**
      * Get currently pressed keys
      */
     getPressedKeys() {

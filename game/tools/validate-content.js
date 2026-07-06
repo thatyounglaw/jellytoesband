@@ -27,9 +27,9 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-// Flip to true once syntheses.js is migrated to schema v2
+// syntheses.js is migrated to schema v2
 // (duo/trio/quartet all expose `exchanges`/`movements` + `resolution`).
-const SCHEMA_V2 = false;
+const SCHEMA_V2 = true;
 
 const GAME_JS = path.join(__dirname, '..', 'js');
 

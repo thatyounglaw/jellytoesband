@@ -1121,6 +1121,107 @@ body {
 }
 
 /* ========================================
+   BEAT DIALOGUE SYSTEM (interim styles)
+   ======================================== */
+
+#dialogue-box {
+    cursor: pointer;
+}
+
+#beat-progress {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    display: flex;
+    gap: 5px;
+}
+
+.beat-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(139, 115, 85, 0.35);
+    transition: background 0.3s ease;
+}
+
+.beat-dot.done {
+    background: var(--amber);
+}
+
+#dialogue-box.beat-stage #speaker-name {
+    display: none;
+}
+
+#dialogue-box.beat-stage #dialogue-text {
+    font-style: italic;
+    opacity: 0.85;
+    text-align: center;
+}
+
+#dialogue-box.beat-title #speaker-name {
+    text-align: center;
+    font-size: 1.4rem;
+}
+
+#dialogue-box.beat-title #dialogue-text {
+    text-align: center;
+    font-style: italic;
+}
+
+#dialogue-box.concord {
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(212, 165, 116, 0.35);
+}
+
+#dialogue-box.concord::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: var(--concord-gradient, linear-gradient(to right, transparent, var(--amber), transparent));
+}
+
+#dialogue-container.interrupted {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#final-chord {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    font-family: var(--font-typewriter);
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    color: var(--cream);
+    background: rgba(61, 41, 20, 0.9);
+    border: 1px solid var(--amber);
+    border-radius: 6px;
+    cursor: pointer;
+    animation: finalChordPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes finalChordPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(212, 165, 116, 0.3); }
+    50% { box-shadow: 0 0 28px rgba(212, 165, 116, 0.7); }
+}
+
+.ending-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ========================================
    RESPONSIVE DESIGN
    ======================================== */
 
